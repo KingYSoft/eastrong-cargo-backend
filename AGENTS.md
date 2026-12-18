@@ -1,93 +1,15 @@
-# Repository Guidelines
+# eBooking 后端
 
-## Project Structure & Module Organization
-`SjcEBooking.sln` is the backend solution entry point. Main code lives under `src/`: `SjcEBooking.Web.Host` is the runnable API host, `SjcEBooking.Web.Core` contains web pipeline code, `SjcEBooking.Application` handles application services, `SjcEBooking.DomainService` contains domain logic and scheduled jobs, and `SjcEBooking.DomainService.Share` holds shared entities and repository contracts. Database-specific code is in `src/SjcEBooking.SqlServer`; `test/SjcEBooking.Tests` contains the xUnit test suite; `tools/SjcEBooking.EntityGenerate` contains entity generation utilities; `docs/` stores supporting design and API notes.
+先遵循全局 AGENTS.md。若父目录 AGENTS.md 的项目映射明确包含本仓库，读取 `../AGENTS.md` 及其按需引用，复用已加载内容。独立检出且无匹配父入口时，遵循全局及本文件，不套用其他工作区规则。专项技能只补专业检查，不重启工程流程。
 
-## Build, Test, and Development Commands
-Use .NET SDK `8.0.416` from `global.json`.
+解决方案为 `SjcEBooking.sln`，当前目标 net8.0。当前无 global.json，不声称固定 SDK 8.0.416，按实际 SDK 与项目兼容性验证。
 
-- `pwsh build.ps1` builds `SjcEBooking.sln` in `Debug`.
-- `pwsh build.ps1 -Configuration Release` builds a release package.
-- `dotnet test test/SjcEBooking.Tests/SjcEBooking.Tests.csproj` runs the full test suite.
-- `dotnet test test/SjcEBooking.Tests/SjcEBooking.Tests.csproj --filter "FullyQualifiedName~Health"` runs a targeted test slice.
-- `dotnet run --project src/SjcEBooking.Web.Host/SjcEBooking.Web.Host.csproj` starts the API host locally.
-- `dotnet format SjcEBooking.sln --verify-no-changes` checks formatting when you need a style gate.
+`src/SjcEBooking.Web.Host` 为 API Host，Web.Core 为管线，Application 为服务与契约，DomainService 为领域和任务，DomainService.Share 为实体与仓储契约，SqlServer 为数据实现。保持现有项目引用方向，检查 csproj 后判断依赖，避免循环和上层反向依赖。生成工具在 tools/SjcEBooking.EntityGenerate。
 
-## Coding Style & Naming Conventions
-Follow existing C# conventions: 4-space indentation, PascalCase for types and public members, camelCase for locals and parameters, and one class per file. Keep project layering strict: web -> application -> domain -> shared/data access. Name tests `*Tests.cs`; keep generated or database-backed entity files in their established folders such as `Po/`, `Migrations/`, and `Generates/`.
+`pwsh build.ps1` 构建，`-Configuration Release` 切换配置。`dotnet test test/SjcEBooking.Tests/SjcEBooking.Tests.csproj` 运行 xUnit，可用 --filter 定向验证，PR 前运行完整套件与构建。需要格式检查时使用 `dotnet format SjcEBooking.sln --verify-no-changes`。启动 API 或测试前核实配置和外部服务副作用。
 
-## Testing Guidelines
-Tests use `xUnit` with `Shouldly` and `Facade.AspNetCore.TestBase`. Add focused tests for each bug fix or feature, especially around health checks, logs, PDF flows, and repository behavior. Prefer narrow `dotnet test --filter` runs during development, then run the full `test/SjcEBooking.Tests/SjcEBooking.Tests.csproj` before opening a PR.
+C# 使用 4 空格，类型和公共成员 PascalCase，局部变量和参数 camelCase。沿用 Po、Migrations、Generates 等目录，测试使用 *Tests.cs、Shouldly 和 Facade.AspNetCore.TestBase。业务实现与专项分析按需读 [后端专项技能](.agents/skills/sjc-senior-dotnet-backend-architect/SKILL.md)。
 
-## Commit & Pull Request Guidelines
-Local `.git` history is not available in this workspace snapshot, so use the repository's documented conventions. Keep branch names descriptive, such as `feature/order-module`, `fix/pdf-storage-path`, or `refactor/user-cache`. Write small, single-purpose commits with concise prefixes like `backend: fix invoice status transition` or `docs: update setup instructions`. PRs should include a change summary, impacted modules, test evidence, and any config or schema changes.
+本项目有独立 Git 历史。分支使用 fix/、feature/、refactor/ 等明确用途，提交采用类型前缀。PR 附受影响模块、测试证据、配置或结构变化。配置示例与文档应脱敏。
 
-## Security & Configuration Tips
-Do not commit secrets, tokens, or connection strings. Keep environment-specific values in `appsettings*.json` or user secrets, and document any new settings in `README.md` or `docs/` when behavior changes.
-
-# Karpathy Guidelines
-
-Behavioral guidelines to reduce common LLM coding mistakes, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
-
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
-
-## 1. Think Before Coding
-
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
-
-Before implementing:
-
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
-
-## 2. Simplicity First
-
-**Minimum code that solves the problem. Nothing speculative.**
-
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
-
-## 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-## 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+新增或改变必需配置时，同步脱敏配置示例与 README.md 或 docs/ 项目文档。

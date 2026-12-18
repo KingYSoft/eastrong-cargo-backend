@@ -259,3 +259,8 @@ paket-files/
 **/App_Data/**
 **/*.csproj.lscache
 **/.DS_Store
+/.arts
+/output
+.vscode/
+global.json
+.venv/
