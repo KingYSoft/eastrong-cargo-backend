@@ -17,426 +17,447 @@ namespace SjcEBooking.DomainService.Repositories
     {
         /// <summary>
         /// </summary>
-        public IBaiwangInvoiceRepository BaiwangInvoiceRepository => IocManager.Instance.Resolve<IBaiwangInvoiceRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysUserRecentItemRepository SysUserRecentItemRepository => IocManager.Instance.Resolve<ISysUserRecentItemRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsOutboundItemRepository WhsOutboundItemRepository => IocManager.Instance.Resolve<IWhsOutboundItemRepository>();
-        /// <summary>
-        /// </summary>
-        public ITBackgroundJobInfoRepository TBackgroundJobInfoRepository => IocManager.Instance.Resolve<ITBackgroundJobInfoRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsCarrierSoItemRepository WhsCarrierSoItemRepository => IocManager.Instance.Resolve<IWhsCarrierSoItemRepository>();
-        /// <summary>
-        /// </summary>
-        public ITthTransactionHeaderRepository TthTransactionHeaderRepository => IocManager.Instance.Resolve<ITthTransactionHeaderRepository>();
-        /// <summary>
-        /// </summary>
-        public IConCostRepository ConCostRepository => IocManager.Instance.Resolve<IConCostRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsCarrierSoMappingRepository WhsCarrierSoMappingRepository => IocManager.Instance.Resolve<IWhsCarrierSoMappingRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsLoadPlanRepository WhsLoadPlanRepository => IocManager.Instance.Resolve<IWhsLoadPlanRepository>();
-        /// <summary>
-        /// </summary>
-        public IContainerTypeRepository ContainerTypeRepository => IocManager.Instance.Resolve<IContainerTypeRepository>();
-        /// <summary>
-        /// </summary>
-        public IConfNoticeTriggerRepository ConfNoticeTriggerRepository => IocManager.Instance.Resolve<IConfNoticeTriggerRepository>();
-        /// <summary>
-        /// </summary>
-        public ISunTransactionLogRepository SunTransactionLogRepository => IocManager.Instance.Resolve<ISunTransactionLogRepository>();
-        /// <summary>
-        /// </summary>
-        public ITtlTransactionLinesRepository TtlTransactionLinesRepository => IocManager.Instance.Resolve<ITtlTransactionLinesRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsLoadPlanItemRepository WhsLoadPlanItemRepository => IocManager.Instance.Resolve<IWhsLoadPlanItemRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgArTermsRepository OrgArTermsRepository => IocManager.Instance.Resolve<IOrgArTermsRepository>();
-        /// <summary>
-        /// </summary>
-        public IAddJobAddressRepository AddJobAddressRepository => IocManager.Instance.Resolve<IAddJobAddressRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsMarketRepository WhsMarketRepository => IocManager.Instance.Resolve<IWhsMarketRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsEDocsRepository WhsEDocsRepository => IocManager.Instance.Resolve<IWhsEDocsRepository>();
-        /// <summary>
-        /// </summary>
-        public IDicEventCodeRepository DicEventCodeRepository => IocManager.Instance.Resolve<IDicEventCodeRepository>();
-        /// <summary>
-        /// </summary>
-        public IConConsolRepository ConConsolRepository => IocManager.Instance.Resolve<IConConsolRepository>();
-        /// <summary>
-        /// </summary>
-        public ICurrencyRepository CurrencyRepository => IocManager.Instance.Resolve<ICurrencyRepository>();
-        /// <summary>
-        /// </summary>
-        public IShippingLinesRepository ShippingLinesRepository => IocManager.Instance.Resolve<IShippingLinesRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsSysDictionaryItemRepository WhsSysDictionaryItemRepository => IocManager.Instance.Resolve<IWhsSysDictionaryItemRepository>();
-        /// <summary>
-        /// </summary>
-        public IDicNoticeTypeKindRepository DicNoticeTypeKindRepository => IocManager.Instance.Resolve<IDicNoticeTypeKindRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsOrderRepository WhsOrderRepository => IocManager.Instance.Resolve<IWhsOrderRepository>();
-        /// <summary>
-        /// </summary>
-        public IPackageTypeRepository PackageTypeRepository => IocManager.Instance.Resolve<IPackageTypeRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingSysGroupRepository EbookingSysGroupRepository => IocManager.Instance.Resolve<IEbookingSysGroupRepository>();
-        /// <summary>
-        /// </summary>
-        public IBaiwangAccountRepository BaiwangAccountRepository => IocManager.Instance.Resolve<IBaiwangAccountRepository>();
-        /// <summary>
-        /// </summary>
-        public ICslConShipRepository CslConShipRepository => IocManager.Instance.Resolve<ICslConShipRepository>();
-        /// <summary>
-        /// </summary>
-        public IDsnNoticeRepository DsnNoticeRepository => IocManager.Instance.Resolve<IDsnNoticeRepository>();
-        /// <summary>
-        /// </summary>
-        public IServiceLevelRepository ServiceLevelRepository => IocManager.Instance.Resolve<IServiceLevelRepository>();
-        /// <summary>
-        /// </summary>
-        public ICtrContainerRepository CtrContainerRepository => IocManager.Instance.Resolve<ICtrContainerRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsOrderItemRepository WhsOrderItemRepository => IocManager.Instance.Resolve<IWhsOrderItemRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingSysGroupPermissionNameRepository EbookingSysGroupPermissionNameRepository => IocManager.Instance.Resolve<IEbookingSysGroupPermissionNameRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgBankMappingRepository OrgBankMappingRepository => IocManager.Instance.Resolve<IOrgBankMappingRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsSysDictionaryTypeRepository WhsSysDictionaryTypeRepository => IocManager.Instance.Resolve<IWhsSysDictionaryTypeRepository>();
-        /// <summary>
-        /// </summary>
-        public IVesselListRepository VesselListRepository => IocManager.Instance.Resolve<IVesselListRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingSysGroupUserRepository EbookingSysGroupUserRepository => IocManager.Instance.Resolve<IEbookingSysGroupUserRepository>();
-        /// <summary>
-        /// </summary>
-        public IRlPortCodeRepository RlPortCodeRepository => IocManager.Instance.Resolve<IRlPortCodeRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobEventStatusRepository JobEventStatusRepository => IocManager.Instance.Resolve<IJobEventStatusRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingSysUserRepository EbookingSysUserRepository => IocManager.Instance.Resolve<IEbookingSysUserRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsPoRepository WhsPoRepository => IocManager.Instance.Resolve<IWhsPoRepository>();
-        /// <summary>
-        /// </summary>
-        public IJchJobChargeRepository JchJobChargeRepository => IocManager.Instance.Resolve<IJchJobChargeRepository>();
-        /// <summary>
-        /// </summary>
-        public IPdfRenderTaskRepository PdfRenderTaskRepository => IocManager.Instance.Resolve<IPdfRenderTaskRepository>();
-        /// <summary>
-        /// </summary>
-        public IBaiwangInvoiceTransportRepository BaiwangInvoiceTransportRepository => IocManager.Instance.Resolve<IBaiwangInvoiceTransportRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobEventTaskRepository JobEventTaskRepository => IocManager.Instance.Resolve<IJobEventTaskRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsPoLineRepository WhsPoLineRepository => IocManager.Instance.Resolve<IWhsPoLineRepository>();
-        /// <summary>
-        /// </summary>
-        public IPdfTemplateRepository PdfTemplateRepository => IocManager.Instance.Resolve<IPdfTemplateRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsWarehouseRepository WhsWarehouseRepository => IocManager.Instance.Resolve<IWhsWarehouseRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobEDocsRepository JobEDocsRepository => IocManager.Instance.Resolve<IJobEDocsRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobJobRepository JobJobRepository => IocManager.Instance.Resolve<IJobJobRepository>();
-        /// <summary>
-        /// </summary>
-        public IConTempLinesRepository ConTempLinesRepository => IocManager.Instance.Resolve<IConTempLinesRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsWarehouseDeptRepository WhsWarehouseDeptRepository => IocManager.Instance.Resolve<IWhsWarehouseDeptRepository>();
-        /// <summary>
-        /// </summary>
-        public IPdfTemplateVersionRepository PdfTemplateVersionRepository => IocManager.Instance.Resolve<IPdfTemplateVersionRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingBkgBookingRepository EbookingBkgBookingRepository => IocManager.Instance.Resolve<IEbookingBkgBookingRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobLogsRepository JobLogsRepository => IocManager.Instance.Resolve<IJobLogsRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgAddressRepository OrgAddressRepository => IocManager.Instance.Resolve<IOrgAddressRepository>();
-        /// <summary>
-        /// </summary>
-        public IJchConChargeRepository JchConChargeRepository => IocManager.Instance.Resolve<IJchConChargeRepository>();
+        public ISysUserRefreshTokenRepository SysUserRefreshTokenRepository => IocManager.Instance.Resolve<ISysUserRefreshTokenRepository>();
         /// <summary>
         /// </summary>
         public ISysEmailRepository SysEmailRepository => IocManager.Instance.Resolve<ISysEmailRepository>();
         /// <summary>
         /// </summary>
-        public IJobNotesRepository JobNotesRepository => IocManager.Instance.Resolve<IJobNotesRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsOrderAddressRepository WhsOrderAddressRepository => IocManager.Instance.Resolve<IWhsOrderAddressRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingWhsOrderRepository EbookingWhsOrderRepository => IocManager.Instance.Resolve<IEbookingWhsOrderRepository>();
-        /// <summary>
-        /// </summary>
-        public ICountryRepository CountryRepository => IocManager.Instance.Resolve<ICountryRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgContactRepository OrgContactRepository => IocManager.Instance.Resolve<IOrgContactRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobDocDataRepository JobDocDataRepository => IocManager.Instance.Resolve<IJobDocDataRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysEmailAttachmentRepository SysEmailAttachmentRepository => IocManager.Instance.Resolve<ISysEmailAttachmentRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingWhsOrderAddressRepository EbookingWhsOrderAddressRepository => IocManager.Instance.Resolve<IEbookingWhsOrderAddressRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingWhsOrderItemRepository EbookingWhsOrderItemRepository => IocManager.Instance.Resolve<IEbookingWhsOrderItemRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysGroupRepository SysGroupRepository => IocManager.Instance.Resolve<ISysGroupRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgDetailRepository OrgDetailRepository => IocManager.Instance.Resolve<IOrgDetailRepository>();
-        /// <summary>
-        /// </summary>
-        public IBaiwangInvoiceLinesRepository BaiwangInvoiceLinesRepository => IocManager.Instance.Resolve<IBaiwangInvoiceLinesRepository>();
-        /// <summary>
-        /// </summary>
-        public IRoutingRepository RoutingRepository => IocManager.Instance.Resolve<IRoutingRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysEmailRecipientRepository SysEmailRecipientRepository => IocManager.Instance.Resolve<ISysEmailRecipientRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsSoReleaseHistoryRepository WhsSoReleaseHistoryRepository => IocManager.Instance.Resolve<IWhsSoReleaseHistoryRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysGroupPermissionRepository SysGroupPermissionRepository => IocManager.Instance.Resolve<ISysGroupPermissionRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgTaxCodeRepository OrgTaxCodeRepository => IocManager.Instance.Resolve<IOrgTaxCodeRepository>();
-        /// <summary>
-        /// </summary>
-        public IJchChargeTemplateRepository JchChargeTemplateRepository => IocManager.Instance.Resolve<IJchChargeTemplateRepository>();
-        /// <summary>
-        /// </summary>
-        public IOrgHeaderRepository OrgHeaderRepository => IocManager.Instance.Resolve<IOrgHeaderRepository>();
-        /// <summary>
-        /// </summary>
-        public IExchangeRateRepository ExchangeRateRepository => IocManager.Instance.Resolve<IExchangeRateRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysGroupPermissionNameRepository SysGroupPermissionNameRepository => IocManager.Instance.Resolve<ISysGroupPermissionNameRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsDeliveryDockRepository WhsDeliveryDockRepository => IocManager.Instance.Resolve<IWhsDeliveryDockRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysGroupUserRepository SysGroupUserRepository => IocManager.Instance.Resolve<ISysGroupUserRepository>();
-        /// <summary>
-        /// </summary>
-        public IJchChargeTemplateLineRepository JchChargeTemplateLineRepository => IocManager.Instance.Resolve<IJchChargeTemplateLineRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobMawbRepository JobMawbRepository => IocManager.Instance.Resolve<IJobMawbRepository>();
-        /// <summary>
-        /// </summary>
         public ITtlTempLinesRepository TtlTempLinesRepository => IocManager.Instance.Resolve<ITtlTempLinesRepository>();
         /// <summary>
         /// </summary>
-        public IWhsDeliveryPortRepository WhsDeliveryPortRepository => IocManager.Instance.Resolve<IWhsDeliveryPortRepository>();
-        /// <summary>
-        /// </summary>
-        public ITaxIdRepository TaxIdRepository => IocManager.Instance.Resolve<ITaxIdRepository>();
-        /// <summary>
-        /// </summary>
-        public ISunTransactionRepository SunTransactionRepository => IocManager.Instance.Resolve<ISunTransactionRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysCompanyAnnouncementRepository SysCompanyAnnouncementRepository => IocManager.Instance.Resolve<ISysCompanyAnnouncementRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysUserHeaderTemplateRepository SysUserHeaderTemplateRepository => IocManager.Instance.Resolve<ISysUserHeaderTemplateRepository>();
-        /// <summary>
-        /// </summary>
-        public IAuditLogRepository AuditLogRepository => IocManager.Instance.Resolve<IAuditLogRepository>();
-        /// <summary>
-        /// </summary>
-        public IVatChargeMappingRepository VatChargeMappingRepository => IocManager.Instance.Resolve<IVatChargeMappingRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingSysUserWarehouseRepository EbookingSysUserWarehouseRepository => IocManager.Instance.Resolve<IEbookingSysUserWarehouseRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsDeliveryReminderConfigRepository WhsDeliveryReminderConfigRepository => IocManager.Instance.Resolve<IWhsDeliveryReminderConfigRepository>();
-        /// <summary>
-        /// </summary>
-        public IPacJobPackingRepository PacJobPackingRepository => IocManager.Instance.Resolve<IPacJobPackingRepository>();
-        /// <summary>
-        /// </summary>
-        public IAtdMappingPortCodeRepository AtdMappingPortCodeRepository => IocManager.Instance.Resolve<IAtdMappingPortCodeRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsDeliveryReminderLogRepository WhsDeliveryReminderLogRepository => IocManager.Instance.Resolve<IWhsDeliveryReminderLogRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsInboundRepository WhsInboundRepository => IocManager.Instance.Resolve<IWhsInboundRepository>();
-        /// <summary>
-        /// </summary>
-        public IDicChargeCodeRepository DicChargeCodeRepository => IocManager.Instance.Resolve<IDicChargeCodeRepository>();
-        /// <summary>
-        /// </summary>
-        public ICslConBookingRepository CslConBookingRepository => IocManager.Instance.Resolve<ICslConBookingRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysSettingRepository SysSettingRepository => IocManager.Instance.Resolve<ISysSettingRepository>();
-        /// <summary>
-        /// </summary>
-        public IPoHeadRepository PoHeadRepository => IocManager.Instance.Resolve<IPoHeadRepository>();
-        /// <summary>
-        /// </summary>
-        public IShpShipmentRepository ShpShipmentRepository => IocManager.Instance.Resolve<IShpShipmentRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsHolidayRepository WhsHolidayRepository => IocManager.Instance.Resolve<IWhsHolidayRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsInboundItemRepository WhsInboundItemRepository => IocManager.Instance.Resolve<IWhsInboundItemRepository>();
-        /// <summary>
-        /// </summary>
-        public IPubHolidayRepository PubHolidayRepository => IocManager.Instance.Resolve<IPubHolidayRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsOrderSiItemRepository WhsOrderSiItemRepository => IocManager.Instance.Resolve<IWhsOrderSiItemRepository>();
-        /// <summary>
-        /// </summary>
-        public IPoLineRepository PoLineRepository => IocManager.Instance.Resolve<IPoLineRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysBranchRepository SysBranchRepository => IocManager.Instance.Resolve<ISysBranchRepository>();
-        /// <summary>
-        /// </summary>
-        public IBkgBookingRepository BkgBookingRepository => IocManager.Instance.Resolve<IBkgBookingRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingJobDocDataRepository EbookingJobDocDataRepository => IocManager.Instance.Resolve<IEbookingJobDocDataRepository>();
-        /// <summary>
-        /// </summary>
-        public ISunPeriodManageRepository SunPeriodManageRepository => IocManager.Instance.Resolve<ISunPeriodManageRepository>();
-        /// <summary>
-        /// </summary>
-        public IJobApproveRepository JobApproveRepository => IocManager.Instance.Resolve<IJobApproveRepository>();
-        /// <summary>
-        /// </summary>
-        public IPoSubLineRepository PoSubLineRepository => IocManager.Instance.Resolve<IPoSubLineRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysCompanyRepository SysCompanyRepository => IocManager.Instance.Resolve<ISysCompanyRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingPartyGroupRepository EbookingPartyGroupRepository => IocManager.Instance.Resolve<IEbookingPartyGroupRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysUserRefreshTokenRepository SysUserRefreshTokenRepository => IocManager.Instance.Resolve<ISysUserRefreshTokenRepository>();
-        /// <summary>
-        /// </summary>
-        public IFavMenuRepository FavMenuRepository => IocManager.Instance.Resolve<IFavMenuRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsOrderContainerRepository WhsOrderContainerRepository => IocManager.Instance.Resolve<IWhsOrderContainerRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingShipperRelationConsigneeRepository EbookingShipperRelationConsigneeRepository => IocManager.Instance.Resolve<IEbookingShipperRelationConsigneeRepository>();
-        /// <summary>
-        /// </summary>
-        public ITakShipBusinessRepository TakShipBusinessRepository => IocManager.Instance.Resolve<ITakShipBusinessRepository>();
+        public ISunTransactionLogRepository SunTransactionLogRepository => IocManager.Instance.Resolve<ISunTransactionLogRepository>();
         /// <summary>
         /// </summary>
         public IGenEdiJsonRepository GenEdiJsonRepository => IocManager.Instance.Resolve<IGenEdiJsonRepository>();
         /// <summary>
         /// </summary>
-        public IEbookingPartyGroupLinkRepository EbookingPartyGroupLinkRepository => IocManager.Instance.Resolve<IEbookingPartyGroupLinkRepository>();
+        public IOrgHeaderRepository OrgHeaderRepository => IocManager.Instance.Resolve<IOrgHeaderRepository>();
         /// <summary>
         /// </summary>
-        public IEbookingShipperRelationUserRepository EbookingShipperRelationUserRepository => IocManager.Instance.Resolve<IEbookingShipperRelationUserRepository>();
+        public IAuditLogRepository AuditLogRepository => IocManager.Instance.Resolve<IAuditLogRepository>();
         /// <summary>
         /// </summary>
-        public IWhsMarketPartyRepository WhsMarketPartyRepository => IocManager.Instance.Resolve<IWhsMarketPartyRepository>();
-        /// <summary>
-        /// </summary>
-        public ITakShipBusinessDetailsRepository TakShipBusinessDetailsRepository => IocManager.Instance.Resolve<ITakShipBusinessDetailsRepository>();
-        /// <summary>
-        /// </summary>
-        public ISysDeptRepository SysDeptRepository => IocManager.Instance.Resolve<ISysDeptRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingPartyGroupOrgRepository EbookingPartyGroupOrgRepository => IocManager.Instance.Resolve<IEbookingPartyGroupOrgRepository>();
+        public ISysEmailAttachmentRepository SysEmailAttachmentRepository => IocManager.Instance.Resolve<ISysEmailAttachmentRepository>();
         /// <summary>
         /// </summary>
         public IWhsInventoryRepository WhsInventoryRepository => IocManager.Instance.Resolve<IWhsInventoryRepository>();
         /// <summary>
         /// </summary>
-        public IEbookingShipperRelationRepository EbookingShipperRelationRepository => IocManager.Instance.Resolve<IEbookingShipperRelationRepository>();
+        public ISysCompanyAnnouncementRepository SysCompanyAnnouncementRepository => IocManager.Instance.Resolve<ISysCompanyAnnouncementRepository>();
         /// <summary>
         /// </summary>
-        public IAirlinesRepository AirlinesRepository => IocManager.Instance.Resolve<IAirlinesRepository>();
+        public IWhsEDocsRepository WhsEDocsRepository => IocManager.Instance.Resolve<IWhsEDocsRepository>();
         /// <summary>
         /// </summary>
-        public IJobPoRepository JobPoRepository => IocManager.Instance.Resolve<IJobPoRepository>();
-        /// <summary>
-        /// </summary>
-        public IEbookingSysUserPartyGroupRepository EbookingSysUserPartyGroupRepository => IocManager.Instance.Resolve<IEbookingSysUserPartyGroupRepository>();
-        /// <summary>
-        /// </summary>
-        public IWhsMarketPartyIdentifierRepository WhsMarketPartyIdentifierRepository => IocManager.Instance.Resolve<IWhsMarketPartyIdentifierRepository>();
+        public ISysEmailRecipientRepository SysEmailRecipientRepository => IocManager.Instance.Resolve<ISysEmailRecipientRepository>();
         /// <summary>
         /// </summary>
         public IWhsInventoryTransactionRepository WhsInventoryTransactionRepository => IocManager.Instance.Resolve<IWhsInventoryTransactionRepository>();
         /// <summary>
         /// </summary>
-        public IJchChargeTemplateMapRepository JchChargeTemplateMapRepository => IocManager.Instance.Resolve<IJchChargeTemplateMapRepository>();
+        public IBaiwangAccountRepository BaiwangAccountRepository => IocManager.Instance.Resolve<IBaiwangAccountRepository>();
         /// <summary>
         /// </summary>
-        public ISysUserRepository SysUserRepository => IocManager.Instance.Resolve<ISysUserRepository>();
+        public ISysSettingRepository SysSettingRepository => IocManager.Instance.Resolve<ISysSettingRepository>();
         /// <summary>
         /// </summary>
-        public IBankRepository BankRepository => IocManager.Instance.Resolve<IBankRepository>();
+        public IWhsSoReleaseHistoryRepository WhsSoReleaseHistoryRepository => IocManager.Instance.Resolve<IWhsSoReleaseHistoryRepository>();
         /// <summary>
         /// </summary>
         public IWhsOutboundRepository WhsOutboundRepository => IocManager.Instance.Resolve<IWhsOutboundRepository>();
         /// <summary>
         /// </summary>
-        public IWhsCarrierSoRepository WhsCarrierSoRepository => IocManager.Instance.Resolve<IWhsCarrierSoRepository>();
+        public IDicChargeCodeRepository DicChargeCodeRepository => IocManager.Instance.Resolve<IDicChargeCodeRepository>();
+        /// <summary>
+        /// </summary>
+        public IAtdMappingPortCodeRepository AtdMappingPortCodeRepository => IocManager.Instance.Resolve<IAtdMappingPortCodeRepository>();
+        /// <summary>
+        /// </summary>
+        public IOrgBankMappingRepository OrgBankMappingRepository => IocManager.Instance.Resolve<IOrgBankMappingRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsOutboundItemRepository WhsOutboundItemRepository => IocManager.Instance.Resolve<IWhsOutboundItemRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsDeliveryDockRepository WhsDeliveryDockRepository => IocManager.Instance.Resolve<IWhsDeliveryDockRepository>();
+        /// <summary>
+        /// </summary>
+        public IPoHeadRepository PoHeadRepository => IocManager.Instance.Resolve<IPoHeadRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsLoadPlanRepository WhsLoadPlanRepository => IocManager.Instance.Resolve<IWhsLoadPlanRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsWarehouseRepository WhsWarehouseRepository => IocManager.Instance.Resolve<IWhsWarehouseRepository>();
+        /// <summary>
+        /// </summary>
+        public IPubHolidayRepository PubHolidayRepository => IocManager.Instance.Resolve<IPubHolidayRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsDeliveryPortRepository WhsDeliveryPortRepository => IocManager.Instance.Resolve<IWhsDeliveryPortRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsLoadPlanItemRepository WhsLoadPlanItemRepository => IocManager.Instance.Resolve<IWhsLoadPlanItemRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsWarehouseDeptRepository WhsWarehouseDeptRepository => IocManager.Instance.Resolve<IWhsWarehouseDeptRepository>();
+        /// <summary>
+        /// </summary>
+        public IPacJobPackingRepository PacJobPackingRepository => IocManager.Instance.Resolve<IPacJobPackingRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobApproveRepository JobApproveRepository => IocManager.Instance.Resolve<IJobApproveRepository>();
+        /// <summary>
+        /// </summary>
+        public IPoLineRepository PoLineRepository => IocManager.Instance.Resolve<IPoLineRepository>();
+        /// <summary>
+        /// </summary>
+        public IBkgBookingRepository BkgBookingRepository => IocManager.Instance.Resolve<IBkgBookingRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsMarketRepository WhsMarketRepository => IocManager.Instance.Resolve<IWhsMarketRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsOrderAddressRepository WhsOrderAddressRepository => IocManager.Instance.Resolve<IWhsOrderAddressRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysUserHeaderTemplateRepository SysUserHeaderTemplateRepository => IocManager.Instance.Resolve<ISysUserHeaderTemplateRepository>();
+        /// <summary>
+        /// </summary>
+        public IShpShipmentRepository ShpShipmentRepository => IocManager.Instance.Resolve<IShpShipmentRepository>();
+        /// <summary>
+        /// </summary>
+        public IPoSubLineRepository PoSubLineRepository => IocManager.Instance.Resolve<IPoSubLineRepository>();
+        /// <summary>
+        /// </summary>
+        public IFavMenuRepository FavMenuRepository => IocManager.Instance.Resolve<IFavMenuRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsDeliveryReminderConfigRepository WhsDeliveryReminderConfigRepository => IocManager.Instance.Resolve<IWhsDeliveryReminderConfigRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingSysGroupRepository EbookingSysGroupRepository => IocManager.Instance.Resolve<IEbookingSysGroupRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingWhsOrderAddressRepository EbookingWhsOrderAddressRepository => IocManager.Instance.Resolve<IEbookingWhsOrderAddressRepository>();
+        /// <summary>
+        /// </summary>
+        public ITakShipBusinessRepository TakShipBusinessRepository => IocManager.Instance.Resolve<ITakShipBusinessRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysBranchRepository SysBranchRepository => IocManager.Instance.Resolve<ISysBranchRepository>();
+        /// <summary>
+        /// </summary>
+        public IAirlinesRepository AirlinesRepository => IocManager.Instance.Resolve<IAirlinesRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsDeliveryReminderLogRepository WhsDeliveryReminderLogRepository => IocManager.Instance.Resolve<IWhsDeliveryReminderLogRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingSysGroupPermissionNameRepository EbookingSysGroupPermissionNameRepository => IocManager.Instance.Resolve<IEbookingSysGroupPermissionNameRepository>();
+        /// <summary>
+        /// </summary>
+        public ITakShipBusinessDetailsRepository TakShipBusinessDetailsRepository => IocManager.Instance.Resolve<ITakShipBusinessDetailsRepository>();
+        /// <summary>
+        /// </summary>
+        public IJchChargeTemplateRepository JchChargeTemplateRepository => IocManager.Instance.Resolve<IJchChargeTemplateRepository>();
+        /// <summary>
+        /// </summary>
+        public IBaiwangInvoiceRepository BaiwangInvoiceRepository => IocManager.Instance.Resolve<IBaiwangInvoiceRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsHolidayRepository WhsHolidayRepository => IocManager.Instance.Resolve<IWhsHolidayRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysCompanyRepository SysCompanyRepository => IocManager.Instance.Resolve<ISysCompanyRepository>();
+        /// <summary>
+        /// </summary>
+        public IBankRepository BankRepository => IocManager.Instance.Resolve<IBankRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingSysGroupUserRepository EbookingSysGroupUserRepository => IocManager.Instance.Resolve<IEbookingSysGroupUserRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobPoRepository JobPoRepository => IocManager.Instance.Resolve<IJobPoRepository>();
+        /// <summary>
+        /// </summary>
+        public IJchChargeTemplateLineRepository JchChargeTemplateLineRepository => IocManager.Instance.Resolve<IJchChargeTemplateLineRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingSysUserRepository EbookingSysUserRepository => IocManager.Instance.Resolve<IEbookingSysUserRepository>();
+        /// <summary>
+        /// </summary>
+        public IConCostRepository ConCostRepository => IocManager.Instance.Resolve<IConCostRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsOrderSiItemRepository WhsOrderSiItemRepository => IocManager.Instance.Resolve<IWhsOrderSiItemRepository>();
         /// <summary>
         /// </summary>
         public ICommodityRepository CommodityRepository => IocManager.Instance.Resolve<ICommodityRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysDeptRepository SysDeptRepository => IocManager.Instance.Resolve<ISysDeptRepository>();
+        /// <summary>
+        /// </summary>
+        public IOrgArTermsRepository OrgArTermsRepository => IocManager.Instance.Resolve<IOrgArTermsRepository>();
+        /// <summary>
+        /// </summary>
+        public IContainerTypeRepository ContainerTypeRepository => IocManager.Instance.Resolve<IContainerTypeRepository>();
+        /// <summary>
+        /// </summary>
+        public ITBackgroundJobInfoRepository TBackgroundJobInfoRepository => IocManager.Instance.Resolve<ITBackgroundJobInfoRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysUserRepository SysUserRepository => IocManager.Instance.Resolve<ISysUserRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingBkgBookingRepository EbookingBkgBookingRepository => IocManager.Instance.Resolve<IEbookingBkgBookingRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingShipperRelationConsigneeRepository EbookingShipperRelationConsigneeRepository => IocManager.Instance.Resolve<IEbookingShipperRelationConsigneeRepository>();
+        /// <summary>
+        /// </summary>
+        public ICslConBookingRepository CslConBookingRepository => IocManager.Instance.Resolve<ICslConBookingRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsOrderRepository WhsOrderRepository => IocManager.Instance.Resolve<IWhsOrderRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingShipperRelationUserRepository EbookingShipperRelationUserRepository => IocManager.Instance.Resolve<IEbookingShipperRelationUserRepository>();
+        /// <summary>
+        /// </summary>
+        public IConfNoticeTriggerRepository ConfNoticeTriggerRepository => IocManager.Instance.Resolve<IConfNoticeTriggerRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingWhsOrderRepository EbookingWhsOrderRepository => IocManager.Instance.Resolve<IEbookingWhsOrderRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsOrderItemRepository WhsOrderItemRepository => IocManager.Instance.Resolve<IWhsOrderItemRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingShipperRelationRepository EbookingShipperRelationRepository => IocManager.Instance.Resolve<IEbookingShipperRelationRepository>();
+        /// <summary>
+        /// </summary>
+        public ITthTransactionHeaderRepository TthTransactionHeaderRepository => IocManager.Instance.Resolve<ITthTransactionHeaderRepository>();
+        /// <summary>
+        /// </summary>
+        public IShippingLinesRepository ShippingLinesRepository => IocManager.Instance.Resolve<IShippingLinesRepository>();
+        /// <summary>
+        /// </summary>
+        public IJchChargeTemplateMapRepository JchChargeTemplateMapRepository => IocManager.Instance.Resolve<IJchChargeTemplateMapRepository>();
+        /// <summary>
+        /// </summary>
+        public IDicEventCodeRepository DicEventCodeRepository => IocManager.Instance.Resolve<IDicEventCodeRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingJobDocDataRepository EbookingJobDocDataRepository => IocManager.Instance.Resolve<IEbookingJobDocDataRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingWhsOrderItemRepository EbookingWhsOrderItemRepository => IocManager.Instance.Resolve<IEbookingWhsOrderItemRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsPoRepository WhsPoRepository => IocManager.Instance.Resolve<IWhsPoRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingPartyGroupRepository EbookingPartyGroupRepository => IocManager.Instance.Resolve<IEbookingPartyGroupRepository>();
+        /// <summary>
+        /// </summary>
+        public ITtlTransactionLinesRepository TtlTransactionLinesRepository => IocManager.Instance.Resolve<ITtlTransactionLinesRepository>();
+        /// <summary>
+        /// </summary>
+        public IAddJobAddressRepository AddJobAddressRepository => IocManager.Instance.Resolve<IAddJobAddressRepository>();
+        /// <summary>
+        /// </summary>
+        public IDicNoticeTypeKindRepository DicNoticeTypeKindRepository => IocManager.Instance.Resolve<IDicNoticeTypeKindRepository>();
+        /// <summary>
+        /// </summary>
+        public IArAgingSummaryRepository ArAgingSummaryRepository => IocManager.Instance.Resolve<IArAgingSummaryRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsPoLineRepository WhsPoLineRepository => IocManager.Instance.Resolve<IWhsPoLineRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingPartyGroupLinkRepository EbookingPartyGroupLinkRepository => IocManager.Instance.Resolve<IEbookingPartyGroupLinkRepository>();
+        /// <summary>
+        /// </summary>
+        public ICurrencyRepository CurrencyRepository => IocManager.Instance.Resolve<ICurrencyRepository>();
+        /// <summary>
+        /// </summary>
+        public IConConsolRepository ConConsolRepository => IocManager.Instance.Resolve<IConConsolRepository>();
+        /// <summary>
+        /// </summary>
+        public IArDebtorGroupRepository ArDebtorGroupRepository => IocManager.Instance.Resolve<IArDebtorGroupRepository>();
+        /// <summary>
+        /// </summary>
+        public IVesselListRepository VesselListRepository => IocManager.Instance.Resolve<IVesselListRepository>();
+        /// <summary>
+        /// </summary>
+        public IDsnNoticeRepository DsnNoticeRepository => IocManager.Instance.Resolve<IDsnNoticeRepository>();
+        /// <summary>
+        /// </summary>
+        public IConTempLinesRepository ConTempLinesRepository => IocManager.Instance.Resolve<IConTempLinesRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingPartyGroupOrgRepository EbookingPartyGroupOrgRepository => IocManager.Instance.Resolve<IEbookingPartyGroupOrgRepository>();
+        /// <summary>
+        /// </summary>
+        public IArImportLogRepository ArImportLogRepository => IocManager.Instance.Resolve<IArImportLogRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingSysUserPartyGroupRepository EbookingSysUserPartyGroupRepository => IocManager.Instance.Resolve<IEbookingSysUserPartyGroupRepository>();
+        /// <summary>
+        /// </summary>
+        public IPackageTypeRepository PackageTypeRepository => IocManager.Instance.Resolve<IPackageTypeRepository>();
+        /// <summary>
+        /// </summary>
+        public IJchConChargeRepository JchConChargeRepository => IocManager.Instance.Resolve<IJchConChargeRepository>();
+        /// <summary>
+        /// </summary>
+        public IPdfRenderTaskRepository PdfRenderTaskRepository => IocManager.Instance.Resolve<IPdfRenderTaskRepository>();
+        /// <summary>
+        /// </summary>
+        public ICslConShipRepository CslConShipRepository => IocManager.Instance.Resolve<ICslConShipRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobEventStatusRepository JobEventStatusRepository => IocManager.Instance.Resolve<IJobEventStatusRepository>();
+        /// <summary>
+        /// </summary>
+        public IArProfileRepository ArProfileRepository => IocManager.Instance.Resolve<IArProfileRepository>();
+        /// <summary>
+        /// </summary>
+        public IServiceLevelRepository ServiceLevelRepository => IocManager.Instance.Resolve<IServiceLevelRepository>();
+        /// <summary>
+        /// </summary>
+        public IPdfTemplateRepository PdfTemplateRepository => IocManager.Instance.Resolve<IPdfTemplateRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysUserRecentItemRepository SysUserRecentItemRepository => IocManager.Instance.Resolve<ISysUserRecentItemRepository>();
+        /// <summary>
+        /// </summary>
+        public ICtrContainerRepository CtrContainerRepository => IocManager.Instance.Resolve<ICtrContainerRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobEventTaskRepository JobEventTaskRepository => IocManager.Instance.Resolve<IJobEventTaskRepository>();
+        /// <summary>
+        /// </summary>
+        public IArSettlementGroupRepository ArSettlementGroupRepository => IocManager.Instance.Resolve<IArSettlementGroupRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsSysDictionaryItemRepository WhsSysDictionaryItemRepository => IocManager.Instance.Resolve<IWhsSysDictionaryItemRepository>();
+        /// <summary>
+        /// </summary>
+        public IRlPortCodeRepository RlPortCodeRepository => IocManager.Instance.Resolve<IRlPortCodeRepository>();
+        /// <summary>
+        /// </summary>
+        public IPdfTemplateVersionRepository PdfTemplateVersionRepository => IocManager.Instance.Resolve<IPdfTemplateVersionRepository>();
+        /// <summary>
+        /// </summary>
+        public IEbookingSysUserWarehouseRepository EbookingSysUserWarehouseRepository => IocManager.Instance.Resolve<IEbookingSysUserWarehouseRepository>();
+        /// <summary>
+        /// </summary>
+        public IBaiwangInvoiceLinesRepository BaiwangInvoiceLinesRepository => IocManager.Instance.Resolve<IBaiwangInvoiceLinesRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobEDocsRepository JobEDocsRepository => IocManager.Instance.Resolve<IJobEDocsRepository>();
+        /// <summary>
+        /// </summary>
+        public IJchJobChargeRepository JchJobChargeRepository => IocManager.Instance.Resolve<IJchJobChargeRepository>();
+        /// <summary>
+        /// </summary>
+        public INetArApMatchingRepository NetArApMatchingRepository => IocManager.Instance.Resolve<INetArApMatchingRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsOrderContainerRepository WhsOrderContainerRepository => IocManager.Instance.Resolve<IWhsOrderContainerRepository>();
+        /// <summary>
+        /// </summary>
+        public IOrgTaxCodeRepository OrgTaxCodeRepository => IocManager.Instance.Resolve<IOrgTaxCodeRepository>();
+        /// <summary>
+        /// </summary>
+        public ICountryRepository CountryRepository => IocManager.Instance.Resolve<ICountryRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobLogsRepository JobLogsRepository => IocManager.Instance.Resolve<IJobLogsRepository>();
+        /// <summary>
+        /// </summary>
+        public ISoaRecordRepository SoaRecordRepository => IocManager.Instance.Resolve<ISoaRecordRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsSysDictionaryTypeRepository WhsSysDictionaryTypeRepository => IocManager.Instance.Resolve<IWhsSysDictionaryTypeRepository>();
+        /// <summary>
+        /// </summary>
+        public ISunTransactionRepository SunTransactionRepository => IocManager.Instance.Resolve<ISunTransactionRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobNotesRepository JobNotesRepository => IocManager.Instance.Resolve<IJobNotesRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsMarketPartyRepository WhsMarketPartyRepository => IocManager.Instance.Resolve<IWhsMarketPartyRepository>();
+        /// <summary>
+        /// </summary>
+        public IRoutingRepository RoutingRepository => IocManager.Instance.Resolve<IRoutingRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobJobRepository JobJobRepository => IocManager.Instance.Resolve<IJobJobRepository>();
+        /// <summary>
+        /// </summary>
+        public IVatChargeMappingRepository VatChargeMappingRepository => IocManager.Instance.Resolve<IVatChargeMappingRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobDocDataRepository JobDocDataRepository => IocManager.Instance.Resolve<IJobDocDataRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsMarketPartyIdentifierRepository WhsMarketPartyIdentifierRepository => IocManager.Instance.Resolve<IWhsMarketPartyIdentifierRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysGroupRepository SysGroupRepository => IocManager.Instance.Resolve<ISysGroupRepository>();
+        /// <summary>
+        /// </summary>
+        public IBaiwangInvoiceTransportRepository BaiwangInvoiceTransportRepository => IocManager.Instance.Resolve<IBaiwangInvoiceTransportRepository>();
+        /// <summary>
+        /// </summary>
+        public IOrgAddressRepository OrgAddressRepository => IocManager.Instance.Resolve<IOrgAddressRepository>();
+        /// <summary>
+        /// </summary>
+        public IExchangeRateRepository ExchangeRateRepository => IocManager.Instance.Resolve<IExchangeRateRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsInboundRepository WhsInboundRepository => IocManager.Instance.Resolve<IWhsInboundRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsCarrierSoRepository WhsCarrierSoRepository => IocManager.Instance.Resolve<IWhsCarrierSoRepository>();
+        /// <summary>
+        /// </summary>
+        public IOrgContactRepository OrgContactRepository => IocManager.Instance.Resolve<IOrgContactRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsInboundItemRepository WhsInboundItemRepository => IocManager.Instance.Resolve<IWhsInboundItemRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysGroupPermissionRepository SysGroupPermissionRepository => IocManager.Instance.Resolve<ISysGroupPermissionRepository>();
+        /// <summary>
+        /// </summary>
+        public IJobMawbRepository JobMawbRepository => IocManager.Instance.Resolve<IJobMawbRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsCarrierSoItemRepository WhsCarrierSoItemRepository => IocManager.Instance.Resolve<IWhsCarrierSoItemRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysGroupPermissionNameRepository SysGroupPermissionNameRepository => IocManager.Instance.Resolve<ISysGroupPermissionNameRepository>();
+        /// <summary>
+        /// </summary>
+        public ISunPeriodManageRepository SunPeriodManageRepository => IocManager.Instance.Resolve<ISunPeriodManageRepository>();
+        /// <summary>
+        /// </summary>
+        public IOrgDetailRepository OrgDetailRepository => IocManager.Instance.Resolve<IOrgDetailRepository>();
+        /// <summary>
+        /// </summary>
+        public ISysGroupUserRepository SysGroupUserRepository => IocManager.Instance.Resolve<ISysGroupUserRepository>();
+        /// <summary>
+        /// </summary>
+        public IWhsCarrierSoMappingRepository WhsCarrierSoMappingRepository => IocManager.Instance.Resolve<IWhsCarrierSoMappingRepository>();
+        /// <summary>
+        /// </summary>
+        public ITaxIdRepository TaxIdRepository => IocManager.Instance.Resolve<ITaxIdRepository>();
     }
 }

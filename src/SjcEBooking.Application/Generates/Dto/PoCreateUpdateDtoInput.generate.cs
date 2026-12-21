@@ -11,3367 +11,11 @@ using System;
 namespace SjcEBooking.Application.Po.Dto
 {
     /// <summary>
-    /// BaiwangInvoiceCreateUpdateDtoInput
+    /// SysUserRefreshTokenCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class BaiwangInvoiceCreateUpdateDtoInput : EntityDto<long>
+    public partial class SysUserRefreshTokenCreateUpdateDtoInput : EntityDto<long>
     {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string serial_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string order_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string biz_order_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string digit_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status_message { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_total_price_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string buyer_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string seller_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pdf_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string deliver_short_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string buyer_tax_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string error_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string error_message { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_red_invoice { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string origin_serial_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? red_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remark { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string seller_tax_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? submit_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? success_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vat_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_deliver_short_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_digit_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? red_invoice_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? red_invoice_total_price_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_order_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_pdf_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_serial_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string red_status_message { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inv_end_place { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inv_goods_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inv_start_place { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inv_transport_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inv_transport_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_transport_inv { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string department_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string source_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string baiwang_consolidated_invoice_ref { get; set; }
-    }
-
-    /// <summary>
-    /// SysUserRecentItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysUserRecentItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime last_visited_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsOutboundItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsOutboundItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_declaration_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string truck_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? storage_days { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_inbound_order_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? related_inbound_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inventory_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string load_plan_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string container_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? outbound_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? package_quantity { get; set; }
-    }
-
-    /// <summary>
-    /// TBackgroundJobInfoCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class TBackgroundJobInfoCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        ///
-        /// </summary>
-        public string exec_env { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_abandoned { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_args { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? last_try_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime next_try_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int priority { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int try_count { get; set; }
-    }
-
-    /// <summary>
-    /// WhsCarrierSoItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsCarrierSoItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string carrier_so_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string line_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cargo_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? carton_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? net_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string weight_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string volume_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string package_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string hs_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string packing_list_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipping_mark { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string raw_json { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// TthTransactionHeaderCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class TthTransactionHeaderCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_consolidated_invoice_ref { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_job_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_ledger { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_sub_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_due_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_gst_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_withholding_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_ts_total { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_home_total { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_ts_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_exchange_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? tth_age_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? tth_post_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_post_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_category { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_payment_method { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_receipt_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? tth_invoice_approved { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_fully_paid_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? tth_invoice_printed { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int tth_is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_outstanding_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_ts_outstanding_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? tth_transaction_created_by_matching { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_term { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? tth_invoice_term_days { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_requisition_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_requisition_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_bank { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_billing_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_statement { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_compliance_document_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_audited_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_approved_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_payment_reference_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_home_tax_amount_other_taxes { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_ts_tax_amount_other_taxes { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_document_received_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_match_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_match_status_reason_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_gb_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_ctth_cash_advance_request_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_override_exchange_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_create_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_create_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_matching_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_home_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tth_invoice_exchange { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_tax_invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int tth_vat_has_merge { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_vat_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_baiwang_serial_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_baiwang_red_serial_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_allocated_ap_tth { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_allocated_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? tth_allocated_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string non_shipment_type { get; set; }
-        /// <summary>
-        /// Creation Time
-        /// </summary>
-        public string tth_periodic_type { get; set; }
-        /// <summary>
-        /// Creator User
-        /// </summary>
-        public string tth_transaction_date { get; set; }
-        /// <summary>
-        /// Last Modification Time
-        /// </summary>
-        public string tth_account_period { get; set; }
-    }
-
-    /// <summary>
-    /// ConCostCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class ConCostCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cost_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ts_cost_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ts_gst_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? exchange_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? home_cost_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string billing_party_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string apportion_method { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string payment_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string payment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bank_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_ar_invoice { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_ap_invoice { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consol_cost_owner { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rating_behavior { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? chargebale_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? container_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? home_sell_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ts_sell_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ts_sell_gst_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? qty { get; set; }
-    }
-
-    /// <summary>
-    /// WhsCarrierSoMappingCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsCarrierSoMappingCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string carrier_so_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_load_plan_pk { get; set; }
-    }
-
-    /// <summary>
-    /// WhsLoadPlanCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsLoadPlanCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string load_plan_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mattel_tp_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string outbound_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ship_plan_week { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? outbound_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string outbound_so { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string plant_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipping_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_of_discharge { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string market_destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string carrier { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string container_size { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string abc_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string outbound_bl { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string container_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string seal_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string voyage { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string origin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pol { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pod { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string final_destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cy_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string forwarder { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string generated_outbound_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string generated_outbound_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        /// Creator User
-        /// </summary>
-        public string sys_load_plan_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tare_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string special_instruction { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mattel_to_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string si_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vgm_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string carrier_so_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-    }
-
-    /// <summary>
-    /// ContainerTypeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class ContainerTypeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string container_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string iata_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? teu { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? height { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? length { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? width { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tare_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? capacity_m3 { get; set; }
-        /// <summary>
-        /// 1 = ISO
-        /// </summary>
-        public int iso { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string iso_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string iso_size { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string iso_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// ConfNoticeTriggerCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class ConfNoticeTriggerCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int has_enable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string trigger_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string trigger_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string trigger_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string trigger_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rule_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rule_text { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_send_message { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string barnch_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string notice_subject { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string content { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jump_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string notice_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// SunTransactionLogCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SunTransactionLogCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_business_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipment_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transcation_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string posting_header_id { get; set; }
-        /// <summary>
-        /// 1 = success
-        /// </summary>
-        public int is_success { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string error_message { get; set; }
-    }
-
-    /// <summary>
-    /// TtlTransactionLinesCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class TtlTransactionLinesCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ttl_is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_line_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ttl_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_gstvat { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_gstvat_basis { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_withholding_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_unit_qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_ts_unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_ts_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_ts_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_home_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_home_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_exchange_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ttl_post_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_post_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ttl_reverse_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_reverse_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ttl_is_final_charge { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_rev_recognition_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_tth { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_billing_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_govt_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_gstvat_extra { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_gb_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_home_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_invoice_exchange { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_display_line_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_item_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_line_role { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_merge_group { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_source_pks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_vat_spec_model { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_vat_tax_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_vat_tax_rate { get; set; }
-        /// <summary>
-        /// Creation Time
-        /// </summary>
-        public string ttl_vat_unit { get; set; }
-        /// <summary>
-        /// Creator User
-        /// </summary>
-        public string ttl_gstvat_tax_id { get; set; }
-        /// <summary>
-        /// Last Modification Time
-        /// </summary>
-        public string temp_line_pk { get; set; }
-        /// <summary>
-        /// LastModifier User
-        /// </summary>
-        public string ttl_matching_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_account_period { get; set; }
-    }
-
-    /// <summary>
-    /// WhsLoadPlanItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsLoadPlanItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string load_plan_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inbound_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inbound_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? entry_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string goods_receipt_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string agent_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_declaration_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_location { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? plan_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? storage_days { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inventory_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? carton_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string packing_list_number { get; set; }
-    }
-
-    /// <summary>
-    /// OrgArTermsCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class OrgArTermsCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string invoice_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_invoice_term { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_invoice_days { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string payment_method { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_detail { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string direction { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// AddJobAddressCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class AddJobAddressCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1=active, 0=inactive
-        /// </summary>
-        public int add_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address_short_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address_override { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_postal_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_mobile { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_gov_reg_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_parent_table_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string add_port_code { get; set; }
-    }
-
-    /// <summary>
-    /// WhsMarketCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsMarketCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string plant_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipping_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_code { get; set; }
-        /// <summary>
-        /// port of discharge code
-        /// </summary>
-        public string port_of_discharge { get; set; }
-        /// <summary>
-        /// destination code
-        /// </summary>
-        public string destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        /// consignee code
-        /// </summary>
-        public string consignee_code { get; set; }
-        /// <summary>
-        /// consignee pk
-        /// </summary>
-        public string consignee_pk { get; set; }
-        /// <summary>
-        /// destination name
-        /// </summary>
-        public string destination_name { get; set; }
-        /// <summary>
-        /// market type
-        /// </summary>
-        public string market_type { get; set; }
-        /// <summary>
-        /// notify party code
-        /// </summary>
-        public string notify_party_code { get; set; }
-        /// <summary>
-        /// notify party pk
-        /// </summary>
-        public string notify_party_pk { get; set; }
-        /// <summary>
-        /// port of discharge name
-        /// </summary>
-        public string port_of_discharge_name { get; set; }
-        /// <summary>
-        /// so market
-        /// </summary>
-        public string so_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string market_related_type { get; set; }
-    }
-
-    /// <summary>
-    /// WhsEDocsCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsEDocsCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_path { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? received_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string department_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        /// 1 = ebooking visible
-        /// </summary>
-        public int is_ebooking_visible { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_type_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_type_name { get; set; }
-        /// <summary>
-        /// warehouse order pk
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_forward { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? gen_edi_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_gen_edi { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_invoice_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_line_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_published { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string published_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? published_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? version_no { get; set; }
-    }
-
-    /// <summary>
-    /// DicEventCodeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class DicEventCodeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int has_enable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_desc { get; set; }
-        /// <summary>
-        /// sort
-        /// </summary>
-        public int sort { get; set; }
-    }
-
-    /// <summary>
-    /// ConConsolCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class ConConsolCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int con_is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_consol_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_agent_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_awb_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_unique_consign_ref { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_master_bill_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_shipped_on_board_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_agents_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_customs_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_con_master_consol { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_prepaid_collect { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_sending_forwarder_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_destination { get; set; }
-        /// <summary>
-        /// agents reference number
-        /// </summary>
-        public string con_receiving_forwarder_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_origin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_load_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_discharge_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_first_foreign_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_last_foreign_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_port_of_first_arrival { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_consol_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? con_consol_chargeable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? con_total_gw { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? con_total_cw { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? con_total_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? con_total_vw { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_release_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_co_load_master_bill { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_coload_ref { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_carrier { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int con_is_hazardous { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_coload_agent { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_booking_agent { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_voyage { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_carrier_contract_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_allocation_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_consol_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_create_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_create_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? con_total_packs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? con_total_shipmentcount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_int_port_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_int_vgm_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_port_cargo_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_port_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_so_confirm_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_vgm_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_vgm_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_doc_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_gate_in { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_int_doc_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? con_vgm_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_consol_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_destination_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_discharge_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_load_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_place_of_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_place_of_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_place_of_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_place_of_receipt_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_carrier_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_create_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_ata { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_atd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_coload_agent_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string con_agent_system_no { get; set; }
-    }
-
-    /// <summary>
-    /// CurrencyCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class CurrencyCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_system { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string symbol { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// ShippingLinesCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class ShippingLinesCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string carrier_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string scac_code { get; set; }
-        /// <summary>
-        /// Y = NVO
-        /// </summary>
-        public string is_nvo { get; set; }
-        /// <summary>
-        /// Y = Ocean Carrier Messaging
-        /// </summary>
-        public string ocean_carrier_messaging { get; set; }
-        /// <summary>
-        /// Y = Global Sailing Schedule
-        /// </summary>
-        public string global_sailing_schedule { get; set; }
-        /// <summary>
-        /// Y = Container Automation
-        /// </summary>
-        public string container_automation { get; set; }
-        /// <summary>
-        /// Y = eSI
-        /// </summary>
-        public string e_si { get; set; }
-        /// <summary>
-        /// Y = eVGM
-        /// </summary>
-        public string e_vgm { get; set; }
-        /// <summary>
-        /// Y = eSO
-        /// </summary>
-        public string e_so { get; set; }
-        /// <summary>
-        /// Y = eManifest
-        /// </summary>
-        public string e_manifest { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsSysDictionaryItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsSysDictionaryItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dict_type_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_name_en { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_name_local { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string short_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int sort_order { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_system { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_default { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_editable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_deletable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_selectable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string applicable_module { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string applicable_trade_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string effective_from { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string effective_to { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string external_system_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string external_system_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string extra_json { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// DicNoticeTypeKindCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class DicNoticeTypeKindCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int has_enable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string name { get; set; }
-        /// <summary>
-        /// sort
-        /// </summary>
-        public int sort { get; set; }
-    }
-
-    /// <summary>
-    /// WhsOrderCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsOrderCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wso_is_cancelled { get; set; }
-        /// <summary>
-        /// transport mode
-        /// </summary>
-        public string wso_transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_shipment_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_consign_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_cargo_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_house_bill { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_shipment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_goods_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_marks_nos { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_goods_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_goods_value_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_insurance_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_insurance_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_release_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_booking_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_cargo_ready { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_est_pickup { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_est_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_client_requested_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_freight_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_inco { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_additional_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_packing_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_actual_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_unit_of_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_actual_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_unit_of_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_actual_chargeable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_actual_chargeable_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_volume_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_volume_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_volume_factor { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wso_total_package_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wso_outer_packs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_pack_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_warehouse_location { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wso_is_split { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_origin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_destination_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_receipt_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_load_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_load_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_discharge_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_discharge_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_supplier_booking { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_delivery_due_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_doc_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_port_cargo_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_so_confirm_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_vgm_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_so_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_intended_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_trade_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_si_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_cfs_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_short_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_ebooking_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_temp_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_customer_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_customer_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_customer_so_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_oc_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_si_goods_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? wso_si_laden_on_board_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_si_vessel_voyage { get; set; }
-    }
-
-    /// <summary>
-    /// PackageTypeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class PackageTypeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingSysGroupCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingSysGroupCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_admin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// BaiwangAccountCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class BaiwangAccountCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string department_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_tax_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string digital_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string base_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string app_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string app_secret { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string password { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_auth_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string salt_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string callback_url { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_production { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string simulated_tax_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// CslConShipCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class CslConShipCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string csl_consol { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string csl_shipment { get; set; }
-    }
-
-    /// <summary>
-    /// DsnNoticeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class DsnNoticeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -3379,2147 +23,55 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string notice_subject { get; set; }
+        public string token_hash { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string content { get; set; }
+        public string jwt_id { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string status { get; set; }
+        public System.DateTime expires_time { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string jump_url { get; set; }
+        public System.DateTime? revoked_time { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string notice_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? first_read_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public long sys_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// ServiceLevelCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class ServiceLevelCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// CtrContainerCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class CtrContainerCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1=active, 0=inactive
-        /// </summary>
-        public int ctr_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ctr_is_seal_ok { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ctr_is_soc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ctr_is_damaged { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_container_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_container_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_container_quality { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ctr_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_container_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_seal_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_consol { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_booking { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_pack_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_container_storage_location { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_purpose { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_shipping_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_pack_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_release_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_empty_required { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_cy_empty_pickup { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_cy_empty_return { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_fcl_gate_in { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_fcl_on_board_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_fcl_unload_from_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_fcl_available { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_fcl_gate_out { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_arrival_cto_storage_start_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_empty_returned_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_height { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_length { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_width { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_total_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_gross_weight_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_tare_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_volume_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_container_notes { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ctr_delivery_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_seal_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_empty_return_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_shipment { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ctr_pack_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_harmonised_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_chargeable_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_chargeable_weight_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ctr_volume_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_volume_weight_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_dest_last_free_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_empty_pickup { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_empty_return { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_full_pickup { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_full_return { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ctr_origin_last_free_date { get; set; }
-    }
-
-    /// <summary>
-    /// WhsOrderItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsOrderItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_buyer { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_seller { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_item { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_plant_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_packlist_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_gross_wt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_gw_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_net_wt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_nw_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_vol_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? woi_outer_pack { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? woi_inner_pack { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_outpack_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_innerpack_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? woi_pieces { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int woi_is_palletization { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int woi_is_battery_included { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int woi_is_dg { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_dg_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_dg_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_market_pk { get; set; }
-        /// <summary>
-        /// hs code
-        /// </summary>
-        public string woi_hs_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_doc_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sync_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? sync_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_ebooking_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_si_gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_si_cbm { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingSysGroupPermissionNameCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingSysGroupPermissionNameCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string group_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string permission_name { get; set; }
-    }
-
-    /// <summary>
-    /// OrgBankMappingCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class OrgBankMappingCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bank_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsSysDictionaryTypeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsSysDictionaryTypeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dict_type_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dict_type_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string module_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string data_source { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_system { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int allow_custom_item { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int allow_disable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string validation_config { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string extra_json { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int sort_order { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// VesselListCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class VesselListCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipping_provider { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string lloyds_imo { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string call_sign { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingSysGroupUserCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingSysGroupUserCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string group_pk { get; set; }
-    }
-
-    /// <summary>
-    /// RlPortCodeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class RlPortCodeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int rl_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rl_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rl_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rl_iata { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int rl_has_airport { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int rl_has_seaport { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int rl_has_rail { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int rl_has_terminal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rl_country_code { get; set; }
-    }
-
-    /// <summary>
-    /// JobEventStatusCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobEventStatusCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? event_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingSysUserCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingSysUserCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int can_login { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_admin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string short_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ui_language { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string login_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string full_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string gender { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string title { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string work_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string work_extension { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mobile_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? last_password_change_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int password_never_expire { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? next_review_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_logon_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_robot { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_two_factor_authentication_enabled { get; set; }
-        /// <summary>
-        /// Last Modification Time
-        /// </summary>
-        public string baiwang_digital_account { get; set; }
-        /// <summary>
-        /// LastModifier User
-        /// </summary>
-        public string broker_id { get; set; }
-        /// <summary>
-        /// 百望数电账号，用于电子开发票
-        /// </summary>
-        public string commission_basis { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string departure_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string employment_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string home_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string home_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_sales_rep { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_logon_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_logon_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string profile_photo { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_signature { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string home_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string role_type { get; set; }
-    }
-
-    /// <summary>
-    /// WhsPoCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsPoCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wpo_is_cancel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wpo_is_priority { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wpo_is_released { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_origin_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_destination_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_destination_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_loading_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_loading_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_discharge_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_discharge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_ex_required_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_in_store_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_incoterm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_booking_conf_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_booking_con_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_invoice_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_container_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wpo_outer_packs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_outer_packs_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpo_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpo_total_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_total_volume_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_shipment_start { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_shipment_end { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_country_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_buyer_external_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_country_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_seller_external_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_country_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_pickup_external_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_country_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_delivery_external_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_control_party_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_control_party_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_teu { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpo_ship_to_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// JchJobChargeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JchJobChargeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_jh_internal_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ge_internal_dept { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_gb_internal_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_charge_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_cost_rated { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_cost_rating_override { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_agent_declared_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_home_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_ex_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_at_cost_gst_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_gst_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_a9_cost_vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_aw_cost_wht_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_wht_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_estimated_cost { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_line_posting_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_invoice_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_invoice_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_ap_number_of_supporting_documents { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_payment_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_payment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cheque_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_al_ap_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_declared_os_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_pro_forma_cost { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_invoice_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_invoice_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_sell_ex_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_sell_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_a9_sell_vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_agent_declared_sell_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_home_sell_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_sell_rated { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_sell_rating_override { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_at_sell_gst_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_aw_sell_wht_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_ts_sell_wht_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_al_ar_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_al_cfx_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_estimated_revenue { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_included_in_profit_share { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_charge_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_margin_percentage { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_ar_number_of_supporting_documents { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_invoice_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_pro_forma_revenue { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_prevent_invoice_print_grouping { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_display_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ar_line_posting_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_order_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_op_product { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_product_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_e6 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_govt_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_e6_gateway_sell_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_jch_revenue_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_line_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_govt_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_cost_tax_amount_overridden { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_document_received_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_supply_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_supply_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cal_ap_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cal_ar_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_gb_cost_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_gb_sell_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_ap_cash_advance { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_ar_cash_advance { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_spot_cost { get; set; }
+        public string replaced_by_token_hash { get; set; }
         /// <summary>
         /// Creation Time
         /// </summary>
-        public int jch_is_locked { get; set; }
-        /// <summary>
-        /// Creator User
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        /// Last Modification Time
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        /// LastModifier User
-        /// </summary>
-        public int jch_sort_num { get; set; }
+        public System.DateTime created_time { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string jch_unit { get; set; }
+        public string created_ip { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? jch_sell_home_invoice_amount { get; set; }
+        public string revoked_ip { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? jch_sell_invoice_exchange { get; set; }
+        public byte[] row_version { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? jch_ts_sell_gst_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_at_cost_gst_rate_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_at_sell_gst_rate_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_cost_home_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_cost_invoice_exchange { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string non_shipment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_periodic_type { get; set; }
+        public int tenant_id { get; set; }
     }
 
     /// <summary>
-    /// PdfRenderTaskCreateUpdateDtoInput
+    /// SysEmailCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class PdfRenderTaskCreateUpdateDtoInput : EntityDto<long>
+    public partial class SysEmailCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
         /// </summary>
         public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string business_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string business_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string template_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string template_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string template_version_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string request_json { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string output_file_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string output_relative_path { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string error_message { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? render_milliseconds { get; set; }
-    }
-
-    /// <summary>
-    /// BaiwangInvoiceTransportCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class BaiwangInvoiceTransportCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string baiwang_invoice_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int transport_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transport_departure { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transport_arrive { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transport_tool_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transport_tool_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string transport_goods_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// JobEventTaskCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobEventTaskCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        /// sort
-        /// </summary>
-        public int sort { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? event_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsPoLineCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsPoLineCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_po { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_line_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_product_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_product_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_line_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wpl_exp_qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wpl_qty_booked { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wpl_qty_packed { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wpl_ordered_qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_qty_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wpl_inner_pack { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_item_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_line_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_sub_line_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_volume_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_additional_info { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_special_int { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_additiona_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_incoterm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_confirm_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_required_ex_works { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_required_in_store { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_ship_start_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_ship_end_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_width { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_height { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wpl_length { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_hs_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_priority_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_early_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wpl_late_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-    }
-
-    /// <summary>
-    /// PdfTemplateCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class PdfTemplateCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string template_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string template_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remark { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsWarehouseCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsWarehouseCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string short_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int warehouse_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string province { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string district { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string detail_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string zip_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string contact_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string contact_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string contact_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string detail_address2 { get; set; }
-    }
-
-    /// <summary>
-    /// JobEDocsCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobEDocsCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string file_path { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? received_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -5527,179 +79,55 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string department_pk { get; set; }
+        public string branch_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string file_type_code { get; set; }
+        public string dept_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string file_type_name { get; set; }
-        /// <summary>
-        /// 1 = ebooking visible
-        /// </summary>
-        public int is_ebooking_visible { get; set; }
+        public string org_code_type { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_forward { get; set; }
+        public string org_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string ttl_pk { get; set; }
-        /// <summary>
-        /// warehouse order pk
-        /// </summary>
-        public string warehouse_pk { get; set; }
+        public string org_code_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public System.DateTime? gen_edi_time { get; set; }
+        public string subject { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_gen_edi { get; set; }
+        public string body_html { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public System.DateTime? edi_generated_time { get; set; }
+        public string status { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string ttl_invoice_number { get; set; }
+        public System.DateTime? scheduled_at { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string ttl_invoice_type { get; set; }
+        public System.DateTime? sent_at { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string ttl_line_type { get; set; }
+        public System.DateTime? failed_at { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_published { get; set; }
+        public string failure_reason { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string published_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? published_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? version_no { get; set; }
-    }
-
-    /// <summary>
-    /// JobJobCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobJobCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int job_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_job_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_job_local_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_ar_invoice_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_quote_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_direction { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_open_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_close_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_revenue_recognized_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int job_is_profit_share_posted { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_local_charges_addr { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_local_billing_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_agent_collect_addr { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_profit_share_invoice { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_rep_sales { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_rep_ops { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_rep_cs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_parent_table_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_hold_reason { get; set; }
+        public System.DateTime? last_attempt_at { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -5708,16 +136,32 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ref_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ref_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_key { get; set; }
     }
 
     /// <summary>
-    /// ConTempLinesCreateUpdateDtoInput
+    /// TtlTempLinesCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class ConTempLinesCreateUpdateDtoInput : EntityDto<long>
+    public partial class TtlTempLinesCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
-        ///
+        /// related jch_job_charge pk
         /// </summary>
         public string job_charge_pk { get; set; }
         /// <summary>
@@ -5748,10 +192,6 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public decimal? ttl_gstvat_basis { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_gstvat_tax_id { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -5891,11 +331,7 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string cost_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_invoice_date { get; set; }
+        public string ttl_gstvat_tax_id { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -5903,11 +339,11 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string ttl_sub_type { get; set; }
+        public int ttl_ap_is_request_pay_lock { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int ttl_ap_is_request_pay_lock { get; set; }
+        public string ttl_remarks { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -5919,14 +355,14 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string ttl_remarks { get; set; }
+        public string ttl_sub_type { get; set; }
     }
 
     /// <summary>
-    /// WhsWarehouseDeptCreateUpdateDtoInput
+    /// SunTransactionLogCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class WhsWarehouseDeptCreateUpdateDtoInput : EntityDto<long>
+    public partial class SunTransactionLogCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -5935,502 +371,34 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string warehouse_pk { get; set; }
+        public string sun_business_unit { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string dept_pk { get; set; }
+        public string shipment_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string transcation_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string posting_header_id { get; set; }
+        /// <summary>
+        /// 1 = success
+        /// </summary>
+        public int is_success { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string error_message { get; set; }
     }
 
     /// <summary>
-    /// PdfTemplateVersionCreateUpdateDtoInput
+    /// GenEdiJsonCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class PdfTemplateVersionCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// related template pk
-        /// </summary>
-        public string template_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string version_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int sort_no { get; set; }
-        /// <summary>
-        /// the path of the template file
-        /// </summary>
-        public string template_path { get; set; }
-        /// <summary>
-        /// Y = published
-        /// </summary>
-        public string is_published { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? published_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remark { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingBkgBookingCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingBkgBookingCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int bkg_is_cancelled { get; set; }
-        /// <summary>
-        /// transport mode
-        /// </summary>
-        public string bkg_transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_shipment_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_phase { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_consign_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_cargo_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_consol_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_house_bill { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_shipment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int bkg_is_forward_registered { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_goods_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_marks_nos { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? bkg_goods_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_goods_value_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? bkg_insurance_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_insurance_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_packing_order { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_release_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_export_depot_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_import_depot_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_booking_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_tranship_agent_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_delivery_agent_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_a_rcv { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_cargo_ready { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_est_pickup { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_est_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_client_requested_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_freight_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_inco { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_additional_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_packing_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? bkg_actual_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_unit_of_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? bkg_actual_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_unit_of_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? bkg_actual_chargeable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_actual_chargeable_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? bkg_volume_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_volume_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_volume_factor { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? bkg_total_package_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? bkg_outer_packs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_pack_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_shipped_on_board { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_shipped_on_board_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_warehouse_location { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_coload_master_shipment { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_split_switch_shipment { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int bkg_is_split_shipment { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_one_time_quote { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_origin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_destination_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_place_of_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_place_of_receipt_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_place_of_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_place_of_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_load_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_load_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_discharge_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_discharge_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_carrier_contract_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_preferred_carrier { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_preferred_carrier_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_booking_allocation_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_container_load_plan { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_company_tariff_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_supplier_booking { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_gateway_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_delivery_due_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? bkg_transit_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_transit_time_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_job_rep_sales { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_job_rep_sales_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_job_rep_ops { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_job_rep_ops_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_job_rep_cs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_job_rep_cs_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_so_confirm_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_vgm_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_doc_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_port_cargo_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_so_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_dagent_fee { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int bkg_allow_bcn { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_agent_org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_consignee_org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_shipper_org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_agent_system_no { get; set; }
-        /// <summary>
-        /// cargowise booking number
-        /// </summary>
-        public string bkg_receiving_agent_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int bkg_is_deactive { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public long? source_email_id { get; set; }
-    }
-
-    /// <summary>
-    /// JobLogsCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobLogsCreateUpdateDtoInput : EntityDto<long>
+    public partial class GenEdiJsonCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -6443,1983 +411,7 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? event_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? posted_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string event_details { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// OrgAddressCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class OrgAddressCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string short_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string address_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string postal_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mobile { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string addr_language { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_factory_short_code { get; set; }
-    }
-
-    /// <summary>
-    /// JchConChargeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JchConChargeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_jh_internal_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ge_internal_dept { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_gb_internal_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_charge_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_cost_rated { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_cost_rating_override { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_agent_declared_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_home_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_ex_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_at_cost_gst_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_at_cost_gst_rate_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_gst_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_a9_cost_vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_aw_cost_wht_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_cost_wht_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_estimated_cost { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_line_posting_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_invoice_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_invoice_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_ap_number_of_supporting_documents { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_payment_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_payment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cheque_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_al_ap_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_declared_os_cost_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_pro_forma_cost { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_invoice_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_invoice_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_sell_ex_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_sell_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_a9_sell_vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_agent_declared_sell_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_home_sell_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_sell_rated { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_sell_rating_override { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_at_sell_gst_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_at_sell_gst_rate_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_aw_sell_wht_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_ts_sell_wht_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_al_ar_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_al_cfx_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_estimated_revenue { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_included_in_profit_share { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_charge_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_margin_percentage { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_ar_number_of_supporting_documents { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_invoice_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_pro_forma_revenue { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_prevent_invoice_print_grouping { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? jch_display_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ar_line_posting_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_order_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_op_product { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_product_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_e6 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_govt_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_e6_gateway_sell_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_jch_revenue_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_line_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_govt_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_cost_tax_amount_overridden { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_ap_document_received_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cost_supply_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_supply_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cal_ap_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_cal_ar_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_gb_cost_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_gb_sell_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_ap_cash_advance { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_ar_cash_advance { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_spot_cost { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_is_locked { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int jch_sort_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_sell_home_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_sell_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_sell_invoice_exchange { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? jch_ts_sell_gst_amt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_apportion_method { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int auto_adj { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jch_periodic_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string non_shipment_type { get; set; }
-    }
-
-    /// <summary>
-    /// SysEmailCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysEmailCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dept_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_code_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_code_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string subject { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string body_html { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? scheduled_at { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? sent_at { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? failed_at { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string failure_reason { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? last_attempt_at { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-    }
-
-    /// <summary>
-    /// JobNotesCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobNotesCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        /// description
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string text { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsOrderAddressCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsOrderAddressCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wso_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_source_address_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_source_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_attn { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_postal_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_tel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_mobile { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_ein_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_vat_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_usci { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_gov_reg_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_short_code { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingWhsOrderCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingWhsOrderCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wso_is_cancelled { get; set; }
-        /// <summary>
-        /// transport mode
-        /// </summary>
-        public string wso_transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_shipment_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_consign_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_cargo_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_house_bill { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_shipment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_goods_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_marks_nos { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_goods_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_goods_value_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_insurance_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_insurance_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_release_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_booking_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_cargo_ready { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_est_pickup { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_est_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_client_requested_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_freight_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_inco { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_additional_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_packing_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_actual_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_unit_of_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_actual_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_unit_of_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_actual_chargeable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_actual_chargeable_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? wso_volume_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_volume_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_volume_factor { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wso_total_package_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? wso_outer_packs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_pack_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_warehouse_location { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wso_is_split { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_origin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_destination_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_receipt_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_place_of_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_load_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_load_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_discharge_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_discharge_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_supplier_booking { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_delivery_due_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_doc_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_port_cargo_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_so_confirm_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_vgm_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_so_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_intended_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_cfs_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_si_cut_off { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_trade_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_short_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_temp_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_customer_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_customer_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_customer_so_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_oc_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_si_goods_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? wso_si_laden_on_board_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_si_vessel_voyage { get; set; }
-    }
-
-    /// <summary>
-    /// CountryCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class CountryCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        /// 1 = System
-        /// </summary>
-        public int is_system { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_dialing_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string address_formatting_rule { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string postcode_validation_rule { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string state_province_validation_rule { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rx_nk_local_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string rx_nk_air_waybill_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string iso_alpha3_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// OrgContactCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class OrgContactCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string contact_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string salutation { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string language { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string social_media_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string social_media_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string title { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string gender { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_category { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mobile { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string profile_photo { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// JobDocDataCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobDocDataCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string related_key { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string housebill_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string masterbill_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bill_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_city { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_postal { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string origin_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string destination_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string destination_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string place_of_receipt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_of_loading { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_of_discharge { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string place_of_delivery { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string voyage_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string flight_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string freight_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string inco_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string iata_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string account_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sci { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dv_carriage { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dv_customs { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string number_of_copy { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? number_of_original { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_rated { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_agreed { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string place_of_issue { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string issue_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_contact_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_name_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_name_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string place_of_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string place_of_receipt_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_of_discharge_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_of_loading_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_contact_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_name_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string additional_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string additional_value_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cargo_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cargo_value_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cbm_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string goods_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string gross_weight_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string marks_nos { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string no_of_package_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pay_at { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string place_of_issue_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string on_board_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string say_total { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wooden { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wooden_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consignee_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_agent_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np1_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string np2_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string as_agent_detail { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string as_agent_option { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string shipper_load_and_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string fcr_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string fcr_date_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string charge_line_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string default_template_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_data_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string feeder { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string voy { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? doc_actual_chargeable { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_actual_chargeable_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? doc_actual_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? doc_actual_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_additional_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_cargo_ready { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_delivery_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_freight_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? doc_goods_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_goods_value_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_inco { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_insurance_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? doc_insurance_value { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_pack_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_release_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_service_level { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? doc_total_package_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_unit_of_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_unit_of_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? doc_volume_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string doc_volume_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pay_at_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int doc_is_tigger_get_data { get; set; }
-    }
-
-    /// <summary>
-    /// SysEmailAttachmentCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysEmailAttachmentCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_pk { get; set; }
+        public string parent_id { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -8431,887 +423,31 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public int is_default_file { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
         public string create_user { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingWhsOrderAddressCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingWhsOrderAddressCreateUpdateDtoInput : EntityDto<long>
-    {
+        public string edi_number { get; set; }
         /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int wso_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_source_address_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_source_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_contact { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_attn { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address1 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address2 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_address3 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_state { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_postal_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_tel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_mobile { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_fax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_email { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_ein_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_vat_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_usci { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string wso_gov_reg_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_short_code { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingWhsOrderItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingWhsOrderItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_buyer { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_seller { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_item { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_plant_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_packlist_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_gross_wt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_gw_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_net_wt { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_nw_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_vol_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? woi_outer_pack { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? woi_inner_pack { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_outpack_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_innerpack_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? woi_pieces { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int woi_is_palletization { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int woi_is_battery_included { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int woi_is_dg { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_dg_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_dg_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_org_header_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string woi_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_doc_pk { get; set; }
-        /// <summary>
-        /// hs code
-        /// </summary>
-        public string woi_hs_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sync_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? sync_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_si_gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? woi_si_cbm { get; set; }
-    }
-
-    /// <summary>
-    /// SysGroupCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysGroupCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_admin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// OrgDetailCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class OrgDetailCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_debtor { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_creditor { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_category { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_external_creditor_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ap_credit_limit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ap_payment_term_days { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_payment_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_withholding_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bank_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_category { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_external_debtor_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_credit_limit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_temp_credit_limit_increase { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_temp_credit_limit_increase_expiry { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_credit_on_hold { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_credit_approved { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_credit_approved_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_combined_statement_invoice { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_credit_rating { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_use_settlement_group_credit_limit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_account_and_credit_review_due { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_eft_customs_payment_method { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ar_withholding_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_client_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_creditor_group { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ar_debtor_group { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string controlling_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string system_company { get; set; }
-    }
-
-    /// <summary>
-    /// BaiwangInvoiceLinesCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class BaiwangInvoiceLinesCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string baiwang_invoice_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tth_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string source_ttl_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string merge_group { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string display_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_merged { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int line_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string goods_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string spec_model { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tax_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tax_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? amount_with_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string job_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string billing_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string department_pk { get; set; }
-    }
-
-    /// <summary>
-    /// RoutingCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class RoutingCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1=active, 0=inactive
-        /// </summary>
-        public int routing_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_transport_mode { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int routing_leg_order { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_transport_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_voyage_flight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_load_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_discharge_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_atd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_ata { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_carrier { get; set; }
-        /// <summary>
-        /// Parent Type
-        /// </summary>
-        public string routing_parent_type { get; set; }
-        /// <summary>
-        /// Parent PK
-        /// </summary>
-        public string routing_parent_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_discharge_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string routing_load_port_name { get; set; }
-    }
-
-    /// <summary>
-    /// SysEmailRecipientCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysEmailRecipientCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string display_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string recipient_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsSoReleaseHistoryCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsSoReleaseHistoryCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int release_version { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string document_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? release_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string release_by { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_latest { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string release_reason { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// SysGroupPermissionCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysGroupPermissionCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string group_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dept_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_allow { get; set; }
-    }
-
-    /// <summary>
-    /// OrgTaxCodeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class OrgTaxCodeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cus_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string org_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// JchChargeTemplateCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JchChargeTemplateCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ledger { get; set; }
-        /// <summary>
         ///
         /// </summary>
-        public string org_code_type { get; set; }
+        public string ref_no { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string org_code { get; set; }
+        public int is_auto { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string remarks { get; set; }
+        public string from_docs_edi { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string create_user { get; set; }
+        public string processing_log { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
+        public string processing_status_code { get; set; }
     }
 
     /// <summary>
@@ -9527,55 +663,107 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// ExchangeRateCreateUpdateDtoInput
+    /// AuditLogCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class ExchangeRateCreateUpdateDtoInput : EntityDto<long>
+    public partial class AuditLogCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tenantid { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public long? userid { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string servicename { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string methodname { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parameters { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string returnvalue { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime executiontime { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int executionduration { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string clientipaddress { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string clientname { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string browserinfo { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exceptionmessage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exception { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public long? impersonatoruserid { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? impersonatortenantid { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customdata { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+    }
+
+    /// <summary>
+    /// SysEmailAttachmentCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysEmailAttachmentCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
         /// </summary>
         public string pk { get; set; }
         /// <summary>
-        /// 1 = Active
+        ///
         /// </summary>
-        public int is_active { get; set; }
+        public string email_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string exrate_type { get; set; }
+        public string file_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string exrate_start { get; set; }
+        public string file_path { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string exrate_end { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_sys_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_org_header { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_buy_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_sell_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int exrate_is_system { get; set; }
+        public int is_default_file { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -9584,41 +772,13 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_from { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_to { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? exrate_end_datetime { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_from_normalized { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? exrate_start_datetime { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exrate_to_normalized { get; set; }
     }
 
     /// <summary>
-    /// SysGroupPermissionNameCreateUpdateDtoInput
+    /// WhsInventoryCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class SysGroupPermissionNameCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsInventoryCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -9627,47 +787,67 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string group_permission_pk { get; set; }
+        public string inbound_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string permission_name { get; set; }
-    }
-
-    /// <summary>
-    /// WhsDeliveryDockCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsDeliveryDockCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string inbound_item_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string warehouse_pk { get; set; }
+        public System.DateTime? entry_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string dock_code { get; set; }
+        public string goods_receipt_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string dock_name { get; set; }
+        public string agent_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string address { get; set; }
+        public string factory_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string contact { get; set; }
+        public string destination { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string phone { get; set; }
+        public string commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_declaration_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_location { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -9675,10 +855,6 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
         public string create_user { get; set; }
         /// <summary>
         ///
@@ -9687,395 +863,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string branch_pk { get; set; }
+        public decimal? hold_qty { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string company_pk { get; set; }
+        public string whs_market { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string dept_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dock_type { get; set; }
-    }
-
-    /// <summary>
-    /// SysGroupUserCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysGroupUserCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string group_pk { get; set; }
-    }
-
-    /// <summary>
-    /// JchChargeTemplateLineCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JchChargeTemplateLineCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string charge_template_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? seq { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string charge_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? vat_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// JobMawbCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobMawbCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = Active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_prefix { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int mwb_is_borrowed { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_borrowed_from { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_lend_to { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_return_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_sys_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_sys_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mwb_con_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// TtlTempLinesCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class TtlTempLinesCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// related jch_job_charge pk
-        /// </summary>
-        public string job_charge_pk { get; set; }
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ttl_is_cancelled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_line_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ttl_sequence { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_gstvat { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_gstvat_basis { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_withholding_tax { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_unit_qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_ts_unit_price { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_ts_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_ts_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_home_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_home_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_exchange_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ttl_post_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_post_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? ttl_reverse_period { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_reverse_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ttl_is_final_charge { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_rev_recognition_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_tth { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_job { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_company { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_billing_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_govt_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_gstvat_extra { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_tax_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_gb_tax_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_temp_number { get; set; }
-        /// <summary>
-        /// 临时账单号
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_home_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? ttl_invoice_exchange { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_consolidated_invoice_ref { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_gstvat_tax_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ap_tax_invoice_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int ttl_ap_is_request_pay_lock { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string non_shipment_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_periodic_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ttl_sub_type { get; set; }
-    }
-
-    /// <summary>
-    /// WhsDeliveryPortCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsDeliveryPortCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string delivery_dock_pk { get; set; }
+        public string whs_market_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -10083,131 +879,19 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string create_user { get; set; }
+        public string whs_order_item_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        /// Creation Time
-        /// </summary>
-        public string port_type { get; set; }
-    }
-
-    /// <summary>
-    /// TaxIdCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class TaxIdCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = Active
-        /// </summary>
-        public int is_active { get; set; }
+        public string whs_order_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string tax_code { get; set; }
+        public decimal? hold_package { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string tax_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_extra_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_country { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_vat_class { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_system_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tax_rate { get; set; }
-    }
-
-    /// <summary>
-    /// SunTransactionCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SunTransactionCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_ledger { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? sun_invoice_amount { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_invoice_currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_billing_party { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_charge_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_shipment_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sun_etd { get; set; }
+        public decimal? package_quantity { get; set; }
     }
 
     /// <summary>
@@ -10287,10 +971,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// SysUserHeaderTemplateCreateUpdateDtoInput
+    /// WhsEDocsCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class SysUserHeaderTemplateCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsEDocsCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -10299,15 +983,27 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string user_pk { get; set; }
+        public string parent_table { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string header_table_name { get; set; }
+        public string related_key { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string template_name { get; set; }
+        public string file_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_path { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ref_no { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -10315,7 +1011,115 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string header_json { get; set; }
+        public System.DateTime? received_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string department_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        /// 1 = ebooking visible
+        /// </summary>
+        public int is_ebooking_visible { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_type_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_type_name { get; set; }
+        /// <summary>
+        /// warehouse order pk
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_forward { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? gen_edi_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_gen_edi { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_invoice_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_line_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_published { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string published_by { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? published_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? version_no { get; set; }
+    }
+
+    /// <summary>
+    /// SysEmailRecipientCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysEmailRecipientCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string display_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string recipient_type { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -10327,11 +1131,275 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// AuditLogCreateUpdateDtoInput
+    /// WhsInventoryTransactionCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class AuditLogCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsInventoryTransactionCreateUpdateDtoInput : EntityDto<long>
     {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inventory_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string transaction_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string business_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_order_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inbound_order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string outbound_order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_declaration_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string truck_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? change_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? before_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? after_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? change_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? before_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? after_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? change_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? before_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? after_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? transaction_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string load_plan_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string load_plan_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? package_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? after_package_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? before_package_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? change_package_quantity { get; set; }
+    }
+
+    /// <summary>
+    /// BaiwangAccountCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class BaiwangAccountCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string department_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_tax_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string digital_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string base_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string app_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string app_secret { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string password { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_auth_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string salt_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string callback_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_production { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string simulated_tax_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// SysSettingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysSettingCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -10343,70 +1411,18 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string servicename { get; set; }
+        public string name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string methodname { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parameters { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string returnvalue { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime executiontime { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int executionduration { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string clientipaddress { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string clientname { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string browserinfo { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exceptionmessage { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string exception { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public long? impersonatoruserid { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? impersonatortenantid { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customdata { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
+        public string value { get; set; }
     }
 
     /// <summary>
-    /// VatChargeMappingCreateUpdateDtoInput
+    /// WhsSoReleaseHistoryCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class VatChargeMappingCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsSoReleaseHistoryCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -10415,151 +1431,31 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public int is_active { get; set; }
+        public string whs_order_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string sys_branch { get; set; }
+        public int release_version { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string sys_company { get; set; }
+        public string document_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string charge_code { get; set; }
+        public System.DateTime? release_time { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string charge_code_pk { get; set; }
+        public string release_by { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string local_charge_desc { get; set; }
+        public int is_latest { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string commodity_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_classification_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_classification_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tax_rate { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string tax_local_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string unit_local_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sys_dept { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingSysUserWarehouseCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingSysUserWarehouseCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-    }
-
-    /// <summary>
-    /// WhsDeliveryReminderConfigCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsDeliveryReminderConfigCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string config_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string config_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string reminder_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string time_zone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? send_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string send_days { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string recipient_emails { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cc_emails { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bcc_emails { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_subject { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int max_retry_count { get; set; }
+        public string release_reason { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -10571,266 +1467,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// PacJobPackingCreateUpdateDtoInput
+    /// WhsOutboundCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class PacJobPackingCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int pac_is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? pac_package_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_pack_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? pac_container_packing_order { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_chargeable_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_volume_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_length { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_height { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_width { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? pac_actual_volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_actual_volume_uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_harmonised_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_marks_and_numbers { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_shp { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_ref_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_bkg { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_chargeable_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_volume_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? pac_container_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_container_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_container_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_seal_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int pac_is_soc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_remark { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pac_e_bkg { get; set; }
-    }
-
-    /// <summary>
-    /// AtdMappingPortCodeCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class AtdMappingPortCodeCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string port_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mapping_port_code { get; set; }
-    }
-
-    /// <summary>
-    /// WhsDeliveryReminderLogCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsDeliveryReminderLogCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string config_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string reminder_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? report_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? scheduled_send_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? actual_send_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string recipient_emails { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cc_emails { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bcc_emails { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_subject { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string trigger_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int retry_count { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_log_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string error_message { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string skip_reason { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string attachment_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsInboundCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsInboundCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsOutboundCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -10843,31 +1483,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string goods_receipt_number { get; set; }
+        public string goods_outbound_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string truck_number { get; set; }
+        public string forwarder { get; set; }
         /// <summary>
         ///
         /// </summary>
         public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string purchase_order { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_declaration_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string agent_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -10881,13 +1505,77 @@ namespace SjcEBooking.Application.Po.Dto
         /// </summary>
         public string status { get; set; }
         /// <summary>
-        /// Creation Time
+        ///
         /// </summary>
-        public string sys_receipt_number { get; set; }
+        public string load_plan_pk { get; set; }
         /// <summary>
-        /// Creator User
+        ///
+        /// </summary>
+        public string sys_outbound_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string container_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? outbound_date { get; set; }
+        /// <summary>
+        ///
         /// </summary>
         public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string container_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string seal_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tare_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remark { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_delivery_dock { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_delivery_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_delivery_port_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_delivery_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? whs_laden_on_board_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_voyage { get; set; }
     }
 
     /// <summary>
@@ -10987,10 +1675,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// CslConBookingCreateUpdateDtoInput
+    /// AtdMappingPortCodeCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class CslConBookingCreateUpdateDtoInput : EntityDto<long>
+    public partial class AtdMappingPortCodeCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -10999,19 +1687,111 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string csl_consol { get; set; }
+        public string port_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string csl_booking { get; set; }
+        public string mapping_port_code { get; set; }
     }
 
     /// <summary>
-    /// SysSettingCreateUpdateDtoInput
+    /// OrgBankMappingCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class SysSettingCreateUpdateDtoInput : EntityDto<long>
+    public partial class OrgBankMappingCreateUpdateDtoInput : EntityDto<long>
     {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bank_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsOutboundItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsOutboundItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_declaration_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string truck_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? storage_days { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_inbound_order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? related_inbound_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -11023,19 +1803,115 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public int? tenantid { get; set; }
+        public decimal? cbm { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public long? userid { get; set; }
+        public string inventory_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string name { get; set; }
+        public string load_plan_item_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string value { get; set; }
+        public string whs_order_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string container_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? outbound_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? package_quantity { get; set; }
+    }
+
+    /// <summary>
+    /// WhsDeliveryDockCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsDeliveryDockCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dock_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dock_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dept_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dock_type { get; set; }
     }
 
     /// <summary>
@@ -11244,6 +2120,1622 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string seller_external_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsLoadPlanCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsLoadPlanCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string load_plan_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mattel_tp_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string outbound_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ship_plan_week { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? outbound_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string outbound_so { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string plant_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipping_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_of_discharge { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string market_destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string carrier { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string container_size { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string abc_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string outbound_bl { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string container_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string seal_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string voyage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string origin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pol { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pod { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string final_destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cy_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string forwarder { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string generated_outbound_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string generated_outbound_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        /// Creator User
+        /// </summary>
+        public string sys_load_plan_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tare_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string special_instruction { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mattel_to_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string si_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vgm_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string carrier_so_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+    }
+
+    /// <summary>
+    /// WhsWarehouseCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsWarehouseCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string short_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int warehouse_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string province { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string district { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string detail_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string zip_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string contact_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string contact_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string contact_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string detail_address2 { get; set; }
+    }
+
+    /// <summary>
+    /// PubHolidayCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PubHolidayCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pub_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string leave_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string local_leave_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_name_cn { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_name_en { get; set; }
+    }
+
+    /// <summary>
+    /// WhsDeliveryPortCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsDeliveryPortCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_dock_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        /// Creation Time
+        /// </summary>
+        public string port_type { get; set; }
+    }
+
+    /// <summary>
+    /// WhsLoadPlanItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsLoadPlanItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string load_plan_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inbound_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inbound_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? entry_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string goods_receipt_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string agent_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_declaration_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_location { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? plan_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? storage_days { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inventory_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_order_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? carton_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string packing_list_number { get; set; }
+    }
+
+    /// <summary>
+    /// WhsWarehouseDeptCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsWarehouseDeptCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dept_pk { get; set; }
+    }
+
+    /// <summary>
+    /// PacJobPackingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PacJobPackingCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int pac_is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? pac_package_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? pac_container_packing_order { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_chargeable_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_length { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_height { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_width { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? pac_actual_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_actual_volume_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_harmonised_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_marks_and_numbers { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_shp { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_ref_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_bkg { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_chargeable_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_volume_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? pac_container_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_container_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_container_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_seal_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int pac_is_soc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_pack_type_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_remark { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pac_e_bkg { get; set; }
+    }
+
+    /// <summary>
+    /// JobApproveCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobApproveCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table_code { get; set; }
+        /// <summary>
+        /// 1 = active, 0 = inactive
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string request_unique_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string request_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? request_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string approve_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? approve_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string approve_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string approve_remark { get; set; }
+        /// <summary>
+        /// 1 = reopen, 2 = voidInvoice, 3 = exchangeRate
+        /// </summary>
+        public int approve_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string department_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public long? approve_user_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public long request_user_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_type { get; set; }
+    }
+
+    /// <summary>
+    /// PoLineCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PoLineCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// po head pk
+        /// </summary>
+        public string po_head_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        /// line number
+        /// </summary>
+        public int line_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string product_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string product_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string line_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string hs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ordered_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? expected_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? booked_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? packed_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string qty_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? inner_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? item_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? line_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string volume_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? width { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? height { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? length { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string required_exworks_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string required_instore_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ship_start_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ship_end_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string early_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string late_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string line_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sub_line_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_priority_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string additional_info { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string special_instruction { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string additional_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string incoterm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string confirm_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// BkgBookingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class BkgBookingCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int bkg_is_cancelled { get; set; }
+        /// <summary>
+        /// transport mode
+        /// </summary>
+        public string bkg_transport_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_shipment_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_phase { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_consign_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_cargo_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_consol_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_house_bill { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_shipment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int bkg_is_forward_registered { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_goods_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_marks_nos { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? bkg_goods_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_goods_value_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? bkg_insurance_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_insurance_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_packing_order { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_release_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_export_depot_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_import_depot_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_booking_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_tranship_agent_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_delivery_agent_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_a_rcv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_cargo_ready { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_est_pickup { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_est_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_client_requested_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_freight_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_inco { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_additional_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_packing_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? bkg_actual_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_unit_of_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? bkg_actual_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_unit_of_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? bkg_actual_chargeable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? bkg_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_volume_factor { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? bkg_total_package_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? bkg_outer_packs { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_shipped_on_board { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_shipped_on_board_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_warehouse_location { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_coload_master_shipment { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_split_switch_shipment { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int bkg_is_split_shipment { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_one_time_quote { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_origin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_place_of_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_place_of_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_load_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_discharge_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_carrier_contract_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_preferred_carrier { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_booking_allocation_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_container_load_plan { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_company_tariff_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_supplier_booking { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_gateway_service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_delivery_due_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? bkg_transit_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_transit_time_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_job_rep_cs { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_job_rep_cs_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_job_rep_ops { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_job_rep_ops_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_job_rep_sales { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_job_rep_sales_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_doc_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_port_cargo_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_so_confirm_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_vgm_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_destination_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_discharge_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_load_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_origin_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_place_of_delivery_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_place_of_receipt_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_so_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_actual_chargeable_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_volume_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_pack_type_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_preferred_carrier_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_dagent_fee { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_ebooking_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int bkg_is_ebooking { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int bkg_allow_bcn { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_agent_system_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_receiving_agent_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_vessel { get; set; }
+        /// <summary>
+        /// cargowise booking number
+        /// </summary>
+        public string bkg_voyage { get; set; }
+    }
+
+    /// <summary>
+    /// WhsMarketCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsMarketCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string plant_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipping_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_code { get; set; }
+        /// <summary>
+        /// port of discharge code
+        /// </summary>
+        public string port_of_discharge { get; set; }
+        /// <summary>
+        /// destination code
+        /// </summary>
+        public string destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        /// consignee code
+        /// </summary>
+        public string consignee_code { get; set; }
+        /// <summary>
+        /// consignee pk
+        /// </summary>
+        public string consignee_pk { get; set; }
+        /// <summary>
+        /// destination name
+        /// </summary>
+        public string destination_name { get; set; }
+        /// <summary>
+        /// market type
+        /// </summary>
+        public string market_type { get; set; }
+        /// <summary>
+        /// notify party code
+        /// </summary>
+        public string notify_party_code { get; set; }
+        /// <summary>
+        /// notify party pk
+        /// </summary>
+        public string notify_party_pk { get; set; }
+        /// <summary>
+        /// port of discharge name
+        /// </summary>
+        public string port_of_discharge_name { get; set; }
+        /// <summary>
+        /// so market
+        /// </summary>
+        public string so_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string market_related_type { get; set; }
+    }
+
+    /// <summary>
+    /// WhsOrderAddressCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsOrderAddressCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int wso_is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_source_address_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_source_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_attn { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_postal_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_tel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_mobile { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_ein_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_vat_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_usci { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_gov_reg_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_short_code { get; set; }
+    }
+
+    /// <summary>
+    /// SysUserHeaderTemplateCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysUserHeaderTemplateCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string header_table_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string header_json { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -11691,10 +4183,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// WhsHolidayCreateUpdateDtoInput
+    /// PoSubLineCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class WhsHolidayCreateUpdateDtoInput : EntityDto<long>
+    public partial class PoSubLineCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -11702,320 +4194,28 @@ namespace SjcEBooking.Application.Po.Dto
         public string pk { get; set; }
         /// <summary>
         ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? holiday_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string holiday_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string holiday_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// WhsInboundItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsInboundItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string uom { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? actual_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? planned_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_declaration_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_match { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? whs_no_of_pieces { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-    }
-
-    /// <summary>
-    /// PubHolidayCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class PubHolidayCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string pub_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string leave_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string local_leave_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_name_cn { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_name_en { get; set; }
-    }
-
-    /// <summary>
-    /// WhsOrderSiItemCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsOrderSiItemCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_parent_table { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_parent_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_invoice_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_packing_list_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_item_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_item_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int? whs_si_package { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? whs_si_pieces { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? whs_si_gross_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? whs_si_net_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? whs_si_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int whs_si_is_palletization { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int whs_si_is_battery_included { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_hs_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_si_status { get; set; }
-    }
-
-    /// <summary>
-    /// PoLineCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class PoLineCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// po head pk
         /// </summary>
         public string po_head_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_active { get; set; }
+        public string po_line_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
         public string po_number { get; set; }
         /// <summary>
-        /// line number
+        ///
         /// </summary>
-        public int line_number { get; set; }
+        public string unit_price { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string product_code { get; set; }
+        public string bulk_qual { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string product_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string line_reference { get; set; }
+        public string style_number { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12023,119 +4223,43 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public decimal? ordered_qty { get; set; }
+        public string quota_cate { get; set; }
+        /// <summary>
+        /// seq
+        /// </summary>
+        public int seq_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? expected_qty { get; set; }
+        public string relation_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? booked_qty { get; set; }
+        public int? qty { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? packed_qty { get; set; }
+        public string uom { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string qty_unit { get; set; }
+        public string product_qual { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? inner_pack { get; set; }
+        public string size_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? item_price { get; set; }
+        public string dest_type { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? line_price { get; set; }
+        public string char_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? volume { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string volume_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? width { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? height { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? length { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string required_exworks_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string required_instore_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ship_start_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ship_end_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string early_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string late_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string line_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string sub_line_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_priority_line { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string additional_info { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string special_instruction { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string additional_terms { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string incoterm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string confirm_no { get; set; }
+        public string size_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12144,6 +4268,366 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// FavMenuCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class FavMenuCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string menu_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int sort_order { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsDeliveryReminderConfigCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsDeliveryReminderConfigCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string config_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string config_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string reminder_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string time_zone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? send_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string send_days { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string recipient_emails { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cc_emails { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bcc_emails { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email_subject { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int max_retry_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingSysGroupCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingSysGroupCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string is_admin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingWhsOrderAddressCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingWhsOrderAddressCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int wso_is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_source_address_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_source_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_attn { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_postal_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_tel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_mobile { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_ein_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_vat_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_usci { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_gov_reg_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_short_code { get; set; }
+    }
+
+    /// <summary>
+    /// TakShipBusinessCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class TakShipBusinessCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string voyage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mmsi { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string imo { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string flag_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string flag_name_cn { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel_owner { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string new_crawl_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string track_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consol_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mbl_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel_builder { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string latitude { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string longitude { get; set; }
     }
 
     /// <summary>
@@ -12255,10 +4739,1818 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// BkgBookingCreateUpdateDtoInput
+    /// AirlinesCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class BkgBookingCreateUpdateDtoInput : EntityDto<long>
+    public partial class AirlinesCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string three_char { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string two_character_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string numeric_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string airline_name1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string airline_name2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address_line1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address_line2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string airline_city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string airline_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string postcode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string airline_country { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cass_controlled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsDeliveryReminderLogCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsDeliveryReminderLogCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string config_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string reminder_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? report_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? scheduled_send_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? actual_send_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string recipient_emails { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cc_emails { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bcc_emails { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email_subject { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string trigger_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int retry_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_log_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string error_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string skip_reason { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string attachment_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingSysGroupPermissionNameCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingSysGroupPermissionNameCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string permission_name { get; set; }
+    }
+
+    /// <summary>
+    /// TakShipBusinessDetailsCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class TakShipBusinessDetailsCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// TAK_SHIP_BUSINESS PK
+        /// </summary>
+        public string tak_ship_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_initial_draught { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_restart_draught { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_cn_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_country_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_country_cn_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_port_cn_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_port_country_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_port_country_cn_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string time_long { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string time_speed_array { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string max_speed { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string medium_speed { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string voyage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string time_array { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string speed_array { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string eta_flag { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_port_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string start_port_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string end_port_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string draught { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// JchChargeTemplateCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JchChargeTemplateCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ledger { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_code_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// BaiwangInvoiceCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class BaiwangInvoiceCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string serial_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string biz_order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string digit_invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_total_price_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string buyer_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string seller_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pdf_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string deliver_short_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string buyer_tax_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string error_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string error_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_red_invoice { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string origin_serial_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? red_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remark { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string seller_tax_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? submit_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? success_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vat_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_deliver_short_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_digit_invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? red_invoice_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? red_invoice_total_price_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_order_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_pdf_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_serial_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string red_status_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inv_end_place { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inv_goods_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inv_start_place { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inv_transport_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inv_transport_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_transport_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string department_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string source_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string baiwang_consolidated_invoice_ref { get; set; }
+    }
+
+    /// <summary>
+    /// WhsHolidayCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsHolidayCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? holiday_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string holiday_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string holiday_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// SysCompanyCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysCompanyCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string business_reg_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string business_reg_no2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_registration_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string postal_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string website { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_gst_registered { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_gst_cash_basis { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_withholding_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_withholding_tax_cash_basis { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string home_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// BankCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class BankCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bank_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string account_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string account_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bank_abbreviation { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string account_eft { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string gl_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bank_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string swift { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cn_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cn_name { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingSysGroupUserCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingSysGroupUserCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_pk { get; set; }
+    }
+
+    /// <summary>
+    /// JobPoCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobPoCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipment_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ref_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? package { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string packtype { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_head_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// JchChargeTemplateLineCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JchChargeTemplateLineCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string charge_template_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? seq { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string charge_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? vat_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingSysUserCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingSysUserCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int can_login { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_admin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string short_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ui_language { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string login_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string full_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string gender { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string title { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string work_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string work_extension { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mobile_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? last_password_change_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int password_never_expire { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? next_review_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_logon_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_robot { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_two_factor_authentication_enabled { get; set; }
+        /// <summary>
+        /// Last Modification Time
+        /// </summary>
+        public string baiwang_digital_account { get; set; }
+        /// <summary>
+        /// LastModifier User
+        /// </summary>
+        public string broker_id { get; set; }
+        /// <summary>
+        /// 百望数电账号，用于电子开发票
+        /// </summary>
+        public string commission_basis { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string departure_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string employment_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string home_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string home_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_sales_rep { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_logon_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_logon_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string profile_photo { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_signature { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string home_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string role_type { get; set; }
+    }
+
+    /// <summary>
+    /// ConCostCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ConCostCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cost_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ts_cost_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ts_gst_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? home_cost_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string billing_party_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string apportion_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string payment_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string payment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bank_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_ar_invoice { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_ap_invoice { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consol_cost_owner { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rating_behavior { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? chargebale_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? container_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? home_sell_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ts_sell_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ts_sell_gst_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? qty { get; set; }
+    }
+
+    /// <summary>
+    /// WhsOrderSiItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsOrderSiItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_packing_list_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_item_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_item_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? whs_si_package { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? whs_si_pieces { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? whs_si_gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? whs_si_net_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? whs_si_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int whs_si_is_palletization { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int whs_si_is_battery_included { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_hs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_si_status { get; set; }
+    }
+
+    /// <summary>
+    /// CommodityCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class CommodityCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        /// Y = forwarding
+        /// </summary>
+        public string is_forwarding { get; set; }
+        /// <summary>
+        /// Y = shipping
+        /// </summary>
+        public string is_shipping { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        /// Y = hazardous
+        /// </summary>
+        public string is_hazardous { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// SysDeptCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysDeptCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        /// LastModifier User
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_warehouse { get; set; }
+        /// <summary>
+        /// is warehouse
+        /// </summary>
+        public string logo_base64 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string language { get; set; }
+    }
+
+    /// <summary>
+    /// OrgArTermsCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class OrgArTermsCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_invoice_term { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_invoice_days { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string payment_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_detail { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string direction { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string transport_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// ContainerTypeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ContainerTypeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string container_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string iata_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? teu { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? height { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? length { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? width { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tare_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? capacity_m3 { get; set; }
+        /// <summary>
+        /// 1 = ISO
+        /// </summary>
+        public int iso { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string iso_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string iso_size { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string iso_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// TBackgroundJobInfoCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class TBackgroundJobInfoCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        ///
+        /// </summary>
+        public string exec_env { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_abandoned { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_args { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? last_try_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime next_try_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int priority { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int try_count { get; set; }
+    }
+
+    /// <summary>
+    /// SysUserCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysUserCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int can_login { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_admin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string short_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ui_language { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string login_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string full_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string gender { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string title { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string work_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string work_extension { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mobile_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string employment_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string departure_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_signature { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string profile_photo { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string broker_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? last_password_change_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int password_never_expire { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? next_review_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string home_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string home_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_logon_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_logon_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_logon_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_robot { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_sales_rep { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string commission_basis { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_two_factor_authentication_enabled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string baiwang_digital_account { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingBkgBookingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingBkgBookingCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -12431,7 +6723,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
+        public string bkg_actual_chargeable_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
         public decimal? bkg_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_volume_weight_unit { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12448,6 +6748,10 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string bkg_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_pack_type_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12487,7 +6791,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
+        public string bkg_origin_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
         public string bkg_destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_destination_name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12495,7 +6807,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
+        public string bkg_place_of_receipt_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
         public string bkg_place_of_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_place_of_delivery_name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12503,7 +6823,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
+        public string bkg_load_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
         public string bkg_discharge_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_discharge_port_name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12512,6 +6840,10 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string bkg_preferred_carrier { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_preferred_carrier_name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12551,11 +6883,11 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_job_rep_cs { get; set; }
+        public string bkg_job_rep_sales { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string bkg_job_rep_cs_name { get; set; }
+        public string bkg_job_rep_sales_name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12567,11 +6899,11 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_job_rep_sales { get; set; }
+        public string bkg_job_rep_cs { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string bkg_job_rep_sales_name { get; set; }
+        public string bkg_job_rep_cs_name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12583,14 +6915,6 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_doc_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_port_cargo_cut_off_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
         public string bkg_so_confirm_date { get; set; }
         /// <summary>
         ///
@@ -12599,31 +6923,11 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_destination_name { get; set; }
+        public string bkg_doc_cut_off_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string bkg_discharge_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_load_port_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_origin_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_place_of_delivery_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_place_of_receipt_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_po_number { get; set; }
+        public string bkg_port_cargo_cut_off_date { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12631,19 +6935,7 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_actual_chargeable_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_volume_weight_unit { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_pack_type_desc { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bkg_preferred_carrier_name { get; set; }
+        public string bkg_po_number { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12651,11 +6943,7 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_ebooking_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int bkg_is_ebooking { get; set; }
+        public string bkg_org_header_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -12667,19 +6955,1511 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string bkg_agent_system_no { get; set; }
+        public string bkg_agent_org_header_pk { get; set; }
         /// <summary>
         ///
+        /// </summary>
+        public string bkg_consignee_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_shipper_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bkg_agent_system_no { get; set; }
+        /// <summary>
+        /// cargowise booking number
         /// </summary>
         public string bkg_receiving_agent_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string bkg_vessel { get; set; }
+        public int bkg_is_deactive { get; set; }
         /// <summary>
-        /// cargowise booking number
+        ///
         /// </summary>
-        public string bkg_voyage { get; set; }
+        public long? source_email_id { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingShipperRelationConsigneeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingShipperRelationConsigneeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consignee_org_header_pk { get; set; }
+    }
+
+    /// <summary>
+    /// CslConBookingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class CslConBookingCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string csl_consol { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string csl_booking { get; set; }
+    }
+
+    /// <summary>
+    /// WhsOrderCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsOrderCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int wso_is_cancelled { get; set; }
+        /// <summary>
+        /// transport mode
+        /// </summary>
+        public string wso_transport_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_shipment_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_consign_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_cargo_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_house_bill { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_shipment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_goods_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_marks_nos { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_goods_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_goods_value_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_insurance_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_insurance_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_release_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_booking_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_cargo_ready { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_est_pickup { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_est_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_client_requested_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_freight_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_inco { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_additional_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_packing_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_actual_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_unit_of_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_actual_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_unit_of_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_actual_chargeable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_actual_chargeable_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_volume_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_volume_factor { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wso_total_package_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wso_outer_packs { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_pack_type_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_warehouse_location { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int wso_is_split { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_origin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_origin_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_destination_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_receipt_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_delivery_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_load_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_load_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_discharge_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_discharge_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_supplier_booking { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_delivery_due_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_doc_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_port_cargo_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_so_confirm_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_vgm_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_so_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_intended_vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_trade_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_si_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_cfs_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_short_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_ebooking_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_temp_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_customer_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_customer_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_customer_so_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_oc_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_si_goods_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? wso_si_laden_on_board_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_si_vessel_voyage { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingShipperRelationUserCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingShipperRelationUserCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_pk { get; set; }
+    }
+
+    /// <summary>
+    /// ConfNoticeTriggerCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ConfNoticeTriggerCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int has_enable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string trigger_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string trigger_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string trigger_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string trigger_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rule_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rule_text { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string is_send_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string barnch_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string notice_subject { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string content { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jump_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string notice_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingWhsOrderCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingWhsOrderCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int wso_is_cancelled { get; set; }
+        /// <summary>
+        /// transport mode
+        /// </summary>
+        public string wso_transport_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_shipment_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_consign_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_cargo_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_house_bill { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_shipment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_goods_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_marks_nos { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_goods_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_goods_value_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_insurance_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_insurance_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_release_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_booking_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_cargo_ready { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_est_pickup { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_est_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_client_requested_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_freight_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_inco { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_additional_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_packing_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_actual_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_unit_of_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_actual_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_unit_of_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_actual_chargeable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_actual_chargeable_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wso_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_volume_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_volume_factor { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wso_total_package_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wso_outer_packs { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_pack_type_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_warehouse_location { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int wso_is_split { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_origin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_origin_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_destination_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_receipt_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_place_of_delivery_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_load_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_load_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_discharge_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_discharge_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_supplier_booking { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_delivery_due_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_doc_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_port_cargo_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_so_confirm_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_vgm_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_so_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_intended_vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_cfs_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_si_cut_off { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_trade_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_short_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_temp_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_customer_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_customer_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_customer_so_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_oc_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_si_goods_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? wso_si_laden_on_board_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_si_vessel_voyage { get; set; }
+    }
+
+    /// <summary>
+    /// WhsOrderItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsOrderItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_buyer { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_seller { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_item { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_plant_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_packlist_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_gross_wt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_gw_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_net_wt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_nw_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_vol_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? woi_outer_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? woi_inner_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_outpack_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_innerpack_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? woi_pieces { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int woi_is_palletization { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int woi_is_battery_included { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int woi_is_dg { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_dg_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_dg_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_market_pk { get; set; }
+        /// <summary>
+        /// hs code
+        /// </summary>
+        public string woi_hs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_doc_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sync_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? sync_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wso_ebooking_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_si_gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_si_cbm { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingShipperRelationCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingShipperRelationCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// TthTransactionHeaderCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class TthTransactionHeaderCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_consolidated_invoice_ref { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_job_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_ledger { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_sub_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_due_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_gst_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_withholding_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_ts_total { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_home_total { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_ts_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tth_age_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tth_post_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_post_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_category { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_payment_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_receipt_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tth_invoice_approved { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_fully_paid_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tth_invoice_printed { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int tth_is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_outstanding_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_ts_outstanding_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tth_transaction_created_by_matching { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_term { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? tth_invoice_term_days { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_requisition_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_requisition_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_bank { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_billing_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_statement { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_compliance_document_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_audited_by { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_approved_by { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_payment_reference_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_home_tax_amount_other_taxes { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_ts_tax_amount_other_taxes { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_document_received_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_match_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_match_status_reason_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_gb_tax_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_ctth_cash_advance_request_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_override_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_create_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_create_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_matching_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_home_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tth_invoice_exchange { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_tax_invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int tth_vat_has_merge { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_vat_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_baiwang_serial_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_baiwang_red_serial_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_allocated_ap_tth { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_allocated_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? tth_allocated_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string non_shipment_type { get; set; }
+        /// <summary>
+        /// Creation Time
+        /// </summary>
+        public string tth_periodic_type { get; set; }
+        /// <summary>
+        /// Creator User
+        /// </summary>
+        public string tth_transaction_date { get; set; }
+        /// <summary>
+        /// Last Modification Time
+        /// </summary>
+        public string tth_account_period { get; set; }
+    }
+
+    /// <summary>
+    /// ShippingLinesCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ShippingLinesCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string carrier_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string scac_code { get; set; }
+        /// <summary>
+        /// Y = NVO
+        /// </summary>
+        public string is_nvo { get; set; }
+        /// <summary>
+        /// Y = Ocean Carrier Messaging
+        /// </summary>
+        public string ocean_carrier_messaging { get; set; }
+        /// <summary>
+        /// Y = Global Sailing Schedule
+        /// </summary>
+        public string global_sailing_schedule { get; set; }
+        /// <summary>
+        /// Y = Container Automation
+        /// </summary>
+        public string container_automation { get; set; }
+        /// <summary>
+        /// Y = eSI
+        /// </summary>
+        public string e_si { get; set; }
+        /// <summary>
+        /// Y = eVGM
+        /// </summary>
+        public string e_vgm { get; set; }
+        /// <summary>
+        /// Y = eSO
+        /// </summary>
+        public string e_so { get; set; }
+        /// <summary>
+        /// Y = eManifest
+        /// </summary>
+        public string e_manifest { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// JchChargeTemplateMapCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JchChargeTemplateMapCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dept_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_public { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// DicEventCodeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class DicEventCodeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int has_enable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_desc { get; set; }
+        /// <summary>
+        /// sort
+        /// </summary>
+        public int sort { get; set; }
     }
 
     /// <summary>
@@ -13367,10 +9147,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// SunPeriodManageCreateUpdateDtoInput
+    /// EbookingWhsOrderItemCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class SunPeriodManageCreateUpdateDtoInput : EntityDto<long>
+    public partial class EbookingWhsOrderItemCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -13379,11 +9159,107 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string close_period { get; set; }
+        public string woi_parent_id { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string closing_date { get; set; }
+        public string woi_parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_buyer { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_seller { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_item { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_plant_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_packlist_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_gross_wt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_gw_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_net_wt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_nw_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_vol_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? woi_outer_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? woi_inner_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_outpack_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_innerpack_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? woi_pieces { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int woi_is_palletization { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int woi_is_battery_included { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int woi_is_dg { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_dg_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_dg_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -13391,18 +9267,46 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
+        public string woi_invoice_no { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string branch_pk { get; set; }
+        public string woi_org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string woi_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_doc_pk { get; set; }
+        /// <summary>
+        /// hs code
+        /// </summary>
+        public string woi_hs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sync_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? sync_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_si_gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? woi_si_cbm { get; set; }
     }
 
     /// <summary>
-    /// JobApproveCreateUpdateDtoInput
+    /// WhsPoCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class JobApproveCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsPoCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -13411,271 +9315,295 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string create_user { get; set; }
+        public int wpo_is_cancel { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
+        public string wpo_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string parent_pk { get; set; }
+        public string wpo_reference { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string parent_table_code { get; set; }
-        /// <summary>
-        /// 1 = active, 0 = inactive
-        /// </summary>
-        public int is_active { get; set; }
+        public string wpo_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string branch_pk { get; set; }
+        public int wpo_is_priority { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string request_unique_no { get; set; }
+        public int wpo_is_released { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string request_user { get; set; }
+        public string wpo_origin_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public System.DateTime? request_date { get; set; }
+        public string wpo_origin_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string approve_user { get; set; }
+        public string wpo_destination_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public System.DateTime? approve_date { get; set; }
+        public string wpo_destination_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string approve_status { get; set; }
+        public string wpo_loading_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string approve_remark { get; set; }
-        /// <summary>
-        /// 1 = reopen, 2 = voidInvoice, 3 = exchangeRate
-        /// </summary>
-        public int approve_type { get; set; }
+        public string wpo_loading_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string company_pk { get; set; }
+        public string wpo_discharge_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string department_pk { get; set; }
+        public string wpo_discharge_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public long? approve_user_id { get; set; }
+        public string wpo_ex_required_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public long request_user_id { get; set; }
+        public string wpo_in_store_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string parent_type { get; set; }
-    }
-
-    /// <summary>
-    /// PoSubLineCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class PoSubLineCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string wpo_incoterm { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string po_head_pk { get; set; }
+        public string wpo_service_level { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string po_line_pk { get; set; }
+        public string wpo_booking_conf_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string po_number { get; set; }
+        public string wpo_booking_con_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string unit_price { get; set; }
+        public string wpo_invoice_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string bulk_qual { get; set; }
+        public string wpo_invoice_date { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string style_number { get; set; }
+        public string wpo_transport_mode { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string hs_code { get; set; }
+        public string wpo_container_mode { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string quota_cate { get; set; }
-        /// <summary>
-        /// seq
-        /// </summary>
-        public int seq_number { get; set; }
+        public string wpo_currency { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string relation_code { get; set; }
+        public int? wpo_outer_packs { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? qty { get; set; }
+        public string wpo_outer_packs_type { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string uom { get; set; }
+        public decimal? wpo_weight { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string product_qual { get; set; }
+        public string wpo_weight_unit { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string size_code { get; set; }
+        public decimal? wpo_total_volume { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string dest_type { get; set; }
+        public string wpo_total_volume_unit { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string char_code { get; set; }
+        public string wpo_shipment_start { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string size_desc { get; set; }
+        public string wpo_shipment_end { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string create_user { get; set; }
+        public string wpo_buyer_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// SysCompanyCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysCompanyCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string wpo_buyer_address1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string code { get; set; }
+        public string wpo_buyer_address2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_active { get; set; }
+        public string wpo_buyer_city { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string name { get; set; }
+        public string wpo_buyer_state { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string business_reg_no { get; set; }
+        public string wpo_buyer_postal { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string business_reg_no2 { get; set; }
+        public string wpo_buyer_country_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string customs_registration_no { get; set; }
+        public string wpo_buyer_country_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string address1 { get; set; }
+        public string wpo_buyer_external_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string address2 { get; set; }
+        public string wpo_seller_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string address3 { get; set; }
+        public string wpo_seller_address1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string city { get; set; }
+        public string wpo_seller_address2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string postal_code { get; set; }
+        public string wpo_seller_city { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string state { get; set; }
+        public string wpo_seller_state { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string country_code { get; set; }
+        public string wpo_seller_postal { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string phone { get; set; }
+        public string wpo_seller_country_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string fax { get; set; }
+        public string wpo_seller_country_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string email { get; set; }
+        public string wpo_seller_external_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string website { get; set; }
+        public string wpo_pickup_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_gst_registered { get; set; }
+        public string wpo_pickup_address1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_gst_cash_basis { get; set; }
+        public string wpo_pickup_address2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_withholding_tax { get; set; }
+        public string wpo_pickup_city { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_withholding_tax_cash_basis { get; set; }
+        public string wpo_pickup_state { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string home_currency { get; set; }
+        public string wpo_pickup_postal { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string org_code { get; set; }
+        public string wpo_pickup_country_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_pickup_country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_pickup_external_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_postal { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_country_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_delivery_external_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_control_party_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_control_party_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_teu { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpo_ship_to_address { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -13723,62 +9651,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// SysUserRefreshTokenCreateUpdateDtoInput
+    /// TtlTransactionLinesCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class SysUserRefreshTokenCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        ///
-        /// </summary>
-        public long user_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string token_hash { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string jwt_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime expires_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? revoked_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string replaced_by_token_hash { get; set; }
-        /// <summary>
-        /// Creation Time
-        /// </summary>
-        public System.DateTime created_time { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string created_ip { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string revoked_ip { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public byte[] row_version { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int tenant_id { get; set; }
-    }
-
-    /// <summary>
-    /// FavMenuCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class FavMenuCreateUpdateDtoInput : EntityDto<long>
+    public partial class TtlTransactionLinesCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -13787,11 +9663,3611 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string menu_code { get; set; }
+        public int ttl_is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_line_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ttl_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_gstvat { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_gstvat_basis { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_withholding_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_unit_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_ts_unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_ts_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_ts_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_home_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_home_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ttl_post_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_post_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ttl_reverse_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_reverse_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ttl_is_final_charge { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_rev_recognition_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_tth { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_billing_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_govt_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_gstvat_extra { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_gb_tax_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_home_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_invoice_exchange { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_display_line_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_invoice_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_item_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_line_role { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_merge_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_source_pks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_vat_spec_model { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_vat_tax_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_vat_tax_rate { get; set; }
+        /// <summary>
+        /// Creation Time
+        /// </summary>
+        public string ttl_vat_unit { get; set; }
+        /// <summary>
+        /// Creator User
+        /// </summary>
+        public string ttl_gstvat_tax_id { get; set; }
+        /// <summary>
+        /// Last Modification Time
+        /// </summary>
+        public string temp_line_pk { get; set; }
+        /// <summary>
+        /// LastModifier User
+        /// </summary>
+        public string ttl_matching_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_account_period { get; set; }
+    }
+
+    /// <summary>
+    /// AddJobAddressCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class AddJobAddressCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1=active, 0=inactive
+        /// </summary>
+        public int add_is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address_short_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address_override { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_postal_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_mobile { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_gov_reg_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_parent_table_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string add_port_code { get; set; }
+    }
+
+    /// <summary>
+    /// DicNoticeTypeKindCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class DicNoticeTypeKindCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int has_enable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        /// sort
+        /// </summary>
+        public int sort { get; set; }
+    }
+
+    /// <summary>
+    /// ArAgingSummaryCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ArAgingSummaryCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_detail { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string aas_account_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string aas_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string aas_local_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string aas_aging_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string aas_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_current_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_1_period_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_2_period_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_3_period_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_3plus_period_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_not_due_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_current_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_1_period_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_2_period_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_3_period_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_3plus_period_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_not_due_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_local_equivalent { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_overdue_inv { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? aas_overdue_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsPoLineCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsPoLineCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_po { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_line_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_product_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_product_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_line_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wpl_exp_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wpl_qty_booked { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wpl_qty_packed { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wpl_ordered_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_qty_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? wpl_inner_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_item_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_line_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_sub_line_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_volume_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_additional_info { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_special_int { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_additiona_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_incoterm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_confirm_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_required_ex_works { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_required_in_store { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_ship_start_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_ship_end_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_width { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_height { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? wpl_length { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_hs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_priority_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_early_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wpl_late_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingPartyGroupLinkCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingPartyGroupLinkCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string agent_group_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consignee_group_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_group_pk { get; set; }
+    }
+
+    /// <summary>
+    /// CurrencyCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class CurrencyCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_system { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string symbol { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// ConConsolCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ConConsolCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int con_is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_transport_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_consol_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_agent_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_awb_service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_unique_consign_ref { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_master_bill_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_shipped_on_board_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_agents_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_customs_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_con_master_consol { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_prepaid_collect { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_sending_forwarder_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_destination { get; set; }
+        /// <summary>
+        /// agents reference number
+        /// </summary>
+        public string con_receiving_forwarder_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_origin { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_load_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_discharge_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_first_foreign_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_last_foreign_port { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_port_of_first_arrival { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_consol_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? con_consol_chargeable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? con_total_gw { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? con_total_cw { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? con_total_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? con_total_vw { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_release_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_co_load_master_bill { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_coload_ref { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_carrier { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int con_is_hazardous { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_coload_agent { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_booking_agent { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_voyage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_carrier_contract_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_allocation_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_consol_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_create_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_create_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? con_total_packs { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? con_total_shipmentcount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_int_port_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_int_vgm_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_port_cargo_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_port_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_so_confirm_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_vgm_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_vgm_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_doc_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_gate_in { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_int_doc_cut_off_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? con_vgm_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_consol_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_destination_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_discharge_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_load_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_origin_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_place_of_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_place_of_delivery_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_place_of_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_place_of_receipt_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_carrier_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_create_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_ata { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_atd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_coload_agent_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string con_agent_system_no { get; set; }
+    }
+
+    /// <summary>
+    /// ArDebtorGroupCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ArDebtorGroupCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string adg_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string adg_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// VesselListCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class VesselListCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipping_provider { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string lloyds_imo { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string call_sign { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// DsnNoticeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class DsnNoticeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public long user_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string notice_subject { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string content { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jump_url { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string notice_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? first_read_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public long sys_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// ConTempLinesCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ConTempLinesCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_charge_pk { get; set; }
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ttl_is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_line_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ttl_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_gstvat { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_gstvat_basis { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_gstvat_tax_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_withholding_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_unit_qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_ts_unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_ts_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_ts_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_home_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_home_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ttl_post_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_post_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ttl_reverse_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_reverse_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ttl_is_final_charge { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_rev_recognition_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_tth { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_billing_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_govt_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_gstvat_extra { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_gb_tax_branch { get; set; }
+        /// <summary>
+        /// 临时账单号
+        /// </summary>
+        public string ttl_temp_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_home_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ttl_invoice_exchange { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_consolidated_invoice_ref { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cost_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_invoice_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_tax_invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_sub_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ttl_ap_is_request_pay_lock { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string non_shipment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_periodic_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_remarks { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingPartyGroupOrgCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingPartyGroupOrgCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header_pk { get; set; }
+    }
+
+    /// <summary>
+    /// ArImportLogCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ArImportLogCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string import_batch_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? import_year { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? import_week { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? upload_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? main_details_rows { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? statement_rows { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? outstanding_ar_rows { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? net_ar_ap_rows { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? detail_rows { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string operator_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string import_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string error_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingSysUserPartyGroupCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingSysUserPartyGroupCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_pk { get; set; }
+    }
+
+    /// <summary>
+    /// PackageTypeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PackageTypeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// JchConChargeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JchConChargeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_jh_internal_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ge_internal_dept { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_gb_internal_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_charge_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_cost_rated { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_cost_rating_override { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_agent_declared_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_home_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_ex_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_at_cost_gst_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_at_cost_gst_rate_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_gst_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_a9_cost_vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_aw_cost_wht_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_wht_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_estimated_cost { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_line_posting_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_invoice_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_invoice_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_ap_number_of_supporting_documents { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_payment_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_payment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cheque_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_al_ap_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_declared_os_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_pro_forma_cost { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_invoice_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_invoice_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_sell_ex_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_sell_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_a9_sell_vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_agent_declared_sell_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_home_sell_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_sell_rated { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_sell_rating_override { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_at_sell_gst_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_at_sell_gst_rate_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_aw_sell_wht_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_ts_sell_wht_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_al_ar_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_al_cfx_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_estimated_revenue { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_included_in_profit_share { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_charge_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_margin_percentage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_ar_number_of_supporting_documents { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_invoice_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_pro_forma_revenue { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_prevent_invoice_print_grouping { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_display_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ar_line_posting_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_order_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_op_product { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_product_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_e6 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_govt_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_e6_gateway_sell_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_jch_revenue_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_line_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_govt_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_cost_tax_amount_overridden { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_document_received_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_supply_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_supply_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cal_ap_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cal_ar_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_gb_cost_tax_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_gb_sell_tax_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_ap_cash_advance { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_ar_cash_advance { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_spot_cost { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_locked { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_sort_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_sell_home_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_sell_invoice_exchange { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_sell_gst_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_apportion_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int auto_adj { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_periodic_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string non_shipment_type { get; set; }
+    }
+
+    /// <summary>
+    /// PdfRenderTaskCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PdfRenderTaskCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string business_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string business_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_version_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string request_json { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string output_file_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string output_relative_path { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string error_message { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? render_milliseconds { get; set; }
+    }
+
+    /// <summary>
+    /// CslConShipCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class CslConShipCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string csl_consol { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string csl_shipment { get; set; }
+    }
+
+    /// <summary>
+    /// JobEventStatusCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobEventStatusCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? event_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// ArProfileCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ArProfileCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_detail { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_unloco { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_account_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_account_relationship { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_category { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_pay_to_override { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_multi_currency_pay { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? arp_adjusted_credit_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_use_settlement_group_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_credit_approved { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_credit_on_hold { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_review_due { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_settlement_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_debtor_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_std_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_dsb_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_dsb_as_std_under { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_statement_pack { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_whs_inwards { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_whs_out { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_whs_calc_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string arp_agreed_payment_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// ServiceLevelCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ServiceLevelCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// PdfTemplateCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PdfTemplateCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string template_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remark { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// SysUserRecentItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysUserRecentItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ref_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime last_visited_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// CtrContainerCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class CtrContainerCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1=active, 0=inactive
+        /// </summary>
+        public int ctr_is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ctr_is_seal_ok { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ctr_is_soc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int ctr_is_damaged { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_container_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_container_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_container_quality { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ctr_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_container_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_seal_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_consol { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_booking { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_container_storage_location { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_purpose { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_shipping_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_pack_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_release_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_empty_required { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_cy_empty_pickup { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_cy_empty_return { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_fcl_gate_in { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_fcl_on_board_vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_fcl_unload_from_vessel { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_fcl_available { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_fcl_gate_out { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_arrival_cto_storage_start_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_empty_returned_by { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_height { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_length { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_width { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_total_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_gross_weight_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_tare_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_volume_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_container_notes { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ctr_delivery_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_seal_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_empty_return_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_shipment { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ctr_pack_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_harmonised_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_chargeable_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_chargeable_weight_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? ctr_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_volume_weight_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_pack_type_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_dest_last_free_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_empty_pickup { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_empty_return { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_full_pickup { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_full_return { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ctr_origin_last_free_date { get; set; }
+    }
+
+    /// <summary>
+    /// JobEventTaskCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobEventTaskCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        /// sort
+        /// </summary>
+        public int sort { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? event_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// ArSettlementGroupCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ArSettlementGroupCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string asg_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string asg_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? asg_credit_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? asg_temp_credit_increase { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string asg_temp_credit_increase_expiry { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? asg_adjusted_credit_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsSysDictionaryItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsSysDictionaryItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dict_type_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_name_en { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_name_local { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string short_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_item_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
         public int sort_order { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_system { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_default { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_editable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_deletable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_selectable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string applicable_module { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string applicable_trade_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string effective_from { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string effective_to { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string external_system_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string external_system_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string extra_json { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// RlPortCodeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class RlPortCodeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int rl_is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rl_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rl_port_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rl_iata { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int rl_has_airport { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int rl_has_seaport { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int rl_has_rail { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int rl_has_terminal { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rl_country_code { get; set; }
+    }
+
+    /// <summary>
+    /// PdfTemplateVersionCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class PdfTemplateVersionCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// related template pk
+        /// </summary>
+        public string template_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string version_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int sort_no { get; set; }
+        /// <summary>
+        /// the path of the template file
+        /// </summary>
+        public string template_path { get; set; }
+        /// <summary>
+        /// Y = published
+        /// </summary>
+        public string is_published { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? published_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remark { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// EbookingSysUserWarehouseCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class EbookingSysUserWarehouseCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+    }
+
+    /// <summary>
+    /// BaiwangInvoiceLinesCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class BaiwangInvoiceLinesCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string baiwang_invoice_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tth_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string source_ttl_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string merge_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string display_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_merged { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int line_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string goods_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string spec_model { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? qty { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? unit_price { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tax_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tax_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? amount_with_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string billing_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string department_pk { get; set; }
+    }
+
+    /// <summary>
+    /// JobEDocsCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobEDocsCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_path { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ref_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? received_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string department_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_type_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string file_type_name { get; set; }
+        /// <summary>
+        /// 1 = ebooking visible
+        /// </summary>
+        public int is_ebooking_visible { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_forward { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_pk { get; set; }
+        /// <summary>
+        /// warehouse order pk
+        /// </summary>
+        public string warehouse_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? gen_edi_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_gen_edi { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_invoice_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ttl_line_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_published { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string published_by { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? published_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? version_no { get; set; }
+    }
+
+    /// <summary>
+    /// JchJobChargeCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JchJobChargeCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_jh_internal_job { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ge_internal_dept { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_gb_internal_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_charge_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_cost_rated { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_cost_rating_override { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_agent_declared_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_home_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_ex_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_at_cost_gst_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_gst_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_a9_cost_vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_aw_cost_wht_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_cost_wht_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_estimated_cost { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_line_posting_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_invoice_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_invoice_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_ap_number_of_supporting_documents { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_payment_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_payment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cheque_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_al_ap_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_declared_os_cost_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_pro_forma_cost { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_invoice_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_invoice_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_sell_ex_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_sell_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_a9_sell_vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_agent_declared_sell_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_home_sell_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_sell_rated { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_sell_rating_override { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_at_sell_gst_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_aw_sell_wht_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_ts_sell_wht_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_al_ar_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_al_cfx_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_estimated_revenue { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_included_in_profit_share { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_charge_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_margin_percentage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_ar_number_of_supporting_documents { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_invoice_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_pro_forma_revenue { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_prevent_invoice_print_grouping { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? jch_display_sequence { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ar_line_posting_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_order_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_op_product { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_product_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_e6 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_govt_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_e6_gateway_sell_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_jch_revenue_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_line_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_govt_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_tax_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_cost_tax_amount_overridden { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_ap_document_received_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_supply_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_sell_supply_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cal_ap_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cal_ar_line { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_gb_cost_tax_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_gb_sell_tax_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_ap_cash_advance { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_ar_cash_advance { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int jch_is_spot_cost { get; set; }
+        /// <summary>
+        /// Creation Time
+        /// </summary>
+        public int jch_is_locked { get; set; }
+        /// <summary>
+        /// Creator User
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        /// Last Modification Time
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        /// LastModifier User
+        /// </summary>
+        public int jch_sort_num { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_sell_home_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_sell_invoice_exchange { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_ts_sell_gst_amt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_at_cost_gst_rate_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_at_sell_gst_rate_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_cost_home_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_cost_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? jch_cost_invoice_exchange { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string non_shipment_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string jch_periodic_type { get; set; }
+    }
+
+    /// <summary>
+    /// NetArApMatchingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class NetArApMatchingCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_tth_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_tth_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_ar_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_ap_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_ar_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_ap_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_net_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_ar_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_ap_exchange_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_ar_local_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_ap_local_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? nam_net_local_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_job_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_house { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_master { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_transport_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_flight_vessel_voyage { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_match_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string nam_match_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_company { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -13851,10 +13327,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// EbookingShipperRelationConsigneeCreateUpdateDtoInput
+    /// OrgTaxCodeCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class EbookingShipperRelationConsigneeCreateUpdateDtoInput : EntityDto<long>
+    public partial class OrgTaxCodeCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -13863,91 +13339,19 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string shipper_org_header_pk { get; set; }
+        public string cus_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string consignee_org_header_pk { get; set; }
-    }
-
-    /// <summary>
-    /// TakShipBusinessCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class TakShipBusinessCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string code_type { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string voyage { get; set; }
+        public string country { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string mmsi { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string imo { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string flag_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string flag_name_cn { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel_owner { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string new_crawl_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string track_status { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string etd { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string eta { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string start_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string end_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string consol_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mbl_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string vessel_builder { get; set; }
+        public string org_header { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -13956,21 +13360,77 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string latitude { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string longitude { get; set; }
     }
 
     /// <summary>
-    /// GenEdiJsonCreateUpdateDtoInput
+    /// CountryCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class GenEdiJsonCreateUpdateDtoInput : EntityDto<long>
+    public partial class CountryCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        /// 1 = System
+        /// </summary>
+        public int is_system { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_dialing_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address_formatting_rule { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string postcode_validation_rule { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string state_province_validation_rule { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rx_nk_local_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string rx_nk_air_waybill_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string iso_alpha3_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// JobLogsCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobLogsCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -13983,15 +13443,31 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string parent_id { get; set; }
+        public string related_key { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string file_name { get; set; }
+        public string event_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string file_path { get; set; }
+        public string event_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? event_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? posted_time { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string event_details { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -13999,34 +13475,14 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string edi_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ref_no { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_auto { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string from_docs_edi { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string processing_log { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string processing_status_code { get; set; }
+        public string last_modify_user { get; set; }
     }
 
     /// <summary>
-    /// EbookingPartyGroupLinkCreateUpdateDtoInput
+    /// SoaRecordCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class EbookingPartyGroupLinkCreateUpdateDtoInput : EntityDto<long>
+    public partial class SoaRecordCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -14035,22 +13491,90 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string agent_group_pk { get; set; }
+        public string org_detail { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string consignee_group_pk { get; set; }
+        public string org_header { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string shipper_group_pk { get; set; }
+        public string soa_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_cutoff_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_std_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_dsb_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? soa_total_balance { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? soa_overdue_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int soa_page_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_bank_swift { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_bank_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_bank_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_bank_pay_ref { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_mail_payment_address { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string soa_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
     }
 
     /// <summary>
-    /// EbookingShipperRelationUserCreateUpdateDtoInput
+    /// WhsSysDictionaryTypeCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class EbookingShipperRelationUserCreateUpdateDtoInput : EntityDto<long>
+    public partial class WhsSysDictionaryTypeCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -14059,11 +13583,159 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string shipper_org_header_pk { get; set; }
+        public string dict_type_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string user_pk { get; set; }
+        public string dict_type_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string module_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string data_source { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_system { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int allow_custom_item { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int allow_disable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string validation_config { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string extra_json { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int sort_order { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// SunTransactionCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SunTransactionCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_status { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_ledger { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? sun_invoice_amount { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_invoice_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_billing_party { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_charge_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_shipment_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string sun_etd { get; set; }
+    }
+
+    /// <summary>
+    /// JobNotesCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobNotesCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string related_key { get; set; }
+        /// <summary>
+        /// description
+        /// </summary>
+        public string desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string text { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
     }
 
     /// <summary>
@@ -14183,119 +13855,203 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// TakShipBusinessDetailsCreateUpdateDtoInput
+    /// RoutingCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class TakShipBusinessDetailsCreateUpdateDtoInput : EntityDto<long>
+    public partial class RoutingCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
         /// </summary>
         public string pk { get; set; }
         /// <summary>
-        /// TAK_SHIP_BUSINESS PK
+        /// 1=active, 0=inactive
         /// </summary>
-        public string tak_ship_pk { get; set; }
+        public int routing_is_active { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_initial_draught { get; set; }
+        public string routing_transport_mode { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_restart_draught { get; set; }
+        public int routing_leg_order { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port { get; set; }
+        public string routing_transport_type { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_cn_name { get; set; }
+        public string routing_status { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_country_name { get; set; }
+        public string routing_vessel { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_country_cn_name { get; set; }
+        public string routing_voyage_flight { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_time { get; set; }
+        public string routing_load_port { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_port { get; set; }
+        public string routing_discharge_port { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_port_cn_name { get; set; }
+        public string routing_etd { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_port_country_name { get; set; }
+        public string routing_atd { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_port_country_cn_name { get; set; }
+        public string routing_eta { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_time { get; set; }
+        public string routing_ata { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string time_long { get; set; }
+        public string routing_carrier { get; set; }
+        /// <summary>
+        /// Parent Type
+        /// </summary>
+        public string routing_parent_type { get; set; }
+        /// <summary>
+        /// Parent PK
+        /// </summary>
+        public string routing_parent_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string time_speed_array { get; set; }
+        public string create_user { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string max_speed { get; set; }
+        public string last_modify_user { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string medium_speed { get; set; }
+        public string routing_discharge_port_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string voyage { get; set; }
+        public string routing_load_port_name { get; set; }
+    }
+
+    /// <summary>
+    /// JobJobCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobJobCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string time_array { get; set; }
+        public int job_is_active { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string speed_array { get; set; }
+        public string job_job_num { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string eta_flag { get; set; }
+        public string job_job_local_reference { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_code { get; set; }
+        public string job_ar_invoice_reference { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_port_code { get; set; }
+        public string job_quote_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string start_port_id { get; set; }
+        public string job_status { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string end_port_id { get; set; }
+        public string job_direction { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string draught { get; set; }
+        public string job_open_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_close_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_revenue_recognized_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int job_is_profit_share_posted { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_local_charges_addr { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_local_billing_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_agent_collect_addr { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_profit_share_invoice { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_department { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_rep_sales { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_rep_ops { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_rep_cs { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_parent_table_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_hold_reason { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14307,10 +14063,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// SysDeptCreateUpdateDtoInput
+    /// VatChargeMappingCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class SysDeptCreateUpdateDtoInput : EntityDto<long>
+    public partial class VatChargeMappingCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -14319,27 +14075,7 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
         public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string desc { get; set; }
-        /// <summary>
-        /// LastModifier User
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string name { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14351,115 +14087,39 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public int is_warehouse { get; set; }
-        /// <summary>
-        /// is warehouse
-        /// </summary>
-        public string logo_base64 { get; set; }
+        public string charge_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string language { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingPartyGroupOrgCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingPartyGroupOrgCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string charge_code_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string group_pk { get; set; }
+        public string local_charge_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string org_header_pk { get; set; }
-    }
-
-    /// <summary>
-    /// WhsInventoryCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsInventoryCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string commodity_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string inbound_pk { get; set; }
+        public string tax_classification_code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string inbound_item_pk { get; set; }
+        public string tax_classification_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public System.DateTime? entry_date { get; set; }
+        public decimal? tax_rate { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string goods_receipt_number { get; set; }
+        public string tax_local_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string agent_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string destination { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string commodity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string booking_reference { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string po_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string item_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string customs_declaration_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_location { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remarks { get; set; }
+        public string unit_local_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14471,42 +14131,14 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public decimal? hold_qty { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_order_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? hold_package { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? package_quantity { get; set; }
+        public string sys_dept { get; set; }
     }
 
     /// <summary>
-    /// EbookingShipperRelationCreateUpdateDtoInput
+    /// JobDocDataCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class EbookingShipperRelationCreateUpdateDtoInput : EntityDto<long>
+    public partial class JobDocDataCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -14515,11 +14147,23 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string shipper_org_header_pk { get; set; }
+        public string parent_table { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string shipper_code { get; set; }
+        public string related_key { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string housebill_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string masterbill_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bill_type { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14527,115 +14171,299 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string description { get; set; }
+        public string shipper_address1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int is_active { get; set; }
+        public string shipper_address2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string create_user { get; set; }
+        public string shipper_address3 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// AirlinesCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class AirlinesCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
+        public string shipper_city { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string three_char { get; set; }
+        public string shipper_state { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string two_character_code { get; set; }
+        public string shipper_postal { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string numeric_code { get; set; }
+        public string shipper_country { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string airline_name1 { get; set; }
+        public string shipper_contact { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string airline_name2 { get; set; }
+        public string shipper_email { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string address_line1 { get; set; }
+        public string shipper_phone { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string address_line2 { get; set; }
+        public string shipper_fax { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string airline_city { get; set; }
+        public string consignee_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string airline_state { get; set; }
+        public string consignee_address1 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string postcode { get; set; }
+        public string consignee_address2 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string airline_country { get; set; }
+        public string consignee_address3 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string cass_controlled { get; set; }
+        public string consignee_city { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string create_user { get; set; }
+        public string consignee_state { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// JobPoCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JobPoCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
+        public string consignee_postal { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string shipment_pk { get; set; }
+        public string consignee_country { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string po_number { get; set; }
+        public string consignee_contact { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string item_no { get; set; }
+        public string consignee_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consignee_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consignee_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_postal { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_country { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_postal { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_country { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_postal { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_country { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_contact { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string origin_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string origin_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string destination_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string destination_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string place_of_receipt { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_of_loading { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_of_discharge { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string place_of_delivery { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string vessel_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string voyage_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string flight_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string freight_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string inco_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string iata_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string account_no { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14643,31 +14471,39 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string desc { get; set; }
+        public string sci { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? qty { get; set; }
+        public string dv_carriage { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public int? package { get; set; }
+        public string dv_customs { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string packtype { get; set; }
+        public string number_of_copy { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? weight { get; set; }
+        public int? number_of_original { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? cbm { get; set; }
+        public string is_rated { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string po_head_pk { get; set; }
+        public string is_agreed { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string place_of_issue { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string issue_date { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14676,26 +14512,310 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// EbookingSysUserPartyGroupCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class EbookingSysUserPartyGroupCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string user_pk { get; set; }
+        public string consignee_address_desc { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string group_pk { get; set; }
+        public string consignee_contact_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consignee_name_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_address_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_name_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_address_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_address_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string place_of_delivery_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string place_of_receipt_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_of_discharge_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_of_loading_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_address_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_contact_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_name_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string additional_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string additional_value_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cargo_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cargo_value_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cbm_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string eta { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string etd { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string goods_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string gross_weight_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string marks_nos { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string no_of_package_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pay_at { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string place_of_issue_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string on_board_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string say_total { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wooden { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string wooden_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string consignee_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string delivery_agent_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np1_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string np2_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string as_agent_detail { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string as_agent_option { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipper_load_and_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string fcr_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string fcr_date_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string charge_line_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string default_template_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_data_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string feeder { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string voy { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? doc_actual_chargeable { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_actual_chargeable_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? doc_actual_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? doc_actual_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_additional_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_cargo_ready { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_delivery_mode { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_freight_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? doc_goods_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_goods_value_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_inco { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_insurance_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? doc_insurance_value { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_pack_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_pack_type_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_release_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_service_level { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? doc_total_package_count { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_unit_of_volume { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_unit_of_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? doc_volume_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string doc_volume_weight_unit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string pay_at_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int doc_is_tigger_get_data { get; set; }
     }
 
     /// <summary>
@@ -14743,10 +14863,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// WhsInventoryTransactionCreateUpdateDtoInput
+    /// SysGroupCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class WhsInventoryTransactionCreateUpdateDtoInput : EntityDto<long>
+    public partial class SysGroupCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -14755,55 +14875,287 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string inventory_pk { get; set; }
+        public string code { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string transaction_type { get; set; }
+        public int is_active { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string business_type { get; set; }
+        public string desc { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string related_order_no { get; set; }
+        public string is_admin { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string related_order_pk { get; set; }
+        public string create_user { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string related_order_item_pk { get; set; }
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// BaiwangInvoiceTransportCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class BaiwangInvoiceTransportCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string related_table { get; set; }
+        public string baiwang_invoice_pk { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string inbound_order_no { get; set; }
+        public int transport_sequence { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string outbound_order_no { get; set; }
+        public string transport_departure { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string po_number { get; set; }
+        public string transport_arrive { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string item_number { get; set; }
+        public string transport_tool_type { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string booking_reference { get; set; }
+        public string transport_tool_num { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string customs_declaration_number { get; set; }
+        public string transport_goods_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_cancelled { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// OrgAddressCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class OrgAddressCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string short_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address1 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address2 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string address3 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string city { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string state { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string postal_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string country_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string fax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mobile { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string port_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string addr_language { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_factory_short_code { get; set; }
+    }
+
+    /// <summary>
+    /// ExchangeRateCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class ExchangeRateCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = Active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_start { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_end { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_org_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_buy_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_sell_rate { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int exrate_is_system { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_from { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_to { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? exrate_end_datetime { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_from_normalized { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? exrate_start_datetime { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string exrate_to_normalized { get; set; }
+    }
+
+    /// <summary>
+    /// WhsInboundCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsInboundCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public System.DateTime? entry_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string goods_receipt_number { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14811,43 +15163,19 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public decimal? change_quantity { get; set; }
+        public string factory_name { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? before_quantity { get; set; }
+        public string purchase_order { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? after_quantity { get; set; }
+        public string customs_declaration_number { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public decimal? change_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? before_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? after_cbm { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? change_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? before_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? after_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? transaction_date { get; set; }
+        public string agent_code { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -14863,415 +15191,15 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string load_plan_item_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string load_plan_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? package_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? after_package_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? before_package_quantity { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? change_package_quantity { get; set; }
-    }
-
-    /// <summary>
-    /// JchChargeTemplateMapCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class JchChargeTemplateMapCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string template_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string dept_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_public { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-    }
-
-    /// <summary>
-    /// SysUserCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class SysUserCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int can_login { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_admin { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string short_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string ui_language { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string login_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string full_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string gender { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string title { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string work_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string work_extension { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string mobile_phone { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string email_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string employment_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string departure_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string user_signature { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string profile_photo { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string broker_id { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? last_password_change_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int password_never_expire { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? next_review_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string country_code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string home_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string home_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_logon_branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_logon_department { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_logon_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_robot { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_sales_rep { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string commission_basis { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public int is_two_factor_authentication_enabled { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string baiwang_digital_account { get; set; }
-    }
-
-    /// <summary>
-    /// BankCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class BankCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string code { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string description { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bank_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string account_num { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string currency { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string account_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bank_abbreviation { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string account_eft { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string gl_account { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string bank_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string branch { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string company { get; set; }
-        /// <summary>
-        /// 1 = active
-        /// </summary>
-        public int is_active { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string swift { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cn_address { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string cn_name { get; set; }
-    }
-
-    /// <summary>
-    /// WhsOutboundCreateUpdateDtoInput
-    /// </summary>
-    [Serializable]
-    public partial class WhsOutboundCreateUpdateDtoInput : EntityDto<long>
-    {
-        /// <summary>
-        /// GUID PK
-        /// </summary>
-        public string pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? entry_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string goods_outbound_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string forwarder { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string factory_name { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string create_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string last_modify_user { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
         public string status { get; set; }
         /// <summary>
-        ///
+        /// Creation Time
         /// </summary>
-        public string load_plan_pk { get; set; }
+        public string sys_receipt_number { get; set; }
         /// <summary>
-        ///
-        /// </summary>
-        public string sys_outbound_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_market_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string container_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? outbound_date { get; set; }
-        /// <summary>
-        ///
+        /// Creator User
         /// </summary>
         public string warehouse_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string container_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string seal_number { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public decimal? tare_weight { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string remark { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_delivery_dock { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_delivery_port { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_delivery_port_pk { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_delivery_type { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public System.DateTime? whs_laden_on_board_date { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_vessel { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public string whs_voyage { get; set; }
     }
 
     /// <summary>
@@ -15455,10 +15383,10 @@ namespace SjcEBooking.Application.Po.Dto
     }
 
     /// <summary>
-    /// CommodityCreateUpdateDtoInput
+    /// OrgContactCreateUpdateDtoInput
     /// </summary>
     [Serializable]
-    public partial class CommodityCreateUpdateDtoInput : EntityDto<long>
+    public partial class OrgContactCreateUpdateDtoInput : EntityDto<long>
     {
         /// <summary>
         /// GUID PK
@@ -15467,27 +15395,59 @@ namespace SjcEBooking.Application.Po.Dto
         /// <summary>
         ///
         /// </summary>
-        public string code { get; set; }
+        public int is_active { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public string description { get; set; }
+        public string contact_name { get; set; }
         /// <summary>
-        /// Y = forwarding
+        ///
         /// </summary>
-        public string is_forwarding { get; set; }
+        public string salutation { get; set; }
         /// <summary>
-        /// Y = shipping
+        ///
         /// </summary>
-        public string is_shipping { get; set; }
+        public string language { get; set; }
         /// <summary>
-        /// 1 = active
+        ///
         /// </summary>
-        public int is_active { get; set; }
+        public string social_media_type { get; set; }
         /// <summary>
-        /// Y = hazardous
+        ///
         /// </summary>
-        public string is_hazardous { get; set; }
+        public string social_media_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string title { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string gender { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string job_category { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string phone { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mobile { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string email { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string profile_photo { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -15496,6 +15456,634 @@ namespace SjcEBooking.Application.Po.Dto
         ///
         /// </summary>
         public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsInboundItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsInboundItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? actual_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? planned_cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string customs_declaration_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_id { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string parent_table { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string destination { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_order_item_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_match { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? whs_no_of_pieces { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string warehouse_pk { get; set; }
+    }
+
+    /// <summary>
+    /// SysGroupPermissionCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysGroupPermissionCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string company_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string dept_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string is_allow { get; set; }
+    }
+
+    /// <summary>
+    /// JobMawbCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class JobMawbCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = Active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_prefix { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int mwb_is_borrowed { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_borrowed_from { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_lend_to { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_return_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_sys_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_sys_company { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string mwb_con_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// WhsCarrierSoItemCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsCarrierSoItemCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string carrier_so_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string line_no { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string booking_reference { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string po_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string item_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string cargo_description { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string commodity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? carton_quantity { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? gross_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? net_weight { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string weight_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? cbm { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string volume_uom { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string package_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string hs_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string invoice_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string packing_list_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string shipping_mark { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string factory_name { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_market { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string raw_json { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string remarks { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+    }
+
+    /// <summary>
+    /// SysGroupPermissionNameCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysGroupPermissionNameCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_permission_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string permission_name { get; set; }
+    }
+
+    /// <summary>
+    /// SunPeriodManageCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SunPeriodManageCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string close_period { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string closing_date { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string branch_pk { get; set; }
+    }
+
+    /// <summary>
+    /// OrgDetailCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class OrgDetailCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_debtor { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int is_creditor { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_category { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_external_creditor_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ap_credit_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ap_payment_term_days { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_payment_terms { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_withholding_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string bank_account { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_category { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_external_debtor_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_credit_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_temp_credit_limit_increase { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_temp_credit_limit_increase_expiry { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_credit_on_hold { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_credit_approved { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_credit_approved_by { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_combined_statement_invoice { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_credit_rating { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_use_settlement_group_credit_limit { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_account_and_credit_review_due { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_eft_customs_payment_method { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public int? ar_withholding_tax { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_currency { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string org_header { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_client_number { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ap_creditor_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string ar_debtor_group { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string controlling_branch { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string system_company { get; set; }
+    }
+
+    /// <summary>
+    /// SysGroupUserCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class SysGroupUserCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string user_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string group_pk { get; set; }
+    }
+
+    /// <summary>
+    /// WhsCarrierSoMappingCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class WhsCarrierSoMappingCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_order_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string carrier_so_pk { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string whs_load_plan_pk { get; set; }
+    }
+
+    /// <summary>
+    /// TaxIdCreateUpdateDtoInput
+    /// </summary>
+    [Serializable]
+    public partial class TaxIdCreateUpdateDtoInput : EntityDto<long>
+    {
+        /// <summary>
+        /// GUID PK
+        /// </summary>
+        public string pk { get; set; }
+        /// <summary>
+        /// 1 = Active
+        /// </summary>
+        public int is_active { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_desc { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_extra_type { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_country { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_vat_class { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string tax_system_code { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string create_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public string last_modify_user { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public decimal? tax_rate { get; set; }
     }
 
 }

@@ -12,698 +12,14 @@ namespace SjcEBooking.Application.Po.Dto
 {
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// BaiwangInvoiceMapProfile
+    /// SysUserRefreshTokenMapProfile
     /// </summary>
-    public partial class BaiwangInvoiceMapProfile : Profile
+    public partial class SysUserRefreshTokenMapProfile : Profile
     {
-        public BaiwangInvoiceMapProfile()
+        public SysUserRefreshTokenMapProfile()
         {
-            CreateMap<BaiwangInvoiceCreateUpdateDtoInput, BAIWANG_INVOICE>();
-            CreateMap<BAIWANG_INVOICE, BaiwangInvoiceDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysUserRecentItemMapProfile
-    /// </summary>
-    public partial class SysUserRecentItemMapProfile : Profile
-    {
-        public SysUserRecentItemMapProfile()
-        {
-            CreateMap<SysUserRecentItemCreateUpdateDtoInput, SYS_USER_RECENT_ITEM>();
-            CreateMap<SYS_USER_RECENT_ITEM, SysUserRecentItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsOutboundItemMapProfile
-    /// </summary>
-    public partial class WhsOutboundItemMapProfile : Profile
-    {
-        public WhsOutboundItemMapProfile()
-        {
-            CreateMap<WhsOutboundItemCreateUpdateDtoInput, WHS_OUTBOUND_ITEM>();
-            CreateMap<WHS_OUTBOUND_ITEM, WhsOutboundItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// TBackgroundJobInfoMapProfile
-    /// </summary>
-    public partial class TBackgroundJobInfoMapProfile : Profile
-    {
-        public TBackgroundJobInfoMapProfile()
-        {
-            CreateMap<TBackgroundJobInfoCreateUpdateDtoInput, T_BACKGROUND_JOB_INFO>();
-            CreateMap<T_BACKGROUND_JOB_INFO, TBackgroundJobInfoDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsCarrierSoItemMapProfile
-    /// </summary>
-    public partial class WhsCarrierSoItemMapProfile : Profile
-    {
-        public WhsCarrierSoItemMapProfile()
-        {
-            CreateMap<WhsCarrierSoItemCreateUpdateDtoInput, WHS_CARRIER_SO_ITEM>();
-            CreateMap<WHS_CARRIER_SO_ITEM, WhsCarrierSoItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// TthTransactionHeaderMapProfile
-    /// </summary>
-    public partial class TthTransactionHeaderMapProfile : Profile
-    {
-        public TthTransactionHeaderMapProfile()
-        {
-            CreateMap<TthTransactionHeaderCreateUpdateDtoInput, TTH_TRANSACTION_HEADER>();
-            CreateMap<TTH_TRANSACTION_HEADER, TthTransactionHeaderDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ConCostMapProfile
-    /// </summary>
-    public partial class ConCostMapProfile : Profile
-    {
-        public ConCostMapProfile()
-        {
-            CreateMap<ConCostCreateUpdateDtoInput, CON_COST>();
-            CreateMap<CON_COST, ConCostDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsCarrierSoMappingMapProfile
-    /// </summary>
-    public partial class WhsCarrierSoMappingMapProfile : Profile
-    {
-        public WhsCarrierSoMappingMapProfile()
-        {
-            CreateMap<WhsCarrierSoMappingCreateUpdateDtoInput, WHS_CARRIER_SO_MAPPING>();
-            CreateMap<WHS_CARRIER_SO_MAPPING, WhsCarrierSoMappingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsLoadPlanMapProfile
-    /// </summary>
-    public partial class WhsLoadPlanMapProfile : Profile
-    {
-        public WhsLoadPlanMapProfile()
-        {
-            CreateMap<WhsLoadPlanCreateUpdateDtoInput, WHS_LOAD_PLAN>();
-            CreateMap<WHS_LOAD_PLAN, WhsLoadPlanDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ContainerTypeMapProfile
-    /// </summary>
-    public partial class ContainerTypeMapProfile : Profile
-    {
-        public ContainerTypeMapProfile()
-        {
-            CreateMap<ContainerTypeCreateUpdateDtoInput, CONTAINER_TYPE>();
-            CreateMap<CONTAINER_TYPE, ContainerTypeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ConfNoticeTriggerMapProfile
-    /// </summary>
-    public partial class ConfNoticeTriggerMapProfile : Profile
-    {
-        public ConfNoticeTriggerMapProfile()
-        {
-            CreateMap<ConfNoticeTriggerCreateUpdateDtoInput, CONF_NOTICE_TRIGGER>();
-            CreateMap<CONF_NOTICE_TRIGGER, ConfNoticeTriggerDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SunTransactionLogMapProfile
-    /// </summary>
-    public partial class SunTransactionLogMapProfile : Profile
-    {
-        public SunTransactionLogMapProfile()
-        {
-            CreateMap<SunTransactionLogCreateUpdateDtoInput, SUN_TRANSACTION_LOG>();
-            CreateMap<SUN_TRANSACTION_LOG, SunTransactionLogDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// TtlTransactionLinesMapProfile
-    /// </summary>
-    public partial class TtlTransactionLinesMapProfile : Profile
-    {
-        public TtlTransactionLinesMapProfile()
-        {
-            CreateMap<TtlTransactionLinesCreateUpdateDtoInput, TTL_TRANSACTION_LINES>();
-            CreateMap<TTL_TRANSACTION_LINES, TtlTransactionLinesDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsLoadPlanItemMapProfile
-    /// </summary>
-    public partial class WhsLoadPlanItemMapProfile : Profile
-    {
-        public WhsLoadPlanItemMapProfile()
-        {
-            CreateMap<WhsLoadPlanItemCreateUpdateDtoInput, WHS_LOAD_PLAN_ITEM>();
-            CreateMap<WHS_LOAD_PLAN_ITEM, WhsLoadPlanItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgArTermsMapProfile
-    /// </summary>
-    public partial class OrgArTermsMapProfile : Profile
-    {
-        public OrgArTermsMapProfile()
-        {
-            CreateMap<OrgArTermsCreateUpdateDtoInput, ORG_AR_TERMS>();
-            CreateMap<ORG_AR_TERMS, OrgArTermsDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// AddJobAddressMapProfile
-    /// </summary>
-    public partial class AddJobAddressMapProfile : Profile
-    {
-        public AddJobAddressMapProfile()
-        {
-            CreateMap<AddJobAddressCreateUpdateDtoInput, ADD_JOB_ADDRESS>();
-            CreateMap<ADD_JOB_ADDRESS, AddJobAddressDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsMarketMapProfile
-    /// </summary>
-    public partial class WhsMarketMapProfile : Profile
-    {
-        public WhsMarketMapProfile()
-        {
-            CreateMap<WhsMarketCreateUpdateDtoInput, WHS_MARKET>();
-            CreateMap<WHS_MARKET, WhsMarketDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsEDocsMapProfile
-    /// </summary>
-    public partial class WhsEDocsMapProfile : Profile
-    {
-        public WhsEDocsMapProfile()
-        {
-            CreateMap<WhsEDocsCreateUpdateDtoInput, WHS_E_DOCS>();
-            CreateMap<WHS_E_DOCS, WhsEDocsDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// DicEventCodeMapProfile
-    /// </summary>
-    public partial class DicEventCodeMapProfile : Profile
-    {
-        public DicEventCodeMapProfile()
-        {
-            CreateMap<DicEventCodeCreateUpdateDtoInput, DIC_EVENT_CODE>();
-            CreateMap<DIC_EVENT_CODE, DicEventCodeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ConConsolMapProfile
-    /// </summary>
-    public partial class ConConsolMapProfile : Profile
-    {
-        public ConConsolMapProfile()
-        {
-            CreateMap<ConConsolCreateUpdateDtoInput, CON_CONSOL>();
-            CreateMap<CON_CONSOL, ConConsolDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// CurrencyMapProfile
-    /// </summary>
-    public partial class CurrencyMapProfile : Profile
-    {
-        public CurrencyMapProfile()
-        {
-            CreateMap<CurrencyCreateUpdateDtoInput, CURRENCY>();
-            CreateMap<CURRENCY, CurrencyDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ShippingLinesMapProfile
-    /// </summary>
-    public partial class ShippingLinesMapProfile : Profile
-    {
-        public ShippingLinesMapProfile()
-        {
-            CreateMap<ShippingLinesCreateUpdateDtoInput, SHIPPING_LINES>();
-            CreateMap<SHIPPING_LINES, ShippingLinesDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsSysDictionaryItemMapProfile
-    /// </summary>
-    public partial class WhsSysDictionaryItemMapProfile : Profile
-    {
-        public WhsSysDictionaryItemMapProfile()
-        {
-            CreateMap<WhsSysDictionaryItemCreateUpdateDtoInput, WHS_SYS_DICTIONARY_ITEM>();
-            CreateMap<WHS_SYS_DICTIONARY_ITEM, WhsSysDictionaryItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// DicNoticeTypeKindMapProfile
-    /// </summary>
-    public partial class DicNoticeTypeKindMapProfile : Profile
-    {
-        public DicNoticeTypeKindMapProfile()
-        {
-            CreateMap<DicNoticeTypeKindCreateUpdateDtoInput, DIC_NOTICE_TYPE_KIND>();
-            CreateMap<DIC_NOTICE_TYPE_KIND, DicNoticeTypeKindDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsOrderMapProfile
-    /// </summary>
-    public partial class WhsOrderMapProfile : Profile
-    {
-        public WhsOrderMapProfile()
-        {
-            CreateMap<WhsOrderCreateUpdateDtoInput, WHS_ORDER>();
-            CreateMap<WHS_ORDER, WhsOrderDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PackageTypeMapProfile
-    /// </summary>
-    public partial class PackageTypeMapProfile : Profile
-    {
-        public PackageTypeMapProfile()
-        {
-            CreateMap<PackageTypeCreateUpdateDtoInput, PACKAGE_TYPE>();
-            CreateMap<PACKAGE_TYPE, PackageTypeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingSysGroupMapProfile
-    /// </summary>
-    public partial class EbookingSysGroupMapProfile : Profile
-    {
-        public EbookingSysGroupMapProfile()
-        {
-            CreateMap<EbookingSysGroupCreateUpdateDtoInput, EBOOKING_SYS_GROUP>();
-            CreateMap<EBOOKING_SYS_GROUP, EbookingSysGroupDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// BaiwangAccountMapProfile
-    /// </summary>
-    public partial class BaiwangAccountMapProfile : Profile
-    {
-        public BaiwangAccountMapProfile()
-        {
-            CreateMap<BaiwangAccountCreateUpdateDtoInput, BAIWANG_ACCOUNT>();
-            CreateMap<BAIWANG_ACCOUNT, BaiwangAccountDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// CslConShipMapProfile
-    /// </summary>
-    public partial class CslConShipMapProfile : Profile
-    {
-        public CslConShipMapProfile()
-        {
-            CreateMap<CslConShipCreateUpdateDtoInput, CSL_CON_SHIP>();
-            CreateMap<CSL_CON_SHIP, CslConShipDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// DsnNoticeMapProfile
-    /// </summary>
-    public partial class DsnNoticeMapProfile : Profile
-    {
-        public DsnNoticeMapProfile()
-        {
-            CreateMap<DsnNoticeCreateUpdateDtoInput, DSN_NOTICE>();
-            CreateMap<DSN_NOTICE, DsnNoticeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ServiceLevelMapProfile
-    /// </summary>
-    public partial class ServiceLevelMapProfile : Profile
-    {
-        public ServiceLevelMapProfile()
-        {
-            CreateMap<ServiceLevelCreateUpdateDtoInput, SERVICE_LEVEL>();
-            CreateMap<SERVICE_LEVEL, ServiceLevelDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// CtrContainerMapProfile
-    /// </summary>
-    public partial class CtrContainerMapProfile : Profile
-    {
-        public CtrContainerMapProfile()
-        {
-            CreateMap<CtrContainerCreateUpdateDtoInput, CTR_CONTAINER>();
-            CreateMap<CTR_CONTAINER, CtrContainerDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsOrderItemMapProfile
-    /// </summary>
-    public partial class WhsOrderItemMapProfile : Profile
-    {
-        public WhsOrderItemMapProfile()
-        {
-            CreateMap<WhsOrderItemCreateUpdateDtoInput, WHS_ORDER_ITEM>();
-            CreateMap<WHS_ORDER_ITEM, WhsOrderItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingSysGroupPermissionNameMapProfile
-    /// </summary>
-    public partial class EbookingSysGroupPermissionNameMapProfile : Profile
-    {
-        public EbookingSysGroupPermissionNameMapProfile()
-        {
-            CreateMap<EbookingSysGroupPermissionNameCreateUpdateDtoInput, EBOOKING_SYS_GROUP_PERMISSION_NAME>();
-            CreateMap<EBOOKING_SYS_GROUP_PERMISSION_NAME, EbookingSysGroupPermissionNameDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgBankMappingMapProfile
-    /// </summary>
-    public partial class OrgBankMappingMapProfile : Profile
-    {
-        public OrgBankMappingMapProfile()
-        {
-            CreateMap<OrgBankMappingCreateUpdateDtoInput, ORG_BANK_MAPPING>();
-            CreateMap<ORG_BANK_MAPPING, OrgBankMappingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsSysDictionaryTypeMapProfile
-    /// </summary>
-    public partial class WhsSysDictionaryTypeMapProfile : Profile
-    {
-        public WhsSysDictionaryTypeMapProfile()
-        {
-            CreateMap<WhsSysDictionaryTypeCreateUpdateDtoInput, WHS_SYS_DICTIONARY_TYPE>();
-            CreateMap<WHS_SYS_DICTIONARY_TYPE, WhsSysDictionaryTypeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// VesselListMapProfile
-    /// </summary>
-    public partial class VesselListMapProfile : Profile
-    {
-        public VesselListMapProfile()
-        {
-            CreateMap<VesselListCreateUpdateDtoInput, VESSEL_LIST>();
-            CreateMap<VESSEL_LIST, VesselListDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingSysGroupUserMapProfile
-    /// </summary>
-    public partial class EbookingSysGroupUserMapProfile : Profile
-    {
-        public EbookingSysGroupUserMapProfile()
-        {
-            CreateMap<EbookingSysGroupUserCreateUpdateDtoInput, EBOOKING_SYS_GROUP_USER>();
-            CreateMap<EBOOKING_SYS_GROUP_USER, EbookingSysGroupUserDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// RlPortCodeMapProfile
-    /// </summary>
-    public partial class RlPortCodeMapProfile : Profile
-    {
-        public RlPortCodeMapProfile()
-        {
-            CreateMap<RlPortCodeCreateUpdateDtoInput, RL_PORT_CODE>();
-            CreateMap<RL_PORT_CODE, RlPortCodeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobEventStatusMapProfile
-    /// </summary>
-    public partial class JobEventStatusMapProfile : Profile
-    {
-        public JobEventStatusMapProfile()
-        {
-            CreateMap<JobEventStatusCreateUpdateDtoInput, JOB_EVENT_STATUS>();
-            CreateMap<JOB_EVENT_STATUS, JobEventStatusDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingSysUserMapProfile
-    /// </summary>
-    public partial class EbookingSysUserMapProfile : Profile
-    {
-        public EbookingSysUserMapProfile()
-        {
-            CreateMap<EbookingSysUserCreateUpdateDtoInput, EBOOKING_SYS_USER>();
-            CreateMap<EBOOKING_SYS_USER, EbookingSysUserDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsPoMapProfile
-    /// </summary>
-    public partial class WhsPoMapProfile : Profile
-    {
-        public WhsPoMapProfile()
-        {
-            CreateMap<WhsPoCreateUpdateDtoInput, WHS_PO>();
-            CreateMap<WHS_PO, WhsPoDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JchJobChargeMapProfile
-    /// </summary>
-    public partial class JchJobChargeMapProfile : Profile
-    {
-        public JchJobChargeMapProfile()
-        {
-            CreateMap<JchJobChargeCreateUpdateDtoInput, JCH_JOB_CHARGE>();
-            CreateMap<JCH_JOB_CHARGE, JchJobChargeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PdfRenderTaskMapProfile
-    /// </summary>
-    public partial class PdfRenderTaskMapProfile : Profile
-    {
-        public PdfRenderTaskMapProfile()
-        {
-            CreateMap<PdfRenderTaskCreateUpdateDtoInput, PDF_RENDER_TASK>();
-            CreateMap<PDF_RENDER_TASK, PdfRenderTaskDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// BaiwangInvoiceTransportMapProfile
-    /// </summary>
-    public partial class BaiwangInvoiceTransportMapProfile : Profile
-    {
-        public BaiwangInvoiceTransportMapProfile()
-        {
-            CreateMap<BaiwangInvoiceTransportCreateUpdateDtoInput, BAIWANG_INVOICE_TRANSPORT>();
-            CreateMap<BAIWANG_INVOICE_TRANSPORT, BaiwangInvoiceTransportDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobEventTaskMapProfile
-    /// </summary>
-    public partial class JobEventTaskMapProfile : Profile
-    {
-        public JobEventTaskMapProfile()
-        {
-            CreateMap<JobEventTaskCreateUpdateDtoInput, JOB_EVENT_TASK>();
-            CreateMap<JOB_EVENT_TASK, JobEventTaskDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsPoLineMapProfile
-    /// </summary>
-    public partial class WhsPoLineMapProfile : Profile
-    {
-        public WhsPoLineMapProfile()
-        {
-            CreateMap<WhsPoLineCreateUpdateDtoInput, WHS_PO_LINE>();
-            CreateMap<WHS_PO_LINE, WhsPoLineDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PdfTemplateMapProfile
-    /// </summary>
-    public partial class PdfTemplateMapProfile : Profile
-    {
-        public PdfTemplateMapProfile()
-        {
-            CreateMap<PdfTemplateCreateUpdateDtoInput, PDF_TEMPLATE>();
-            CreateMap<PDF_TEMPLATE, PdfTemplateDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsWarehouseMapProfile
-    /// </summary>
-    public partial class WhsWarehouseMapProfile : Profile
-    {
-        public WhsWarehouseMapProfile()
-        {
-            CreateMap<WhsWarehouseCreateUpdateDtoInput, WHS_WAREHOUSE>();
-            CreateMap<WHS_WAREHOUSE, WhsWarehouseDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobEDocsMapProfile
-    /// </summary>
-    public partial class JobEDocsMapProfile : Profile
-    {
-        public JobEDocsMapProfile()
-        {
-            CreateMap<JobEDocsCreateUpdateDtoInput, JOB_E_DOCS>();
-            CreateMap<JOB_E_DOCS, JobEDocsDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobJobMapProfile
-    /// </summary>
-    public partial class JobJobMapProfile : Profile
-    {
-        public JobJobMapProfile()
-        {
-            CreateMap<JobJobCreateUpdateDtoInput, JOB_JOB>();
-            CreateMap<JOB_JOB, JobJobDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ConTempLinesMapProfile
-    /// </summary>
-    public partial class ConTempLinesMapProfile : Profile
-    {
-        public ConTempLinesMapProfile()
-        {
-            CreateMap<ConTempLinesCreateUpdateDtoInput, CON_TEMP_LINES>();
-            CreateMap<CON_TEMP_LINES, ConTempLinesDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsWarehouseDeptMapProfile
-    /// </summary>
-    public partial class WhsWarehouseDeptMapProfile : Profile
-    {
-        public WhsWarehouseDeptMapProfile()
-        {
-            CreateMap<WhsWarehouseDeptCreateUpdateDtoInput, WHS_WAREHOUSE_DEPT>();
-            CreateMap<WHS_WAREHOUSE_DEPT, WhsWarehouseDeptDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PdfTemplateVersionMapProfile
-    /// </summary>
-    public partial class PdfTemplateVersionMapProfile : Profile
-    {
-        public PdfTemplateVersionMapProfile()
-        {
-            CreateMap<PdfTemplateVersionCreateUpdateDtoInput, PDF_TEMPLATE_VERSION>();
-            CreateMap<PDF_TEMPLATE_VERSION, PdfTemplateVersionDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingBkgBookingMapProfile
-    /// </summary>
-    public partial class EbookingBkgBookingMapProfile : Profile
-    {
-        public EbookingBkgBookingMapProfile()
-        {
-            CreateMap<EbookingBkgBookingCreateUpdateDtoInput, EBOOKING_BKG_BOOKING>();
-            CreateMap<EBOOKING_BKG_BOOKING, EbookingBkgBookingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobLogsMapProfile
-    /// </summary>
-    public partial class JobLogsMapProfile : Profile
-    {
-        public JobLogsMapProfile()
-        {
-            CreateMap<JobLogsCreateUpdateDtoInput, JOB_LOGS>();
-            CreateMap<JOB_LOGS, JobLogsDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgAddressMapProfile
-    /// </summary>
-    public partial class OrgAddressMapProfile : Profile
-    {
-        public OrgAddressMapProfile()
-        {
-            CreateMap<OrgAddressCreateUpdateDtoInput, ORG_ADDRESS>();
-            CreateMap<ORG_ADDRESS, OrgAddressDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JchConChargeMapProfile
-    /// </summary>
-    public partial class JchConChargeMapProfile : Profile
-    {
-        public JchConChargeMapProfile()
-        {
-            CreateMap<JchConChargeCreateUpdateDtoInput, JCH_CON_CHARGE>();
-            CreateMap<JCH_CON_CHARGE, JchConChargeDtoOutput>();
+            CreateMap<SysUserRefreshTokenCreateUpdateDtoInput, SYS_USER_REFRESH_TOKEN>();
+            CreateMap<SYS_USER_REFRESH_TOKEN, SysUserRefreshTokenDtoOutput>();
         }
     }
     /// <summary>
@@ -720,306 +36,6 @@ namespace SjcEBooking.Application.Po.Dto
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// JobNotesMapProfile
-    /// </summary>
-    public partial class JobNotesMapProfile : Profile
-    {
-        public JobNotesMapProfile()
-        {
-            CreateMap<JobNotesCreateUpdateDtoInput, JOB_NOTES>();
-            CreateMap<JOB_NOTES, JobNotesDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsOrderAddressMapProfile
-    /// </summary>
-    public partial class WhsOrderAddressMapProfile : Profile
-    {
-        public WhsOrderAddressMapProfile()
-        {
-            CreateMap<WhsOrderAddressCreateUpdateDtoInput, WHS_ORDER_ADDRESS>();
-            CreateMap<WHS_ORDER_ADDRESS, WhsOrderAddressDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingWhsOrderMapProfile
-    /// </summary>
-    public partial class EbookingWhsOrderMapProfile : Profile
-    {
-        public EbookingWhsOrderMapProfile()
-        {
-            CreateMap<EbookingWhsOrderCreateUpdateDtoInput, EBOOKING_WHS_ORDER>();
-            CreateMap<EBOOKING_WHS_ORDER, EbookingWhsOrderDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// CountryMapProfile
-    /// </summary>
-    public partial class CountryMapProfile : Profile
-    {
-        public CountryMapProfile()
-        {
-            CreateMap<CountryCreateUpdateDtoInput, COUNTRY>();
-            CreateMap<COUNTRY, CountryDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgContactMapProfile
-    /// </summary>
-    public partial class OrgContactMapProfile : Profile
-    {
-        public OrgContactMapProfile()
-        {
-            CreateMap<OrgContactCreateUpdateDtoInput, ORG_CONTACT>();
-            CreateMap<ORG_CONTACT, OrgContactDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobDocDataMapProfile
-    /// </summary>
-    public partial class JobDocDataMapProfile : Profile
-    {
-        public JobDocDataMapProfile()
-        {
-            CreateMap<JobDocDataCreateUpdateDtoInput, JOB_DOC_DATA>();
-            CreateMap<JOB_DOC_DATA, JobDocDataDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysEmailAttachmentMapProfile
-    /// </summary>
-    public partial class SysEmailAttachmentMapProfile : Profile
-    {
-        public SysEmailAttachmentMapProfile()
-        {
-            CreateMap<SysEmailAttachmentCreateUpdateDtoInput, SYS_EMAIL_ATTACHMENT>();
-            CreateMap<SYS_EMAIL_ATTACHMENT, SysEmailAttachmentDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingWhsOrderAddressMapProfile
-    /// </summary>
-    public partial class EbookingWhsOrderAddressMapProfile : Profile
-    {
-        public EbookingWhsOrderAddressMapProfile()
-        {
-            CreateMap<EbookingWhsOrderAddressCreateUpdateDtoInput, EBOOKING_WHS_ORDER_ADDRESS>();
-            CreateMap<EBOOKING_WHS_ORDER_ADDRESS, EbookingWhsOrderAddressDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingWhsOrderItemMapProfile
-    /// </summary>
-    public partial class EbookingWhsOrderItemMapProfile : Profile
-    {
-        public EbookingWhsOrderItemMapProfile()
-        {
-            CreateMap<EbookingWhsOrderItemCreateUpdateDtoInput, EBOOKING_WHS_ORDER_ITEM>();
-            CreateMap<EBOOKING_WHS_ORDER_ITEM, EbookingWhsOrderItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysGroupMapProfile
-    /// </summary>
-    public partial class SysGroupMapProfile : Profile
-    {
-        public SysGroupMapProfile()
-        {
-            CreateMap<SysGroupCreateUpdateDtoInput, SYS_GROUP>();
-            CreateMap<SYS_GROUP, SysGroupDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgDetailMapProfile
-    /// </summary>
-    public partial class OrgDetailMapProfile : Profile
-    {
-        public OrgDetailMapProfile()
-        {
-            CreateMap<OrgDetailCreateUpdateDtoInput, ORG_DETAIL>();
-            CreateMap<ORG_DETAIL, OrgDetailDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// BaiwangInvoiceLinesMapProfile
-    /// </summary>
-    public partial class BaiwangInvoiceLinesMapProfile : Profile
-    {
-        public BaiwangInvoiceLinesMapProfile()
-        {
-            CreateMap<BaiwangInvoiceLinesCreateUpdateDtoInput, BAIWANG_INVOICE_LINES>();
-            CreateMap<BAIWANG_INVOICE_LINES, BaiwangInvoiceLinesDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// RoutingMapProfile
-    /// </summary>
-    public partial class RoutingMapProfile : Profile
-    {
-        public RoutingMapProfile()
-        {
-            CreateMap<RoutingCreateUpdateDtoInput, ROUTING>();
-            CreateMap<ROUTING, RoutingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysEmailRecipientMapProfile
-    /// </summary>
-    public partial class SysEmailRecipientMapProfile : Profile
-    {
-        public SysEmailRecipientMapProfile()
-        {
-            CreateMap<SysEmailRecipientCreateUpdateDtoInput, SYS_EMAIL_RECIPIENT>();
-            CreateMap<SYS_EMAIL_RECIPIENT, SysEmailRecipientDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsSoReleaseHistoryMapProfile
-    /// </summary>
-    public partial class WhsSoReleaseHistoryMapProfile : Profile
-    {
-        public WhsSoReleaseHistoryMapProfile()
-        {
-            CreateMap<WhsSoReleaseHistoryCreateUpdateDtoInput, WHS_SO_RELEASE_HISTORY>();
-            CreateMap<WHS_SO_RELEASE_HISTORY, WhsSoReleaseHistoryDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysGroupPermissionMapProfile
-    /// </summary>
-    public partial class SysGroupPermissionMapProfile : Profile
-    {
-        public SysGroupPermissionMapProfile()
-        {
-            CreateMap<SysGroupPermissionCreateUpdateDtoInput, SYS_GROUP_PERMISSION>();
-            CreateMap<SYS_GROUP_PERMISSION, SysGroupPermissionDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgTaxCodeMapProfile
-    /// </summary>
-    public partial class OrgTaxCodeMapProfile : Profile
-    {
-        public OrgTaxCodeMapProfile()
-        {
-            CreateMap<OrgTaxCodeCreateUpdateDtoInput, ORG_TAX_CODE>();
-            CreateMap<ORG_TAX_CODE, OrgTaxCodeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JchChargeTemplateMapProfile
-    /// </summary>
-    public partial class JchChargeTemplateMapProfile : Profile
-    {
-        public JchChargeTemplateMapProfile()
-        {
-            CreateMap<JchChargeTemplateCreateUpdateDtoInput, JCH_CHARGE_TEMPLATE>();
-            CreateMap<JCH_CHARGE_TEMPLATE, JchChargeTemplateDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// OrgHeaderMapProfile
-    /// </summary>
-    public partial class OrgHeaderMapProfile : Profile
-    {
-        public OrgHeaderMapProfile()
-        {
-            CreateMap<OrgHeaderCreateUpdateDtoInput, ORG_HEADER>();
-            CreateMap<ORG_HEADER, OrgHeaderDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ExchangeRateMapProfile
-    /// </summary>
-    public partial class ExchangeRateMapProfile : Profile
-    {
-        public ExchangeRateMapProfile()
-        {
-            CreateMap<ExchangeRateCreateUpdateDtoInput, EXCHANGE_RATE>();
-            CreateMap<EXCHANGE_RATE, ExchangeRateDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysGroupPermissionNameMapProfile
-    /// </summary>
-    public partial class SysGroupPermissionNameMapProfile : Profile
-    {
-        public SysGroupPermissionNameMapProfile()
-        {
-            CreateMap<SysGroupPermissionNameCreateUpdateDtoInput, SYS_GROUP_PERMISSION_NAME>();
-            CreateMap<SYS_GROUP_PERMISSION_NAME, SysGroupPermissionNameDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsDeliveryDockMapProfile
-    /// </summary>
-    public partial class WhsDeliveryDockMapProfile : Profile
-    {
-        public WhsDeliveryDockMapProfile()
-        {
-            CreateMap<WhsDeliveryDockCreateUpdateDtoInput, WHS_DELIVERY_DOCK>();
-            CreateMap<WHS_DELIVERY_DOCK, WhsDeliveryDockDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysGroupUserMapProfile
-    /// </summary>
-    public partial class SysGroupUserMapProfile : Profile
-    {
-        public SysGroupUserMapProfile()
-        {
-            CreateMap<SysGroupUserCreateUpdateDtoInput, SYS_GROUP_USER>();
-            CreateMap<SYS_GROUP_USER, SysGroupUserDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JchChargeTemplateLineMapProfile
-    /// </summary>
-    public partial class JchChargeTemplateLineMapProfile : Profile
-    {
-        public JchChargeTemplateLineMapProfile()
-        {
-            CreateMap<JchChargeTemplateLineCreateUpdateDtoInput, JCH_CHARGE_TEMPLATE_LINE>();
-            CreateMap<JCH_CHARGE_TEMPLATE_LINE, JchChargeTemplateLineDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobMawbMapProfile
-    /// </summary>
-    public partial class JobMawbMapProfile : Profile
-    {
-        public JobMawbMapProfile()
-        {
-            CreateMap<JobMawbCreateUpdateDtoInput, JOB_MAWB>();
-            CreateMap<JOB_MAWB, JobMawbDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
     /// TtlTempLinesMapProfile
     /// </summary>
     public partial class TtlTempLinesMapProfile : Profile
@@ -1032,434 +48,14 @@ namespace SjcEBooking.Application.Po.Dto
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// WhsDeliveryPortMapProfile
+    /// SunTransactionLogMapProfile
     /// </summary>
-    public partial class WhsDeliveryPortMapProfile : Profile
+    public partial class SunTransactionLogMapProfile : Profile
     {
-        public WhsDeliveryPortMapProfile()
+        public SunTransactionLogMapProfile()
         {
-            CreateMap<WhsDeliveryPortCreateUpdateDtoInput, WHS_DELIVERY_PORT>();
-            CreateMap<WHS_DELIVERY_PORT, WhsDeliveryPortDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// TaxIdMapProfile
-    /// </summary>
-    public partial class TaxIdMapProfile : Profile
-    {
-        public TaxIdMapProfile()
-        {
-            CreateMap<TaxIdCreateUpdateDtoInput, TAX_ID>();
-            CreateMap<TAX_ID, TaxIdDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SunTransactionMapProfile
-    /// </summary>
-    public partial class SunTransactionMapProfile : Profile
-    {
-        public SunTransactionMapProfile()
-        {
-            CreateMap<SunTransactionCreateUpdateDtoInput, SUN_TRANSACTION>();
-            CreateMap<SUN_TRANSACTION, SunTransactionDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysCompanyAnnouncementMapProfile
-    /// </summary>
-    public partial class SysCompanyAnnouncementMapProfile : Profile
-    {
-        public SysCompanyAnnouncementMapProfile()
-        {
-            CreateMap<SysCompanyAnnouncementCreateUpdateDtoInput, SYS_COMPANY_ANNOUNCEMENT>();
-            CreateMap<SYS_COMPANY_ANNOUNCEMENT, SysCompanyAnnouncementDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysUserHeaderTemplateMapProfile
-    /// </summary>
-    public partial class SysUserHeaderTemplateMapProfile : Profile
-    {
-        public SysUserHeaderTemplateMapProfile()
-        {
-            CreateMap<SysUserHeaderTemplateCreateUpdateDtoInput, SYS_USER_HEADER_TEMPLATE>();
-            CreateMap<SYS_USER_HEADER_TEMPLATE, SysUserHeaderTemplateDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// AuditLogMapProfile
-    /// </summary>
-    public partial class AuditLogMapProfile : Profile
-    {
-        public AuditLogMapProfile()
-        {
-            CreateMap<AuditLogCreateUpdateDtoInput, AUDIT_LOG>();
-            CreateMap<AUDIT_LOG, AuditLogDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// VatChargeMappingMapProfile
-    /// </summary>
-    public partial class VatChargeMappingMapProfile : Profile
-    {
-        public VatChargeMappingMapProfile()
-        {
-            CreateMap<VatChargeMappingCreateUpdateDtoInput, VAT_CHARGE_MAPPING>();
-            CreateMap<VAT_CHARGE_MAPPING, VatChargeMappingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingSysUserWarehouseMapProfile
-    /// </summary>
-    public partial class EbookingSysUserWarehouseMapProfile : Profile
-    {
-        public EbookingSysUserWarehouseMapProfile()
-        {
-            CreateMap<EbookingSysUserWarehouseCreateUpdateDtoInput, EBOOKING_SYS_USER_WAREHOUSE>();
-            CreateMap<EBOOKING_SYS_USER_WAREHOUSE, EbookingSysUserWarehouseDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsDeliveryReminderConfigMapProfile
-    /// </summary>
-    public partial class WhsDeliveryReminderConfigMapProfile : Profile
-    {
-        public WhsDeliveryReminderConfigMapProfile()
-        {
-            CreateMap<WhsDeliveryReminderConfigCreateUpdateDtoInput, WHS_DELIVERY_REMINDER_CONFIG>();
-            CreateMap<WHS_DELIVERY_REMINDER_CONFIG, WhsDeliveryReminderConfigDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PacJobPackingMapProfile
-    /// </summary>
-    public partial class PacJobPackingMapProfile : Profile
-    {
-        public PacJobPackingMapProfile()
-        {
-            CreateMap<PacJobPackingCreateUpdateDtoInput, PAC_JOB_PACKING>();
-            CreateMap<PAC_JOB_PACKING, PacJobPackingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// AtdMappingPortCodeMapProfile
-    /// </summary>
-    public partial class AtdMappingPortCodeMapProfile : Profile
-    {
-        public AtdMappingPortCodeMapProfile()
-        {
-            CreateMap<AtdMappingPortCodeCreateUpdateDtoInput, ATD_MAPPING_PORT_CODE>();
-            CreateMap<ATD_MAPPING_PORT_CODE, AtdMappingPortCodeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsDeliveryReminderLogMapProfile
-    /// </summary>
-    public partial class WhsDeliveryReminderLogMapProfile : Profile
-    {
-        public WhsDeliveryReminderLogMapProfile()
-        {
-            CreateMap<WhsDeliveryReminderLogCreateUpdateDtoInput, WHS_DELIVERY_REMINDER_LOG>();
-            CreateMap<WHS_DELIVERY_REMINDER_LOG, WhsDeliveryReminderLogDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsInboundMapProfile
-    /// </summary>
-    public partial class WhsInboundMapProfile : Profile
-    {
-        public WhsInboundMapProfile()
-        {
-            CreateMap<WhsInboundCreateUpdateDtoInput, WHS_INBOUND>();
-            CreateMap<WHS_INBOUND, WhsInboundDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// DicChargeCodeMapProfile
-    /// </summary>
-    public partial class DicChargeCodeMapProfile : Profile
-    {
-        public DicChargeCodeMapProfile()
-        {
-            CreateMap<DicChargeCodeCreateUpdateDtoInput, DIC_CHARGE_CODE>();
-            CreateMap<DIC_CHARGE_CODE, DicChargeCodeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// CslConBookingMapProfile
-    /// </summary>
-    public partial class CslConBookingMapProfile : Profile
-    {
-        public CslConBookingMapProfile()
-        {
-            CreateMap<CslConBookingCreateUpdateDtoInput, CSL_CON_BOOKING>();
-            CreateMap<CSL_CON_BOOKING, CslConBookingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysSettingMapProfile
-    /// </summary>
-    public partial class SysSettingMapProfile : Profile
-    {
-        public SysSettingMapProfile()
-        {
-            CreateMap<SysSettingCreateUpdateDtoInput, SYS_SETTING>();
-            CreateMap<SYS_SETTING, SysSettingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PoHeadMapProfile
-    /// </summary>
-    public partial class PoHeadMapProfile : Profile
-    {
-        public PoHeadMapProfile()
-        {
-            CreateMap<PoHeadCreateUpdateDtoInput, PO_HEAD>();
-            CreateMap<PO_HEAD, PoHeadDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// ShpShipmentMapProfile
-    /// </summary>
-    public partial class ShpShipmentMapProfile : Profile
-    {
-        public ShpShipmentMapProfile()
-        {
-            CreateMap<ShpShipmentCreateUpdateDtoInput, SHP_SHIPMENT>();
-            CreateMap<SHP_SHIPMENT, ShpShipmentDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsHolidayMapProfile
-    /// </summary>
-    public partial class WhsHolidayMapProfile : Profile
-    {
-        public WhsHolidayMapProfile()
-        {
-            CreateMap<WhsHolidayCreateUpdateDtoInput, WHS_HOLIDAY>();
-            CreateMap<WHS_HOLIDAY, WhsHolidayDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsInboundItemMapProfile
-    /// </summary>
-    public partial class WhsInboundItemMapProfile : Profile
-    {
-        public WhsInboundItemMapProfile()
-        {
-            CreateMap<WhsInboundItemCreateUpdateDtoInput, WHS_INBOUND_ITEM>();
-            CreateMap<WHS_INBOUND_ITEM, WhsInboundItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PubHolidayMapProfile
-    /// </summary>
-    public partial class PubHolidayMapProfile : Profile
-    {
-        public PubHolidayMapProfile()
-        {
-            CreateMap<PubHolidayCreateUpdateDtoInput, PUB_HOLIDAY>();
-            CreateMap<PUB_HOLIDAY, PubHolidayDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsOrderSiItemMapProfile
-    /// </summary>
-    public partial class WhsOrderSiItemMapProfile : Profile
-    {
-        public WhsOrderSiItemMapProfile()
-        {
-            CreateMap<WhsOrderSiItemCreateUpdateDtoInput, WHS_ORDER_SI_ITEM>();
-            CreateMap<WHS_ORDER_SI_ITEM, WhsOrderSiItemDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PoLineMapProfile
-    /// </summary>
-    public partial class PoLineMapProfile : Profile
-    {
-        public PoLineMapProfile()
-        {
-            CreateMap<PoLineCreateUpdateDtoInput, PO_LINE>();
-            CreateMap<PO_LINE, PoLineDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysBranchMapProfile
-    /// </summary>
-    public partial class SysBranchMapProfile : Profile
-    {
-        public SysBranchMapProfile()
-        {
-            CreateMap<SysBranchCreateUpdateDtoInput, SYS_BRANCH>();
-            CreateMap<SYS_BRANCH, SysBranchDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// BkgBookingMapProfile
-    /// </summary>
-    public partial class BkgBookingMapProfile : Profile
-    {
-        public BkgBookingMapProfile()
-        {
-            CreateMap<BkgBookingCreateUpdateDtoInput, BKG_BOOKING>();
-            CreateMap<BKG_BOOKING, BkgBookingDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingJobDocDataMapProfile
-    /// </summary>
-    public partial class EbookingJobDocDataMapProfile : Profile
-    {
-        public EbookingJobDocDataMapProfile()
-        {
-            CreateMap<EbookingJobDocDataCreateUpdateDtoInput, EBOOKING_JOB_DOC_DATA>();
-            CreateMap<EBOOKING_JOB_DOC_DATA, EbookingJobDocDataDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SunPeriodManageMapProfile
-    /// </summary>
-    public partial class SunPeriodManageMapProfile : Profile
-    {
-        public SunPeriodManageMapProfile()
-        {
-            CreateMap<SunPeriodManageCreateUpdateDtoInput, SUN_PERIOD_MANAGE>();
-            CreateMap<SUN_PERIOD_MANAGE, SunPeriodManageDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// JobApproveMapProfile
-    /// </summary>
-    public partial class JobApproveMapProfile : Profile
-    {
-        public JobApproveMapProfile()
-        {
-            CreateMap<JobApproveCreateUpdateDtoInput, JOB_APPROVE>();
-            CreateMap<JOB_APPROVE, JobApproveDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// PoSubLineMapProfile
-    /// </summary>
-    public partial class PoSubLineMapProfile : Profile
-    {
-        public PoSubLineMapProfile()
-        {
-            CreateMap<PoSubLineCreateUpdateDtoInput, PO_SUB_LINE>();
-            CreateMap<PO_SUB_LINE, PoSubLineDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysCompanyMapProfile
-    /// </summary>
-    public partial class SysCompanyMapProfile : Profile
-    {
-        public SysCompanyMapProfile()
-        {
-            CreateMap<SysCompanyCreateUpdateDtoInput, SYS_COMPANY>();
-            CreateMap<SYS_COMPANY, SysCompanyDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingPartyGroupMapProfile
-    /// </summary>
-    public partial class EbookingPartyGroupMapProfile : Profile
-    {
-        public EbookingPartyGroupMapProfile()
-        {
-            CreateMap<EbookingPartyGroupCreateUpdateDtoInput, EBOOKING_PARTY_GROUP>();
-            CreateMap<EBOOKING_PARTY_GROUP, EbookingPartyGroupDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysUserRefreshTokenMapProfile
-    /// </summary>
-    public partial class SysUserRefreshTokenMapProfile : Profile
-    {
-        public SysUserRefreshTokenMapProfile()
-        {
-            CreateMap<SysUserRefreshTokenCreateUpdateDtoInput, SYS_USER_REFRESH_TOKEN>();
-            CreateMap<SYS_USER_REFRESH_TOKEN, SysUserRefreshTokenDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// FavMenuMapProfile
-    /// </summary>
-    public partial class FavMenuMapProfile : Profile
-    {
-        public FavMenuMapProfile()
-        {
-            CreateMap<FavMenuCreateUpdateDtoInput, FAV_MENU>();
-            CreateMap<FAV_MENU, FavMenuDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsOrderContainerMapProfile
-    /// </summary>
-    public partial class WhsOrderContainerMapProfile : Profile
-    {
-        public WhsOrderContainerMapProfile()
-        {
-            CreateMap<WhsOrderContainerCreateUpdateDtoInput, WHS_ORDER_CONTAINER>();
-            CreateMap<WHS_ORDER_CONTAINER, WhsOrderContainerDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingShipperRelationConsigneeMapProfile
-    /// </summary>
-    public partial class EbookingShipperRelationConsigneeMapProfile : Profile
-    {
-        public EbookingShipperRelationConsigneeMapProfile()
-        {
-            CreateMap<EbookingShipperRelationConsigneeCreateUpdateDtoInput, EBOOKING_SHIPPER_RELATION_CONSIGNEE>();
-            CreateMap<EBOOKING_SHIPPER_RELATION_CONSIGNEE, EbookingShipperRelationConsigneeDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// TakShipBusinessMapProfile
-    /// </summary>
-    public partial class TakShipBusinessMapProfile : Profile
-    {
-        public TakShipBusinessMapProfile()
-        {
-            CreateMap<TakShipBusinessCreateUpdateDtoInput, TAK_SHIP_BUSINESS>();
-            CreateMap<TAK_SHIP_BUSINESS, TakShipBusinessDtoOutput>();
+            CreateMap<SunTransactionLogCreateUpdateDtoInput, SUN_TRANSACTION_LOG>();
+            CreateMap<SUN_TRANSACTION_LOG, SunTransactionLogDtoOutput>();
         }
     }
     /// <summary>
@@ -1476,74 +72,38 @@ namespace SjcEBooking.Application.Po.Dto
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// EbookingPartyGroupLinkMapProfile
+    /// OrgHeaderMapProfile
     /// </summary>
-    public partial class EbookingPartyGroupLinkMapProfile : Profile
+    public partial class OrgHeaderMapProfile : Profile
     {
-        public EbookingPartyGroupLinkMapProfile()
+        public OrgHeaderMapProfile()
         {
-            CreateMap<EbookingPartyGroupLinkCreateUpdateDtoInput, EBOOKING_PARTY_GROUP_LINK>();
-            CreateMap<EBOOKING_PARTY_GROUP_LINK, EbookingPartyGroupLinkDtoOutput>();
+            CreateMap<OrgHeaderCreateUpdateDtoInput, ORG_HEADER>();
+            CreateMap<ORG_HEADER, OrgHeaderDtoOutput>();
         }
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// EbookingShipperRelationUserMapProfile
+    /// AuditLogMapProfile
     /// </summary>
-    public partial class EbookingShipperRelationUserMapProfile : Profile
+    public partial class AuditLogMapProfile : Profile
     {
-        public EbookingShipperRelationUserMapProfile()
+        public AuditLogMapProfile()
         {
-            CreateMap<EbookingShipperRelationUserCreateUpdateDtoInput, EBOOKING_SHIPPER_RELATION_USER>();
-            CreateMap<EBOOKING_SHIPPER_RELATION_USER, EbookingShipperRelationUserDtoOutput>();
+            CreateMap<AuditLogCreateUpdateDtoInput, AUDIT_LOG>();
+            CreateMap<AUDIT_LOG, AuditLogDtoOutput>();
         }
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// WhsMarketPartyMapProfile
+    /// SysEmailAttachmentMapProfile
     /// </summary>
-    public partial class WhsMarketPartyMapProfile : Profile
+    public partial class SysEmailAttachmentMapProfile : Profile
     {
-        public WhsMarketPartyMapProfile()
+        public SysEmailAttachmentMapProfile()
         {
-            CreateMap<WhsMarketPartyCreateUpdateDtoInput, WHS_MARKET_PARTY>();
-            CreateMap<WHS_MARKET_PARTY, WhsMarketPartyDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// TakShipBusinessDetailsMapProfile
-    /// </summary>
-    public partial class TakShipBusinessDetailsMapProfile : Profile
-    {
-        public TakShipBusinessDetailsMapProfile()
-        {
-            CreateMap<TakShipBusinessDetailsCreateUpdateDtoInput, TAK_SHIP_BUSINESS_DETAILS>();
-            CreateMap<TAK_SHIP_BUSINESS_DETAILS, TakShipBusinessDetailsDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// SysDeptMapProfile
-    /// </summary>
-    public partial class SysDeptMapProfile : Profile
-    {
-        public SysDeptMapProfile()
-        {
-            CreateMap<SysDeptCreateUpdateDtoInput, SYS_DEPT>();
-            CreateMap<SYS_DEPT, SysDeptDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingPartyGroupOrgMapProfile
-    /// </summary>
-    public partial class EbookingPartyGroupOrgMapProfile : Profile
-    {
-        public EbookingPartyGroupOrgMapProfile()
-        {
-            CreateMap<EbookingPartyGroupOrgCreateUpdateDtoInput, EBOOKING_PARTY_GROUP_ORG>();
-            CreateMap<EBOOKING_PARTY_GROUP_ORG, EbookingPartyGroupOrgDtoOutput>();
+            CreateMap<SysEmailAttachmentCreateUpdateDtoInput, SYS_EMAIL_ATTACHMENT>();
+            CreateMap<SYS_EMAIL_ATTACHMENT, SysEmailAttachmentDtoOutput>();
         }
     }
     /// <summary>
@@ -1560,62 +120,38 @@ namespace SjcEBooking.Application.Po.Dto
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// EbookingShipperRelationMapProfile
+    /// SysCompanyAnnouncementMapProfile
     /// </summary>
-    public partial class EbookingShipperRelationMapProfile : Profile
+    public partial class SysCompanyAnnouncementMapProfile : Profile
     {
-        public EbookingShipperRelationMapProfile()
+        public SysCompanyAnnouncementMapProfile()
         {
-            CreateMap<EbookingShipperRelationCreateUpdateDtoInput, EBOOKING_SHIPPER_RELATION>();
-            CreateMap<EBOOKING_SHIPPER_RELATION, EbookingShipperRelationDtoOutput>();
+            CreateMap<SysCompanyAnnouncementCreateUpdateDtoInput, SYS_COMPANY_ANNOUNCEMENT>();
+            CreateMap<SYS_COMPANY_ANNOUNCEMENT, SysCompanyAnnouncementDtoOutput>();
         }
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// AirlinesMapProfile
+    /// WhsEDocsMapProfile
     /// </summary>
-    public partial class AirlinesMapProfile : Profile
+    public partial class WhsEDocsMapProfile : Profile
     {
-        public AirlinesMapProfile()
+        public WhsEDocsMapProfile()
         {
-            CreateMap<AirlinesCreateUpdateDtoInput, AIRLINES>();
-            CreateMap<AIRLINES, AirlinesDtoOutput>();
+            CreateMap<WhsEDocsCreateUpdateDtoInput, WHS_E_DOCS>();
+            CreateMap<WHS_E_DOCS, WhsEDocsDtoOutput>();
         }
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// JobPoMapProfile
+    /// SysEmailRecipientMapProfile
     /// </summary>
-    public partial class JobPoMapProfile : Profile
+    public partial class SysEmailRecipientMapProfile : Profile
     {
-        public JobPoMapProfile()
+        public SysEmailRecipientMapProfile()
         {
-            CreateMap<JobPoCreateUpdateDtoInput, JOB_PO>();
-            CreateMap<JOB_PO, JobPoDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// EbookingSysUserPartyGroupMapProfile
-    /// </summary>
-    public partial class EbookingSysUserPartyGroupMapProfile : Profile
-    {
-        public EbookingSysUserPartyGroupMapProfile()
-        {
-            CreateMap<EbookingSysUserPartyGroupCreateUpdateDtoInput, EBOOKING_SYS_USER_PARTY_GROUP>();
-            CreateMap<EBOOKING_SYS_USER_PARTY_GROUP, EbookingSysUserPartyGroupDtoOutput>();
-        }
-    }
-    /// <summary>
-    /// AutoMapper Profile 实体映射文件
-    /// WhsMarketPartyIdentifierMapProfile
-    /// </summary>
-    public partial class WhsMarketPartyIdentifierMapProfile : Profile
-    {
-        public WhsMarketPartyIdentifierMapProfile()
-        {
-            CreateMap<WhsMarketPartyIdentifierCreateUpdateDtoInput, WHS_MARKET_PARTY_IDENTIFIER>();
-            CreateMap<WHS_MARKET_PARTY_IDENTIFIER, WhsMarketPartyIdentifierDtoOutput>();
+            CreateMap<SysEmailRecipientCreateUpdateDtoInput, SYS_EMAIL_RECIPIENT>();
+            CreateMap<SYS_EMAIL_RECIPIENT, SysEmailRecipientDtoOutput>();
         }
     }
     /// <summary>
@@ -1632,38 +168,38 @@ namespace SjcEBooking.Application.Po.Dto
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// JchChargeTemplateMapMapProfile
+    /// BaiwangAccountMapProfile
     /// </summary>
-    public partial class JchChargeTemplateMapMapProfile : Profile
+    public partial class BaiwangAccountMapProfile : Profile
     {
-        public JchChargeTemplateMapMapProfile()
+        public BaiwangAccountMapProfile()
         {
-            CreateMap<JchChargeTemplateMapCreateUpdateDtoInput, JCH_CHARGE_TEMPLATE_MAP>();
-            CreateMap<JCH_CHARGE_TEMPLATE_MAP, JchChargeTemplateMapDtoOutput>();
+            CreateMap<BaiwangAccountCreateUpdateDtoInput, BAIWANG_ACCOUNT>();
+            CreateMap<BAIWANG_ACCOUNT, BaiwangAccountDtoOutput>();
         }
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// SysUserMapProfile
+    /// SysSettingMapProfile
     /// </summary>
-    public partial class SysUserMapProfile : Profile
+    public partial class SysSettingMapProfile : Profile
     {
-        public SysUserMapProfile()
+        public SysSettingMapProfile()
         {
-            CreateMap<SysUserCreateUpdateDtoInput, SYS_USER>();
-            CreateMap<SYS_USER, SysUserDtoOutput>();
+            CreateMap<SysSettingCreateUpdateDtoInput, SYS_SETTING>();
+            CreateMap<SYS_SETTING, SysSettingDtoOutput>();
         }
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// BankMapProfile
+    /// WhsSoReleaseHistoryMapProfile
     /// </summary>
-    public partial class BankMapProfile : Profile
+    public partial class WhsSoReleaseHistoryMapProfile : Profile
     {
-        public BankMapProfile()
+        public WhsSoReleaseHistoryMapProfile()
         {
-            CreateMap<BankCreateUpdateDtoInput, BANK>();
-            CreateMap<BANK, BankDtoOutput>();
+            CreateMap<WhsSoReleaseHistoryCreateUpdateDtoInput, WHS_SO_RELEASE_HISTORY>();
+            CreateMap<WHS_SO_RELEASE_HISTORY, WhsSoReleaseHistoryDtoOutput>();
         }
     }
     /// <summary>
@@ -1680,14 +216,506 @@ namespace SjcEBooking.Application.Po.Dto
     }
     /// <summary>
     /// AutoMapper Profile 实体映射文件
-    /// WhsCarrierSoMapProfile
+    /// DicChargeCodeMapProfile
     /// </summary>
-    public partial class WhsCarrierSoMapProfile : Profile
+    public partial class DicChargeCodeMapProfile : Profile
     {
-        public WhsCarrierSoMapProfile()
+        public DicChargeCodeMapProfile()
         {
-            CreateMap<WhsCarrierSoCreateUpdateDtoInput, WHS_CARRIER_SO>();
-            CreateMap<WHS_CARRIER_SO, WhsCarrierSoDtoOutput>();
+            CreateMap<DicChargeCodeCreateUpdateDtoInput, DIC_CHARGE_CODE>();
+            CreateMap<DIC_CHARGE_CODE, DicChargeCodeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// AtdMappingPortCodeMapProfile
+    /// </summary>
+    public partial class AtdMappingPortCodeMapProfile : Profile
+    {
+        public AtdMappingPortCodeMapProfile()
+        {
+            CreateMap<AtdMappingPortCodeCreateUpdateDtoInput, ATD_MAPPING_PORT_CODE>();
+            CreateMap<ATD_MAPPING_PORT_CODE, AtdMappingPortCodeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// OrgBankMappingMapProfile
+    /// </summary>
+    public partial class OrgBankMappingMapProfile : Profile
+    {
+        public OrgBankMappingMapProfile()
+        {
+            CreateMap<OrgBankMappingCreateUpdateDtoInput, ORG_BANK_MAPPING>();
+            CreateMap<ORG_BANK_MAPPING, OrgBankMappingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsOutboundItemMapProfile
+    /// </summary>
+    public partial class WhsOutboundItemMapProfile : Profile
+    {
+        public WhsOutboundItemMapProfile()
+        {
+            CreateMap<WhsOutboundItemCreateUpdateDtoInput, WHS_OUTBOUND_ITEM>();
+            CreateMap<WHS_OUTBOUND_ITEM, WhsOutboundItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsDeliveryDockMapProfile
+    /// </summary>
+    public partial class WhsDeliveryDockMapProfile : Profile
+    {
+        public WhsDeliveryDockMapProfile()
+        {
+            CreateMap<WhsDeliveryDockCreateUpdateDtoInput, WHS_DELIVERY_DOCK>();
+            CreateMap<WHS_DELIVERY_DOCK, WhsDeliveryDockDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PoHeadMapProfile
+    /// </summary>
+    public partial class PoHeadMapProfile : Profile
+    {
+        public PoHeadMapProfile()
+        {
+            CreateMap<PoHeadCreateUpdateDtoInput, PO_HEAD>();
+            CreateMap<PO_HEAD, PoHeadDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsLoadPlanMapProfile
+    /// </summary>
+    public partial class WhsLoadPlanMapProfile : Profile
+    {
+        public WhsLoadPlanMapProfile()
+        {
+            CreateMap<WhsLoadPlanCreateUpdateDtoInput, WHS_LOAD_PLAN>();
+            CreateMap<WHS_LOAD_PLAN, WhsLoadPlanDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsWarehouseMapProfile
+    /// </summary>
+    public partial class WhsWarehouseMapProfile : Profile
+    {
+        public WhsWarehouseMapProfile()
+        {
+            CreateMap<WhsWarehouseCreateUpdateDtoInput, WHS_WAREHOUSE>();
+            CreateMap<WHS_WAREHOUSE, WhsWarehouseDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PubHolidayMapProfile
+    /// </summary>
+    public partial class PubHolidayMapProfile : Profile
+    {
+        public PubHolidayMapProfile()
+        {
+            CreateMap<PubHolidayCreateUpdateDtoInput, PUB_HOLIDAY>();
+            CreateMap<PUB_HOLIDAY, PubHolidayDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsDeliveryPortMapProfile
+    /// </summary>
+    public partial class WhsDeliveryPortMapProfile : Profile
+    {
+        public WhsDeliveryPortMapProfile()
+        {
+            CreateMap<WhsDeliveryPortCreateUpdateDtoInput, WHS_DELIVERY_PORT>();
+            CreateMap<WHS_DELIVERY_PORT, WhsDeliveryPortDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsLoadPlanItemMapProfile
+    /// </summary>
+    public partial class WhsLoadPlanItemMapProfile : Profile
+    {
+        public WhsLoadPlanItemMapProfile()
+        {
+            CreateMap<WhsLoadPlanItemCreateUpdateDtoInput, WHS_LOAD_PLAN_ITEM>();
+            CreateMap<WHS_LOAD_PLAN_ITEM, WhsLoadPlanItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsWarehouseDeptMapProfile
+    /// </summary>
+    public partial class WhsWarehouseDeptMapProfile : Profile
+    {
+        public WhsWarehouseDeptMapProfile()
+        {
+            CreateMap<WhsWarehouseDeptCreateUpdateDtoInput, WHS_WAREHOUSE_DEPT>();
+            CreateMap<WHS_WAREHOUSE_DEPT, WhsWarehouseDeptDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PacJobPackingMapProfile
+    /// </summary>
+    public partial class PacJobPackingMapProfile : Profile
+    {
+        public PacJobPackingMapProfile()
+        {
+            CreateMap<PacJobPackingCreateUpdateDtoInput, PAC_JOB_PACKING>();
+            CreateMap<PAC_JOB_PACKING, PacJobPackingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobApproveMapProfile
+    /// </summary>
+    public partial class JobApproveMapProfile : Profile
+    {
+        public JobApproveMapProfile()
+        {
+            CreateMap<JobApproveCreateUpdateDtoInput, JOB_APPROVE>();
+            CreateMap<JOB_APPROVE, JobApproveDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PoLineMapProfile
+    /// </summary>
+    public partial class PoLineMapProfile : Profile
+    {
+        public PoLineMapProfile()
+        {
+            CreateMap<PoLineCreateUpdateDtoInput, PO_LINE>();
+            CreateMap<PO_LINE, PoLineDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// BkgBookingMapProfile
+    /// </summary>
+    public partial class BkgBookingMapProfile : Profile
+    {
+        public BkgBookingMapProfile()
+        {
+            CreateMap<BkgBookingCreateUpdateDtoInput, BKG_BOOKING>();
+            CreateMap<BKG_BOOKING, BkgBookingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsMarketMapProfile
+    /// </summary>
+    public partial class WhsMarketMapProfile : Profile
+    {
+        public WhsMarketMapProfile()
+        {
+            CreateMap<WhsMarketCreateUpdateDtoInput, WHS_MARKET>();
+            CreateMap<WHS_MARKET, WhsMarketDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsOrderAddressMapProfile
+    /// </summary>
+    public partial class WhsOrderAddressMapProfile : Profile
+    {
+        public WhsOrderAddressMapProfile()
+        {
+            CreateMap<WhsOrderAddressCreateUpdateDtoInput, WHS_ORDER_ADDRESS>();
+            CreateMap<WHS_ORDER_ADDRESS, WhsOrderAddressDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysUserHeaderTemplateMapProfile
+    /// </summary>
+    public partial class SysUserHeaderTemplateMapProfile : Profile
+    {
+        public SysUserHeaderTemplateMapProfile()
+        {
+            CreateMap<SysUserHeaderTemplateCreateUpdateDtoInput, SYS_USER_HEADER_TEMPLATE>();
+            CreateMap<SYS_USER_HEADER_TEMPLATE, SysUserHeaderTemplateDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ShpShipmentMapProfile
+    /// </summary>
+    public partial class ShpShipmentMapProfile : Profile
+    {
+        public ShpShipmentMapProfile()
+        {
+            CreateMap<ShpShipmentCreateUpdateDtoInput, SHP_SHIPMENT>();
+            CreateMap<SHP_SHIPMENT, ShpShipmentDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PoSubLineMapProfile
+    /// </summary>
+    public partial class PoSubLineMapProfile : Profile
+    {
+        public PoSubLineMapProfile()
+        {
+            CreateMap<PoSubLineCreateUpdateDtoInput, PO_SUB_LINE>();
+            CreateMap<PO_SUB_LINE, PoSubLineDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// FavMenuMapProfile
+    /// </summary>
+    public partial class FavMenuMapProfile : Profile
+    {
+        public FavMenuMapProfile()
+        {
+            CreateMap<FavMenuCreateUpdateDtoInput, FAV_MENU>();
+            CreateMap<FAV_MENU, FavMenuDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsDeliveryReminderConfigMapProfile
+    /// </summary>
+    public partial class WhsDeliveryReminderConfigMapProfile : Profile
+    {
+        public WhsDeliveryReminderConfigMapProfile()
+        {
+            CreateMap<WhsDeliveryReminderConfigCreateUpdateDtoInput, WHS_DELIVERY_REMINDER_CONFIG>();
+            CreateMap<WHS_DELIVERY_REMINDER_CONFIG, WhsDeliveryReminderConfigDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingSysGroupMapProfile
+    /// </summary>
+    public partial class EbookingSysGroupMapProfile : Profile
+    {
+        public EbookingSysGroupMapProfile()
+        {
+            CreateMap<EbookingSysGroupCreateUpdateDtoInput, EBOOKING_SYS_GROUP>();
+            CreateMap<EBOOKING_SYS_GROUP, EbookingSysGroupDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingWhsOrderAddressMapProfile
+    /// </summary>
+    public partial class EbookingWhsOrderAddressMapProfile : Profile
+    {
+        public EbookingWhsOrderAddressMapProfile()
+        {
+            CreateMap<EbookingWhsOrderAddressCreateUpdateDtoInput, EBOOKING_WHS_ORDER_ADDRESS>();
+            CreateMap<EBOOKING_WHS_ORDER_ADDRESS, EbookingWhsOrderAddressDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// TakShipBusinessMapProfile
+    /// </summary>
+    public partial class TakShipBusinessMapProfile : Profile
+    {
+        public TakShipBusinessMapProfile()
+        {
+            CreateMap<TakShipBusinessCreateUpdateDtoInput, TAK_SHIP_BUSINESS>();
+            CreateMap<TAK_SHIP_BUSINESS, TakShipBusinessDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysBranchMapProfile
+    /// </summary>
+    public partial class SysBranchMapProfile : Profile
+    {
+        public SysBranchMapProfile()
+        {
+            CreateMap<SysBranchCreateUpdateDtoInput, SYS_BRANCH>();
+            CreateMap<SYS_BRANCH, SysBranchDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// AirlinesMapProfile
+    /// </summary>
+    public partial class AirlinesMapProfile : Profile
+    {
+        public AirlinesMapProfile()
+        {
+            CreateMap<AirlinesCreateUpdateDtoInput, AIRLINES>();
+            CreateMap<AIRLINES, AirlinesDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsDeliveryReminderLogMapProfile
+    /// </summary>
+    public partial class WhsDeliveryReminderLogMapProfile : Profile
+    {
+        public WhsDeliveryReminderLogMapProfile()
+        {
+            CreateMap<WhsDeliveryReminderLogCreateUpdateDtoInput, WHS_DELIVERY_REMINDER_LOG>();
+            CreateMap<WHS_DELIVERY_REMINDER_LOG, WhsDeliveryReminderLogDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingSysGroupPermissionNameMapProfile
+    /// </summary>
+    public partial class EbookingSysGroupPermissionNameMapProfile : Profile
+    {
+        public EbookingSysGroupPermissionNameMapProfile()
+        {
+            CreateMap<EbookingSysGroupPermissionNameCreateUpdateDtoInput, EBOOKING_SYS_GROUP_PERMISSION_NAME>();
+            CreateMap<EBOOKING_SYS_GROUP_PERMISSION_NAME, EbookingSysGroupPermissionNameDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// TakShipBusinessDetailsMapProfile
+    /// </summary>
+    public partial class TakShipBusinessDetailsMapProfile : Profile
+    {
+        public TakShipBusinessDetailsMapProfile()
+        {
+            CreateMap<TakShipBusinessDetailsCreateUpdateDtoInput, TAK_SHIP_BUSINESS_DETAILS>();
+            CreateMap<TAK_SHIP_BUSINESS_DETAILS, TakShipBusinessDetailsDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JchChargeTemplateMapProfile
+    /// </summary>
+    public partial class JchChargeTemplateMapProfile : Profile
+    {
+        public JchChargeTemplateMapProfile()
+        {
+            CreateMap<JchChargeTemplateCreateUpdateDtoInput, JCH_CHARGE_TEMPLATE>();
+            CreateMap<JCH_CHARGE_TEMPLATE, JchChargeTemplateDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// BaiwangInvoiceMapProfile
+    /// </summary>
+    public partial class BaiwangInvoiceMapProfile : Profile
+    {
+        public BaiwangInvoiceMapProfile()
+        {
+            CreateMap<BaiwangInvoiceCreateUpdateDtoInput, BAIWANG_INVOICE>();
+            CreateMap<BAIWANG_INVOICE, BaiwangInvoiceDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsHolidayMapProfile
+    /// </summary>
+    public partial class WhsHolidayMapProfile : Profile
+    {
+        public WhsHolidayMapProfile()
+        {
+            CreateMap<WhsHolidayCreateUpdateDtoInput, WHS_HOLIDAY>();
+            CreateMap<WHS_HOLIDAY, WhsHolidayDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysCompanyMapProfile
+    /// </summary>
+    public partial class SysCompanyMapProfile : Profile
+    {
+        public SysCompanyMapProfile()
+        {
+            CreateMap<SysCompanyCreateUpdateDtoInput, SYS_COMPANY>();
+            CreateMap<SYS_COMPANY, SysCompanyDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// BankMapProfile
+    /// </summary>
+    public partial class BankMapProfile : Profile
+    {
+        public BankMapProfile()
+        {
+            CreateMap<BankCreateUpdateDtoInput, BANK>();
+            CreateMap<BANK, BankDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingSysGroupUserMapProfile
+    /// </summary>
+    public partial class EbookingSysGroupUserMapProfile : Profile
+    {
+        public EbookingSysGroupUserMapProfile()
+        {
+            CreateMap<EbookingSysGroupUserCreateUpdateDtoInput, EBOOKING_SYS_GROUP_USER>();
+            CreateMap<EBOOKING_SYS_GROUP_USER, EbookingSysGroupUserDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobPoMapProfile
+    /// </summary>
+    public partial class JobPoMapProfile : Profile
+    {
+        public JobPoMapProfile()
+        {
+            CreateMap<JobPoCreateUpdateDtoInput, JOB_PO>();
+            CreateMap<JOB_PO, JobPoDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JchChargeTemplateLineMapProfile
+    /// </summary>
+    public partial class JchChargeTemplateLineMapProfile : Profile
+    {
+        public JchChargeTemplateLineMapProfile()
+        {
+            CreateMap<JchChargeTemplateLineCreateUpdateDtoInput, JCH_CHARGE_TEMPLATE_LINE>();
+            CreateMap<JCH_CHARGE_TEMPLATE_LINE, JchChargeTemplateLineDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingSysUserMapProfile
+    /// </summary>
+    public partial class EbookingSysUserMapProfile : Profile
+    {
+        public EbookingSysUserMapProfile()
+        {
+            CreateMap<EbookingSysUserCreateUpdateDtoInput, EBOOKING_SYS_USER>();
+            CreateMap<EBOOKING_SYS_USER, EbookingSysUserDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ConCostMapProfile
+    /// </summary>
+    public partial class ConCostMapProfile : Profile
+    {
+        public ConCostMapProfile()
+        {
+            CreateMap<ConCostCreateUpdateDtoInput, CON_COST>();
+            CreateMap<CON_COST, ConCostDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsOrderSiItemMapProfile
+    /// </summary>
+    public partial class WhsOrderSiItemMapProfile : Profile
+    {
+        public WhsOrderSiItemMapProfile()
+        {
+            CreateMap<WhsOrderSiItemCreateUpdateDtoInput, WHS_ORDER_SI_ITEM>();
+            CreateMap<WHS_ORDER_SI_ITEM, WhsOrderSiItemDtoOutput>();
         }
     }
     /// <summary>
@@ -1700,6 +728,1062 @@ namespace SjcEBooking.Application.Po.Dto
         {
             CreateMap<CommodityCreateUpdateDtoInput, COMMODITY>();
             CreateMap<COMMODITY, CommodityDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysDeptMapProfile
+    /// </summary>
+    public partial class SysDeptMapProfile : Profile
+    {
+        public SysDeptMapProfile()
+        {
+            CreateMap<SysDeptCreateUpdateDtoInput, SYS_DEPT>();
+            CreateMap<SYS_DEPT, SysDeptDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// OrgArTermsMapProfile
+    /// </summary>
+    public partial class OrgArTermsMapProfile : Profile
+    {
+        public OrgArTermsMapProfile()
+        {
+            CreateMap<OrgArTermsCreateUpdateDtoInput, ORG_AR_TERMS>();
+            CreateMap<ORG_AR_TERMS, OrgArTermsDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ContainerTypeMapProfile
+    /// </summary>
+    public partial class ContainerTypeMapProfile : Profile
+    {
+        public ContainerTypeMapProfile()
+        {
+            CreateMap<ContainerTypeCreateUpdateDtoInput, CONTAINER_TYPE>();
+            CreateMap<CONTAINER_TYPE, ContainerTypeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// TBackgroundJobInfoMapProfile
+    /// </summary>
+    public partial class TBackgroundJobInfoMapProfile : Profile
+    {
+        public TBackgroundJobInfoMapProfile()
+        {
+            CreateMap<TBackgroundJobInfoCreateUpdateDtoInput, T_BACKGROUND_JOB_INFO>();
+            CreateMap<T_BACKGROUND_JOB_INFO, TBackgroundJobInfoDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysUserMapProfile
+    /// </summary>
+    public partial class SysUserMapProfile : Profile
+    {
+        public SysUserMapProfile()
+        {
+            CreateMap<SysUserCreateUpdateDtoInput, SYS_USER>();
+            CreateMap<SYS_USER, SysUserDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingBkgBookingMapProfile
+    /// </summary>
+    public partial class EbookingBkgBookingMapProfile : Profile
+    {
+        public EbookingBkgBookingMapProfile()
+        {
+            CreateMap<EbookingBkgBookingCreateUpdateDtoInput, EBOOKING_BKG_BOOKING>();
+            CreateMap<EBOOKING_BKG_BOOKING, EbookingBkgBookingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingShipperRelationConsigneeMapProfile
+    /// </summary>
+    public partial class EbookingShipperRelationConsigneeMapProfile : Profile
+    {
+        public EbookingShipperRelationConsigneeMapProfile()
+        {
+            CreateMap<EbookingShipperRelationConsigneeCreateUpdateDtoInput, EBOOKING_SHIPPER_RELATION_CONSIGNEE>();
+            CreateMap<EBOOKING_SHIPPER_RELATION_CONSIGNEE, EbookingShipperRelationConsigneeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// CslConBookingMapProfile
+    /// </summary>
+    public partial class CslConBookingMapProfile : Profile
+    {
+        public CslConBookingMapProfile()
+        {
+            CreateMap<CslConBookingCreateUpdateDtoInput, CSL_CON_BOOKING>();
+            CreateMap<CSL_CON_BOOKING, CslConBookingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsOrderMapProfile
+    /// </summary>
+    public partial class WhsOrderMapProfile : Profile
+    {
+        public WhsOrderMapProfile()
+        {
+            CreateMap<WhsOrderCreateUpdateDtoInput, WHS_ORDER>();
+            CreateMap<WHS_ORDER, WhsOrderDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingShipperRelationUserMapProfile
+    /// </summary>
+    public partial class EbookingShipperRelationUserMapProfile : Profile
+    {
+        public EbookingShipperRelationUserMapProfile()
+        {
+            CreateMap<EbookingShipperRelationUserCreateUpdateDtoInput, EBOOKING_SHIPPER_RELATION_USER>();
+            CreateMap<EBOOKING_SHIPPER_RELATION_USER, EbookingShipperRelationUserDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ConfNoticeTriggerMapProfile
+    /// </summary>
+    public partial class ConfNoticeTriggerMapProfile : Profile
+    {
+        public ConfNoticeTriggerMapProfile()
+        {
+            CreateMap<ConfNoticeTriggerCreateUpdateDtoInput, CONF_NOTICE_TRIGGER>();
+            CreateMap<CONF_NOTICE_TRIGGER, ConfNoticeTriggerDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingWhsOrderMapProfile
+    /// </summary>
+    public partial class EbookingWhsOrderMapProfile : Profile
+    {
+        public EbookingWhsOrderMapProfile()
+        {
+            CreateMap<EbookingWhsOrderCreateUpdateDtoInput, EBOOKING_WHS_ORDER>();
+            CreateMap<EBOOKING_WHS_ORDER, EbookingWhsOrderDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsOrderItemMapProfile
+    /// </summary>
+    public partial class WhsOrderItemMapProfile : Profile
+    {
+        public WhsOrderItemMapProfile()
+        {
+            CreateMap<WhsOrderItemCreateUpdateDtoInput, WHS_ORDER_ITEM>();
+            CreateMap<WHS_ORDER_ITEM, WhsOrderItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingShipperRelationMapProfile
+    /// </summary>
+    public partial class EbookingShipperRelationMapProfile : Profile
+    {
+        public EbookingShipperRelationMapProfile()
+        {
+            CreateMap<EbookingShipperRelationCreateUpdateDtoInput, EBOOKING_SHIPPER_RELATION>();
+            CreateMap<EBOOKING_SHIPPER_RELATION, EbookingShipperRelationDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// TthTransactionHeaderMapProfile
+    /// </summary>
+    public partial class TthTransactionHeaderMapProfile : Profile
+    {
+        public TthTransactionHeaderMapProfile()
+        {
+            CreateMap<TthTransactionHeaderCreateUpdateDtoInput, TTH_TRANSACTION_HEADER>();
+            CreateMap<TTH_TRANSACTION_HEADER, TthTransactionHeaderDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ShippingLinesMapProfile
+    /// </summary>
+    public partial class ShippingLinesMapProfile : Profile
+    {
+        public ShippingLinesMapProfile()
+        {
+            CreateMap<ShippingLinesCreateUpdateDtoInput, SHIPPING_LINES>();
+            CreateMap<SHIPPING_LINES, ShippingLinesDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JchChargeTemplateMapMapProfile
+    /// </summary>
+    public partial class JchChargeTemplateMapMapProfile : Profile
+    {
+        public JchChargeTemplateMapMapProfile()
+        {
+            CreateMap<JchChargeTemplateMapCreateUpdateDtoInput, JCH_CHARGE_TEMPLATE_MAP>();
+            CreateMap<JCH_CHARGE_TEMPLATE_MAP, JchChargeTemplateMapDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// DicEventCodeMapProfile
+    /// </summary>
+    public partial class DicEventCodeMapProfile : Profile
+    {
+        public DicEventCodeMapProfile()
+        {
+            CreateMap<DicEventCodeCreateUpdateDtoInput, DIC_EVENT_CODE>();
+            CreateMap<DIC_EVENT_CODE, DicEventCodeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingJobDocDataMapProfile
+    /// </summary>
+    public partial class EbookingJobDocDataMapProfile : Profile
+    {
+        public EbookingJobDocDataMapProfile()
+        {
+            CreateMap<EbookingJobDocDataCreateUpdateDtoInput, EBOOKING_JOB_DOC_DATA>();
+            CreateMap<EBOOKING_JOB_DOC_DATA, EbookingJobDocDataDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingWhsOrderItemMapProfile
+    /// </summary>
+    public partial class EbookingWhsOrderItemMapProfile : Profile
+    {
+        public EbookingWhsOrderItemMapProfile()
+        {
+            CreateMap<EbookingWhsOrderItemCreateUpdateDtoInput, EBOOKING_WHS_ORDER_ITEM>();
+            CreateMap<EBOOKING_WHS_ORDER_ITEM, EbookingWhsOrderItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsPoMapProfile
+    /// </summary>
+    public partial class WhsPoMapProfile : Profile
+    {
+        public WhsPoMapProfile()
+        {
+            CreateMap<WhsPoCreateUpdateDtoInput, WHS_PO>();
+            CreateMap<WHS_PO, WhsPoDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingPartyGroupMapProfile
+    /// </summary>
+    public partial class EbookingPartyGroupMapProfile : Profile
+    {
+        public EbookingPartyGroupMapProfile()
+        {
+            CreateMap<EbookingPartyGroupCreateUpdateDtoInput, EBOOKING_PARTY_GROUP>();
+            CreateMap<EBOOKING_PARTY_GROUP, EbookingPartyGroupDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// TtlTransactionLinesMapProfile
+    /// </summary>
+    public partial class TtlTransactionLinesMapProfile : Profile
+    {
+        public TtlTransactionLinesMapProfile()
+        {
+            CreateMap<TtlTransactionLinesCreateUpdateDtoInput, TTL_TRANSACTION_LINES>();
+            CreateMap<TTL_TRANSACTION_LINES, TtlTransactionLinesDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// AddJobAddressMapProfile
+    /// </summary>
+    public partial class AddJobAddressMapProfile : Profile
+    {
+        public AddJobAddressMapProfile()
+        {
+            CreateMap<AddJobAddressCreateUpdateDtoInput, ADD_JOB_ADDRESS>();
+            CreateMap<ADD_JOB_ADDRESS, AddJobAddressDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// DicNoticeTypeKindMapProfile
+    /// </summary>
+    public partial class DicNoticeTypeKindMapProfile : Profile
+    {
+        public DicNoticeTypeKindMapProfile()
+        {
+            CreateMap<DicNoticeTypeKindCreateUpdateDtoInput, DIC_NOTICE_TYPE_KIND>();
+            CreateMap<DIC_NOTICE_TYPE_KIND, DicNoticeTypeKindDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ArAgingSummaryMapProfile
+    /// </summary>
+    public partial class ArAgingSummaryMapProfile : Profile
+    {
+        public ArAgingSummaryMapProfile()
+        {
+            CreateMap<ArAgingSummaryCreateUpdateDtoInput, AR_AGING_SUMMARY>();
+            CreateMap<AR_AGING_SUMMARY, ArAgingSummaryDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsPoLineMapProfile
+    /// </summary>
+    public partial class WhsPoLineMapProfile : Profile
+    {
+        public WhsPoLineMapProfile()
+        {
+            CreateMap<WhsPoLineCreateUpdateDtoInput, WHS_PO_LINE>();
+            CreateMap<WHS_PO_LINE, WhsPoLineDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingPartyGroupLinkMapProfile
+    /// </summary>
+    public partial class EbookingPartyGroupLinkMapProfile : Profile
+    {
+        public EbookingPartyGroupLinkMapProfile()
+        {
+            CreateMap<EbookingPartyGroupLinkCreateUpdateDtoInput, EBOOKING_PARTY_GROUP_LINK>();
+            CreateMap<EBOOKING_PARTY_GROUP_LINK, EbookingPartyGroupLinkDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// CurrencyMapProfile
+    /// </summary>
+    public partial class CurrencyMapProfile : Profile
+    {
+        public CurrencyMapProfile()
+        {
+            CreateMap<CurrencyCreateUpdateDtoInput, CURRENCY>();
+            CreateMap<CURRENCY, CurrencyDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ConConsolMapProfile
+    /// </summary>
+    public partial class ConConsolMapProfile : Profile
+    {
+        public ConConsolMapProfile()
+        {
+            CreateMap<ConConsolCreateUpdateDtoInput, CON_CONSOL>();
+            CreateMap<CON_CONSOL, ConConsolDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ArDebtorGroupMapProfile
+    /// </summary>
+    public partial class ArDebtorGroupMapProfile : Profile
+    {
+        public ArDebtorGroupMapProfile()
+        {
+            CreateMap<ArDebtorGroupCreateUpdateDtoInput, AR_DEBTOR_GROUP>();
+            CreateMap<AR_DEBTOR_GROUP, ArDebtorGroupDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// VesselListMapProfile
+    /// </summary>
+    public partial class VesselListMapProfile : Profile
+    {
+        public VesselListMapProfile()
+        {
+            CreateMap<VesselListCreateUpdateDtoInput, VESSEL_LIST>();
+            CreateMap<VESSEL_LIST, VesselListDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// DsnNoticeMapProfile
+    /// </summary>
+    public partial class DsnNoticeMapProfile : Profile
+    {
+        public DsnNoticeMapProfile()
+        {
+            CreateMap<DsnNoticeCreateUpdateDtoInput, DSN_NOTICE>();
+            CreateMap<DSN_NOTICE, DsnNoticeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ConTempLinesMapProfile
+    /// </summary>
+    public partial class ConTempLinesMapProfile : Profile
+    {
+        public ConTempLinesMapProfile()
+        {
+            CreateMap<ConTempLinesCreateUpdateDtoInput, CON_TEMP_LINES>();
+            CreateMap<CON_TEMP_LINES, ConTempLinesDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingPartyGroupOrgMapProfile
+    /// </summary>
+    public partial class EbookingPartyGroupOrgMapProfile : Profile
+    {
+        public EbookingPartyGroupOrgMapProfile()
+        {
+            CreateMap<EbookingPartyGroupOrgCreateUpdateDtoInput, EBOOKING_PARTY_GROUP_ORG>();
+            CreateMap<EBOOKING_PARTY_GROUP_ORG, EbookingPartyGroupOrgDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ArImportLogMapProfile
+    /// </summary>
+    public partial class ArImportLogMapProfile : Profile
+    {
+        public ArImportLogMapProfile()
+        {
+            CreateMap<ArImportLogCreateUpdateDtoInput, AR_IMPORT_LOG>();
+            CreateMap<AR_IMPORT_LOG, ArImportLogDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingSysUserPartyGroupMapProfile
+    /// </summary>
+    public partial class EbookingSysUserPartyGroupMapProfile : Profile
+    {
+        public EbookingSysUserPartyGroupMapProfile()
+        {
+            CreateMap<EbookingSysUserPartyGroupCreateUpdateDtoInput, EBOOKING_SYS_USER_PARTY_GROUP>();
+            CreateMap<EBOOKING_SYS_USER_PARTY_GROUP, EbookingSysUserPartyGroupDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PackageTypeMapProfile
+    /// </summary>
+    public partial class PackageTypeMapProfile : Profile
+    {
+        public PackageTypeMapProfile()
+        {
+            CreateMap<PackageTypeCreateUpdateDtoInput, PACKAGE_TYPE>();
+            CreateMap<PACKAGE_TYPE, PackageTypeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JchConChargeMapProfile
+    /// </summary>
+    public partial class JchConChargeMapProfile : Profile
+    {
+        public JchConChargeMapProfile()
+        {
+            CreateMap<JchConChargeCreateUpdateDtoInput, JCH_CON_CHARGE>();
+            CreateMap<JCH_CON_CHARGE, JchConChargeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PdfRenderTaskMapProfile
+    /// </summary>
+    public partial class PdfRenderTaskMapProfile : Profile
+    {
+        public PdfRenderTaskMapProfile()
+        {
+            CreateMap<PdfRenderTaskCreateUpdateDtoInput, PDF_RENDER_TASK>();
+            CreateMap<PDF_RENDER_TASK, PdfRenderTaskDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// CslConShipMapProfile
+    /// </summary>
+    public partial class CslConShipMapProfile : Profile
+    {
+        public CslConShipMapProfile()
+        {
+            CreateMap<CslConShipCreateUpdateDtoInput, CSL_CON_SHIP>();
+            CreateMap<CSL_CON_SHIP, CslConShipDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobEventStatusMapProfile
+    /// </summary>
+    public partial class JobEventStatusMapProfile : Profile
+    {
+        public JobEventStatusMapProfile()
+        {
+            CreateMap<JobEventStatusCreateUpdateDtoInput, JOB_EVENT_STATUS>();
+            CreateMap<JOB_EVENT_STATUS, JobEventStatusDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ArProfileMapProfile
+    /// </summary>
+    public partial class ArProfileMapProfile : Profile
+    {
+        public ArProfileMapProfile()
+        {
+            CreateMap<ArProfileCreateUpdateDtoInput, AR_PROFILE>();
+            CreateMap<AR_PROFILE, ArProfileDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ServiceLevelMapProfile
+    /// </summary>
+    public partial class ServiceLevelMapProfile : Profile
+    {
+        public ServiceLevelMapProfile()
+        {
+            CreateMap<ServiceLevelCreateUpdateDtoInput, SERVICE_LEVEL>();
+            CreateMap<SERVICE_LEVEL, ServiceLevelDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PdfTemplateMapProfile
+    /// </summary>
+    public partial class PdfTemplateMapProfile : Profile
+    {
+        public PdfTemplateMapProfile()
+        {
+            CreateMap<PdfTemplateCreateUpdateDtoInput, PDF_TEMPLATE>();
+            CreateMap<PDF_TEMPLATE, PdfTemplateDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysUserRecentItemMapProfile
+    /// </summary>
+    public partial class SysUserRecentItemMapProfile : Profile
+    {
+        public SysUserRecentItemMapProfile()
+        {
+            CreateMap<SysUserRecentItemCreateUpdateDtoInput, SYS_USER_RECENT_ITEM>();
+            CreateMap<SYS_USER_RECENT_ITEM, SysUserRecentItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// CtrContainerMapProfile
+    /// </summary>
+    public partial class CtrContainerMapProfile : Profile
+    {
+        public CtrContainerMapProfile()
+        {
+            CreateMap<CtrContainerCreateUpdateDtoInput, CTR_CONTAINER>();
+            CreateMap<CTR_CONTAINER, CtrContainerDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobEventTaskMapProfile
+    /// </summary>
+    public partial class JobEventTaskMapProfile : Profile
+    {
+        public JobEventTaskMapProfile()
+        {
+            CreateMap<JobEventTaskCreateUpdateDtoInput, JOB_EVENT_TASK>();
+            CreateMap<JOB_EVENT_TASK, JobEventTaskDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ArSettlementGroupMapProfile
+    /// </summary>
+    public partial class ArSettlementGroupMapProfile : Profile
+    {
+        public ArSettlementGroupMapProfile()
+        {
+            CreateMap<ArSettlementGroupCreateUpdateDtoInput, AR_SETTLEMENT_GROUP>();
+            CreateMap<AR_SETTLEMENT_GROUP, ArSettlementGroupDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsSysDictionaryItemMapProfile
+    /// </summary>
+    public partial class WhsSysDictionaryItemMapProfile : Profile
+    {
+        public WhsSysDictionaryItemMapProfile()
+        {
+            CreateMap<WhsSysDictionaryItemCreateUpdateDtoInput, WHS_SYS_DICTIONARY_ITEM>();
+            CreateMap<WHS_SYS_DICTIONARY_ITEM, WhsSysDictionaryItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// RlPortCodeMapProfile
+    /// </summary>
+    public partial class RlPortCodeMapProfile : Profile
+    {
+        public RlPortCodeMapProfile()
+        {
+            CreateMap<RlPortCodeCreateUpdateDtoInput, RL_PORT_CODE>();
+            CreateMap<RL_PORT_CODE, RlPortCodeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// PdfTemplateVersionMapProfile
+    /// </summary>
+    public partial class PdfTemplateVersionMapProfile : Profile
+    {
+        public PdfTemplateVersionMapProfile()
+        {
+            CreateMap<PdfTemplateVersionCreateUpdateDtoInput, PDF_TEMPLATE_VERSION>();
+            CreateMap<PDF_TEMPLATE_VERSION, PdfTemplateVersionDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// EbookingSysUserWarehouseMapProfile
+    /// </summary>
+    public partial class EbookingSysUserWarehouseMapProfile : Profile
+    {
+        public EbookingSysUserWarehouseMapProfile()
+        {
+            CreateMap<EbookingSysUserWarehouseCreateUpdateDtoInput, EBOOKING_SYS_USER_WAREHOUSE>();
+            CreateMap<EBOOKING_SYS_USER_WAREHOUSE, EbookingSysUserWarehouseDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// BaiwangInvoiceLinesMapProfile
+    /// </summary>
+    public partial class BaiwangInvoiceLinesMapProfile : Profile
+    {
+        public BaiwangInvoiceLinesMapProfile()
+        {
+            CreateMap<BaiwangInvoiceLinesCreateUpdateDtoInput, BAIWANG_INVOICE_LINES>();
+            CreateMap<BAIWANG_INVOICE_LINES, BaiwangInvoiceLinesDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobEDocsMapProfile
+    /// </summary>
+    public partial class JobEDocsMapProfile : Profile
+    {
+        public JobEDocsMapProfile()
+        {
+            CreateMap<JobEDocsCreateUpdateDtoInput, JOB_E_DOCS>();
+            CreateMap<JOB_E_DOCS, JobEDocsDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JchJobChargeMapProfile
+    /// </summary>
+    public partial class JchJobChargeMapProfile : Profile
+    {
+        public JchJobChargeMapProfile()
+        {
+            CreateMap<JchJobChargeCreateUpdateDtoInput, JCH_JOB_CHARGE>();
+            CreateMap<JCH_JOB_CHARGE, JchJobChargeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// NetArApMatchingMapProfile
+    /// </summary>
+    public partial class NetArApMatchingMapProfile : Profile
+    {
+        public NetArApMatchingMapProfile()
+        {
+            CreateMap<NetArApMatchingCreateUpdateDtoInput, NET_AR_AP_MATCHING>();
+            CreateMap<NET_AR_AP_MATCHING, NetArApMatchingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsOrderContainerMapProfile
+    /// </summary>
+    public partial class WhsOrderContainerMapProfile : Profile
+    {
+        public WhsOrderContainerMapProfile()
+        {
+            CreateMap<WhsOrderContainerCreateUpdateDtoInput, WHS_ORDER_CONTAINER>();
+            CreateMap<WHS_ORDER_CONTAINER, WhsOrderContainerDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// OrgTaxCodeMapProfile
+    /// </summary>
+    public partial class OrgTaxCodeMapProfile : Profile
+    {
+        public OrgTaxCodeMapProfile()
+        {
+            CreateMap<OrgTaxCodeCreateUpdateDtoInput, ORG_TAX_CODE>();
+            CreateMap<ORG_TAX_CODE, OrgTaxCodeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// CountryMapProfile
+    /// </summary>
+    public partial class CountryMapProfile : Profile
+    {
+        public CountryMapProfile()
+        {
+            CreateMap<CountryCreateUpdateDtoInput, COUNTRY>();
+            CreateMap<COUNTRY, CountryDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobLogsMapProfile
+    /// </summary>
+    public partial class JobLogsMapProfile : Profile
+    {
+        public JobLogsMapProfile()
+        {
+            CreateMap<JobLogsCreateUpdateDtoInput, JOB_LOGS>();
+            CreateMap<JOB_LOGS, JobLogsDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SoaRecordMapProfile
+    /// </summary>
+    public partial class SoaRecordMapProfile : Profile
+    {
+        public SoaRecordMapProfile()
+        {
+            CreateMap<SoaRecordCreateUpdateDtoInput, SOA_RECORD>();
+            CreateMap<SOA_RECORD, SoaRecordDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsSysDictionaryTypeMapProfile
+    /// </summary>
+    public partial class WhsSysDictionaryTypeMapProfile : Profile
+    {
+        public WhsSysDictionaryTypeMapProfile()
+        {
+            CreateMap<WhsSysDictionaryTypeCreateUpdateDtoInput, WHS_SYS_DICTIONARY_TYPE>();
+            CreateMap<WHS_SYS_DICTIONARY_TYPE, WhsSysDictionaryTypeDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SunTransactionMapProfile
+    /// </summary>
+    public partial class SunTransactionMapProfile : Profile
+    {
+        public SunTransactionMapProfile()
+        {
+            CreateMap<SunTransactionCreateUpdateDtoInput, SUN_TRANSACTION>();
+            CreateMap<SUN_TRANSACTION, SunTransactionDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobNotesMapProfile
+    /// </summary>
+    public partial class JobNotesMapProfile : Profile
+    {
+        public JobNotesMapProfile()
+        {
+            CreateMap<JobNotesCreateUpdateDtoInput, JOB_NOTES>();
+            CreateMap<JOB_NOTES, JobNotesDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsMarketPartyMapProfile
+    /// </summary>
+    public partial class WhsMarketPartyMapProfile : Profile
+    {
+        public WhsMarketPartyMapProfile()
+        {
+            CreateMap<WhsMarketPartyCreateUpdateDtoInput, WHS_MARKET_PARTY>();
+            CreateMap<WHS_MARKET_PARTY, WhsMarketPartyDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// RoutingMapProfile
+    /// </summary>
+    public partial class RoutingMapProfile : Profile
+    {
+        public RoutingMapProfile()
+        {
+            CreateMap<RoutingCreateUpdateDtoInput, ROUTING>();
+            CreateMap<ROUTING, RoutingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobJobMapProfile
+    /// </summary>
+    public partial class JobJobMapProfile : Profile
+    {
+        public JobJobMapProfile()
+        {
+            CreateMap<JobJobCreateUpdateDtoInput, JOB_JOB>();
+            CreateMap<JOB_JOB, JobJobDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// VatChargeMappingMapProfile
+    /// </summary>
+    public partial class VatChargeMappingMapProfile : Profile
+    {
+        public VatChargeMappingMapProfile()
+        {
+            CreateMap<VatChargeMappingCreateUpdateDtoInput, VAT_CHARGE_MAPPING>();
+            CreateMap<VAT_CHARGE_MAPPING, VatChargeMappingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobDocDataMapProfile
+    /// </summary>
+    public partial class JobDocDataMapProfile : Profile
+    {
+        public JobDocDataMapProfile()
+        {
+            CreateMap<JobDocDataCreateUpdateDtoInput, JOB_DOC_DATA>();
+            CreateMap<JOB_DOC_DATA, JobDocDataDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsMarketPartyIdentifierMapProfile
+    /// </summary>
+    public partial class WhsMarketPartyIdentifierMapProfile : Profile
+    {
+        public WhsMarketPartyIdentifierMapProfile()
+        {
+            CreateMap<WhsMarketPartyIdentifierCreateUpdateDtoInput, WHS_MARKET_PARTY_IDENTIFIER>();
+            CreateMap<WHS_MARKET_PARTY_IDENTIFIER, WhsMarketPartyIdentifierDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysGroupMapProfile
+    /// </summary>
+    public partial class SysGroupMapProfile : Profile
+    {
+        public SysGroupMapProfile()
+        {
+            CreateMap<SysGroupCreateUpdateDtoInput, SYS_GROUP>();
+            CreateMap<SYS_GROUP, SysGroupDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// BaiwangInvoiceTransportMapProfile
+    /// </summary>
+    public partial class BaiwangInvoiceTransportMapProfile : Profile
+    {
+        public BaiwangInvoiceTransportMapProfile()
+        {
+            CreateMap<BaiwangInvoiceTransportCreateUpdateDtoInput, BAIWANG_INVOICE_TRANSPORT>();
+            CreateMap<BAIWANG_INVOICE_TRANSPORT, BaiwangInvoiceTransportDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// OrgAddressMapProfile
+    /// </summary>
+    public partial class OrgAddressMapProfile : Profile
+    {
+        public OrgAddressMapProfile()
+        {
+            CreateMap<OrgAddressCreateUpdateDtoInput, ORG_ADDRESS>();
+            CreateMap<ORG_ADDRESS, OrgAddressDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// ExchangeRateMapProfile
+    /// </summary>
+    public partial class ExchangeRateMapProfile : Profile
+    {
+        public ExchangeRateMapProfile()
+        {
+            CreateMap<ExchangeRateCreateUpdateDtoInput, EXCHANGE_RATE>();
+            CreateMap<EXCHANGE_RATE, ExchangeRateDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsInboundMapProfile
+    /// </summary>
+    public partial class WhsInboundMapProfile : Profile
+    {
+        public WhsInboundMapProfile()
+        {
+            CreateMap<WhsInboundCreateUpdateDtoInput, WHS_INBOUND>();
+            CreateMap<WHS_INBOUND, WhsInboundDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsCarrierSoMapProfile
+    /// </summary>
+    public partial class WhsCarrierSoMapProfile : Profile
+    {
+        public WhsCarrierSoMapProfile()
+        {
+            CreateMap<WhsCarrierSoCreateUpdateDtoInput, WHS_CARRIER_SO>();
+            CreateMap<WHS_CARRIER_SO, WhsCarrierSoDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// OrgContactMapProfile
+    /// </summary>
+    public partial class OrgContactMapProfile : Profile
+    {
+        public OrgContactMapProfile()
+        {
+            CreateMap<OrgContactCreateUpdateDtoInput, ORG_CONTACT>();
+            CreateMap<ORG_CONTACT, OrgContactDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsInboundItemMapProfile
+    /// </summary>
+    public partial class WhsInboundItemMapProfile : Profile
+    {
+        public WhsInboundItemMapProfile()
+        {
+            CreateMap<WhsInboundItemCreateUpdateDtoInput, WHS_INBOUND_ITEM>();
+            CreateMap<WHS_INBOUND_ITEM, WhsInboundItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysGroupPermissionMapProfile
+    /// </summary>
+    public partial class SysGroupPermissionMapProfile : Profile
+    {
+        public SysGroupPermissionMapProfile()
+        {
+            CreateMap<SysGroupPermissionCreateUpdateDtoInput, SYS_GROUP_PERMISSION>();
+            CreateMap<SYS_GROUP_PERMISSION, SysGroupPermissionDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// JobMawbMapProfile
+    /// </summary>
+    public partial class JobMawbMapProfile : Profile
+    {
+        public JobMawbMapProfile()
+        {
+            CreateMap<JobMawbCreateUpdateDtoInput, JOB_MAWB>();
+            CreateMap<JOB_MAWB, JobMawbDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsCarrierSoItemMapProfile
+    /// </summary>
+    public partial class WhsCarrierSoItemMapProfile : Profile
+    {
+        public WhsCarrierSoItemMapProfile()
+        {
+            CreateMap<WhsCarrierSoItemCreateUpdateDtoInput, WHS_CARRIER_SO_ITEM>();
+            CreateMap<WHS_CARRIER_SO_ITEM, WhsCarrierSoItemDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysGroupPermissionNameMapProfile
+    /// </summary>
+    public partial class SysGroupPermissionNameMapProfile : Profile
+    {
+        public SysGroupPermissionNameMapProfile()
+        {
+            CreateMap<SysGroupPermissionNameCreateUpdateDtoInput, SYS_GROUP_PERMISSION_NAME>();
+            CreateMap<SYS_GROUP_PERMISSION_NAME, SysGroupPermissionNameDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SunPeriodManageMapProfile
+    /// </summary>
+    public partial class SunPeriodManageMapProfile : Profile
+    {
+        public SunPeriodManageMapProfile()
+        {
+            CreateMap<SunPeriodManageCreateUpdateDtoInput, SUN_PERIOD_MANAGE>();
+            CreateMap<SUN_PERIOD_MANAGE, SunPeriodManageDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// OrgDetailMapProfile
+    /// </summary>
+    public partial class OrgDetailMapProfile : Profile
+    {
+        public OrgDetailMapProfile()
+        {
+            CreateMap<OrgDetailCreateUpdateDtoInput, ORG_DETAIL>();
+            CreateMap<ORG_DETAIL, OrgDetailDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// SysGroupUserMapProfile
+    /// </summary>
+    public partial class SysGroupUserMapProfile : Profile
+    {
+        public SysGroupUserMapProfile()
+        {
+            CreateMap<SysGroupUserCreateUpdateDtoInput, SYS_GROUP_USER>();
+            CreateMap<SYS_GROUP_USER, SysGroupUserDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// WhsCarrierSoMappingMapProfile
+    /// </summary>
+    public partial class WhsCarrierSoMappingMapProfile : Profile
+    {
+        public WhsCarrierSoMappingMapProfile()
+        {
+            CreateMap<WhsCarrierSoMappingCreateUpdateDtoInput, WHS_CARRIER_SO_MAPPING>();
+            CreateMap<WHS_CARRIER_SO_MAPPING, WhsCarrierSoMappingDtoOutput>();
+        }
+    }
+    /// <summary>
+    /// AutoMapper Profile 实体映射文件
+    /// TaxIdMapProfile
+    /// </summary>
+    public partial class TaxIdMapProfile : Profile
+    {
+        public TaxIdMapProfile()
+        {
+            CreateMap<TaxIdCreateUpdateDtoInput, TAX_ID>();
+            CreateMap<TAX_ID, TaxIdDtoOutput>();
         }
     }
 }

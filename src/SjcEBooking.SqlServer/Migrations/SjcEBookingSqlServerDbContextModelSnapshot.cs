@@ -453,6 +453,598 @@ namespace SjcEBooking.SqlServer.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.AR_AGING_SUMMARY", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<decimal?>("aas_1_period_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_1_period_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_2_period_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_2_period_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_3_period_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_3_period_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_3plus_period_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_3plus_period_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("aas_account_code")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("aas_aging_method")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<decimal?>("aas_current_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_current_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_exchange_rate")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_invoice_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("aas_invoice_currency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("aas_local_currency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("aas_local_equivalent")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_not_due_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_not_due_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_overdue_inv")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("aas_overdue_local")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("aas_period")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("org_detail")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.Property<string>("tth_pk")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id")
+                        .HasName("ar_aging_summary_pk");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_ar_aging_summary_pk");
+
+                    b.HasIndex("tth_pk")
+                        .HasDatabaseName("IX_ar_aging_summary_tth_pk");
+
+                    b.HasIndex("aas_account_code", "aas_invoice_currency", "aas_period")
+                        .HasDatabaseName("IX_ar_aging_summary_account_currency_period");
+
+                    b.HasIndex("org_detail", "aas_period", "aas_aging_method")
+                        .HasDatabaseName("IX_ar_aging_summary_org_period_method");
+
+                    b.ToTable("ar_aging_summary", null, t =>
+                        {
+                            t.HasComment("AR账龄汇总");
+                        });
+                });
+
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.AR_DEBTOR_GROUP", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<string>("adg_code")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("adg_name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("is_active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.Property<string>("sys_company")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id")
+                        .HasName("ar_debtor_group_pk");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_ar_debtor_group_pk");
+
+                    b.HasIndex("adg_code", "is_active", "Id")
+                        .HasDatabaseName("IX_ar_debtor_group_code_active_id");
+
+                    b.ToTable("ar_debtor_group", null, t =>
+                        {
+                            t.HasComment("AR债务人组定义");
+                        });
+                });
+
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.AR_IMPORT_LOG", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("detail_rows")
+                        .HasColumnType("int");
+
+                    b.Property<string>("error_message")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("import_batch_no")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("import_status")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("SUCCESS");
+
+                    b.Property<int?>("import_week")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("import_year")
+                        .HasColumnType("int");
+
+                    b.Property<int>("is_active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("main_details_rows")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("net_ar_ap_rows")
+                        .HasColumnType("int");
+
+                    b.Property<string>("operator_name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("outstanding_ar_rows")
+                        .HasColumnType("int");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.Property<int?>("statement_rows")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("upload_date")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id")
+                        .HasName("ar_import_log_pk");
+
+                    b.HasIndex("import_batch_no")
+                        .HasDatabaseName("IX_ar_import_log_batch_no");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_ar_import_log_pk");
+
+                    b.HasIndex("import_year", "import_week", "is_active", "Id")
+                        .HasDatabaseName("IX_ar_import_log_year_week_active_id");
+
+                    b.ToTable("ar_import_log", null, t =>
+                        {
+                            t.HasComment("AR报表上传历史记录");
+                        });
+                });
+
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.AR_PROFILE", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<string>("ar_debtor_group")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("ar_settlement_group")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_account_group")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_account_relationship")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("arp_adjusted_credit_limit")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("arp_agreed_payment_method")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_category")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_credit_approved")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_credit_on_hold")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_dsb_as_std_under")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_dsb_terms")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_multi_currency_pay")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_pay_to_override")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_review_due")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_statement_pack")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_std_terms")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_tax")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_unloco")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_use_settlement_group_limit")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_whs_calc_method")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("arp_whs_inwards")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("arp_whs_out")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("is_active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("org_detail")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("org_header")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.HasKey("Id")
+                        .HasName("ar_profile_pk");
+
+                    b.HasIndex("ar_debtor_group")
+                        .HasDatabaseName("IX_ar_profile_debtor_group");
+
+                    b.HasIndex("ar_settlement_group")
+                        .HasDatabaseName("IX_ar_profile_settlement_group");
+
+                    b.HasIndex("org_detail")
+                        .HasDatabaseName("IX_ar_profile_org_detail");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_ar_profile_pk");
+
+                    b.HasIndex("org_header", "is_active", "Id")
+                        .HasDatabaseName("IX_ar_profile_org_header_active_id");
+
+                    b.ToTable("ar_profile", null, t =>
+                        {
+                            t.HasComment("AR账户扩展配置");
+                        });
+                });
+
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.AR_SETTLEMENT_GROUP", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<decimal?>("asg_adjusted_credit_limit")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("asg_code")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("asg_credit_limit")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("asg_name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("asg_temp_credit_increase")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("asg_temp_credit_increase_expiry")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("is_active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.Property<string>("sys_company")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id")
+                        .HasName("ar_settlement_group_pk");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_ar_settlement_group_pk");
+
+                    b.HasIndex("asg_code", "is_active", "Id")
+                        .HasDatabaseName("IX_ar_settlement_group_code_active_id");
+
+                    b.ToTable("ar_settlement_group", null, t =>
+                        {
+                            t.HasComment("AR结算组定义");
+                        });
+                });
+
             modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.ATD_MAPPING_PORT_CODE", b =>
                 {
                     b.Property<long>("Id")
@@ -9655,6 +10247,157 @@ namespace SjcEBooking.SqlServer.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.NET_AR_AP_MATCHING", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<string>("ap_tth_pk")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("ar_tth_pk")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_ap_account")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("nam_ap_exchange_rate")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("nam_ap_invoice_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("nam_ap_local_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("nam_ar_account")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("nam_ar_exchange_rate")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("nam_ar_invoice_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("nam_ar_local_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("nam_currency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_flight_vessel_voyage")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_house")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_job_number")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_master")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_match_date")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_match_status")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("UNMATCHED");
+
+                    b.Property<decimal?>("nam_net_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<decimal?>("nam_net_local_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("nam_transport_mode")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.Property<string>("sys_company")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id")
+                        .HasName("net_ar_ap_matching_pk");
+
+                    b.HasIndex("ap_tth_pk")
+                        .HasDatabaseName("IX_net_ar_ap_matching_ap_tth");
+
+                    b.HasIndex("ar_tth_pk")
+                        .HasDatabaseName("IX_net_ar_ap_matching_ar_tth");
+
+                    b.HasIndex("nam_match_status")
+                        .HasDatabaseName("IX_net_ar_ap_matching_status");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_net_ar_ap_matching_pk");
+
+                    b.HasIndex("nam_ar_account", "nam_ap_account", "nam_currency")
+                        .HasDatabaseName("IX_net_ar_ap_matching_accounts_currency");
+
+                    b.ToTable("net_ar_ap_matching", null, t =>
+                        {
+                            t.HasComment("AR/AP净额抵扣匹配记录");
+                        });
+                });
+
             modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.ORG_ADDRESS", b =>
                 {
                     b.Property<long>("Id")
@@ -12616,6 +13359,143 @@ namespace SjcEBooking.SqlServer.Migrations
                     b.ToTable("shp_shipment", null, t =>
                         {
                             t.HasComment("shipment");
+                        });
+                });
+
+            modelBuilder.Entity("SjcEBooking.DomainService.Share.Po.SOA_RECORD", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("getutcdate()")
+                        .HasComment("Creation Time");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("Creator User");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("datetime2")
+                        .HasComment("Last Modification Time");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint")
+                        .HasComment("LastModifier User");
+
+                    b.Property<string>("create_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("last_modify_user")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("org_detail")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("org_header")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("pk")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)")
+                        .HasDefaultValueSql("NEWID()")
+                        .HasComment("GUID PK");
+
+                    b.Property<string>("soa_account")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_bank_account")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_bank_name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_bank_pay_ref")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_bank_swift")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_currency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_cutoff_date")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_date")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_dsb_terms")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("soa_mail_payment_address")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("soa_overdue_amount")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<int>("soa_page_count")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
+                    b.Property<string>("soa_status")
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("PENDING");
+
+                    b.Property<string>("soa_std_terms")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<decimal?>("soa_total_balance")
+                        .HasPrecision(18, 5)
+                        .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("sys_company")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id")
+                        .HasName("soa_record_pk");
+
+                    b.HasIndex("pk")
+                        .HasDatabaseName("IX_soa_record_pk");
+
+                    b.HasIndex("soa_status")
+                        .HasDatabaseName("IX_soa_record_status");
+
+                    b.HasIndex("org_detail", "soa_currency")
+                        .HasDatabaseName("IX_soa_record_org_detail_currency");
+
+                    b.HasIndex("soa_account", "soa_date")
+                        .HasDatabaseName("IX_soa_record_account_date");
+
+                    b.ToTable("soa_record", null, t =>
+                        {
+                            t.HasComment("对账单生成记录");
                         });
                 });
 
