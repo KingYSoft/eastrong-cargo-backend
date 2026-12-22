@@ -11,7 +11,11 @@ namespace SjcEBooking.Web.Core.Swagger
     {
         public void Apply(OpenApiOperation operation, OperationFilterContext context)
         {
-            var fileParameters = context.ApiDescription.ActionDescriptor.Parameters.Where(n => n.ParameterType == typeof(IFormFile)).ToList();
+            var fileParameters = context.ApiDescription.ActionDescriptor.Parameters
+                .Where(n => n.ParameterType == typeof(IFormFile)
+                         || n.ParameterType == typeof(List<IFormFile>)
+                         || n.ParameterType == typeof(IFormFileCollection))
+                .ToList();
             if (fileParameters.Count <= 0)
             {
                 return;
@@ -21,6 +25,8 @@ namespace SjcEBooking.Web.Core.Swagger
             {
                 if (requestBody.Content.Values.Any(x => x.Schema.Properties.ContainsKey(fileParameter.Name)))
                 {
+                    var isCollection = fileParameter.ParameterType != typeof(IFormFile);
+
                     requestBody.Content.Values.FirstOrDefault(x => x.Schema.Properties.ContainsKey(fileParameter.Name)).Schema =
                     new OpenApiSchema
                     {
@@ -29,11 +35,21 @@ namespace SjcEBooking.Web.Core.Swagger
                         {
                             {
                                 fileParameter.Name,
-                                new OpenApiSchema
-                                {
+                                isCollection
+                                    ? new OpenApiSchema
+                                    {
+                                        Type = "array",
+                                        Items = new OpenApiSchema
+                                        {
+                                            Type = "file",
+                                            Format = "binary"
+                                        }
+                                    }
+                                    : new OpenApiSchema
+                                    {
                                         Type = "file",
                                         Format = "binary"
-                                }
+                                    }
                             }
                         }
                     };

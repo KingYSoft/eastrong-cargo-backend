@@ -56,7 +56,7 @@ namespace SjcEBooking.Application.Pdf.Dto
         /// <summary>收货方描述（CONSIGNEE 公司名 + 地址多行拼接）。</summary>
         public string ConsigneeDesc { get; set; }
 
-        /// <summary>打印人（SYS_USER.full_name 或 session.user_full_name）。</summary>
+        /// <summary>打印人（EBOOKING_SYS_USER.full_name 或 session.user_full_name）。</summary>
         public string PrintedBy { get; set; }
 
         // === 单据号 ===
