@@ -1413,40 +1413,7 @@ namespace SjcEBooking.Application.ArReport
                     is_active = 1,
                     create_user = operatorName,
                 };
-            foreach (var row in dataSheet.full_data)
-            {
-                // 跳过 AUTOHEIGHTMODE 等非数据行
-                if (IsNonDataRow(row))
-                    continue;
 
-                var entity = new AR_PROFILE
-                {
-                    pk = Guid.NewGuid().ToString(),
-                    org_header = orgHeaderPk,
-                    org_detail = GetColValue(row, orgCol),
-                    arp_unloco = GetColValue(row, unlocoCol),
-                    arp_account_group = GetColValue(row, acctGrpCol),
-                    arp_account_relationship = GetColValue(row, acctRelCol),
-                    arp_category = GetColValue(row, catCol),
-                    arp_pay_to_override = GetColValue(row, payToOverrideCol),
-                    arp_tax = GetColValue(row, taxCol),
-                    arp_multi_currency_pay = GetColValue(row, multiCurPayCol),
-                    arp_adjusted_credit_limit = ParseDecimal(GetColValue(row, adjustedCreditLimitCol)),
-                    arp_use_settlement_group_limit = GetColValue(row, settlementGrpLimitCol),
-                    arp_credit_approved = GetColValue(row, creditApproveCol),
-                    arp_credit_on_hold = GetColValue(row, creditOnHoldCol),
-                    arp_review_due = GetColValue(row, reviewDueCol),
-                    ar_settlement_group = GetColValue(row, settlementGroupCol),
-                    arp_std_terms = GetColValue(row, stdTermsCol) ?? summary?.std_terms,
-                    arp_dsb_as_std_under = GetColValue(row, dsbAsStdUnderCol),
-                    arp_dsb_terms = GetColValue(row, dsbTermCol),
-                    arp_statement_pack = GetColValue(row, statementPackCol),
-                    arp_whs_inwards = GetColValue(row, whsInwardsCol),
-                    arp_whs_out = GetColValue(row, whsOutCol),
-                    arp_whs_calc_method = GetColValue(row, whsCalcMethodCol),
-                    is_active = 1,
-                    create_user = operatorName,
-                };
 
                 await _repositoryService.ArProfileRepository.InsertAsync(entity);
             }
@@ -1547,144 +1514,92 @@ namespace SjcEBooking.Application.ArReport
             var summary = result.summary;
 
             // 定位各列
-            // 定位各列FinCol(d, "Act");
-            v cuncyCo = FindCol(dataSheet, "Cur");
-         varvar excaangeColccuFiinCol(dataSheet, dExthaeget);
-            vac covtceCol = FdCo(dataSheet, "viced");
-            va duDtColFindCol(dataSheet, "Due Date"
-            var agreedPayMethodCol = FinFCol(dindCol(d, "Agreed Payment Method");
+            var accountCol = FindCol(dataSheet, "Account");
+            var dateCol = FindCol(dataSheet, "Date");
+            var currencyCol = FindCol(dataSheet, "Cur");
+            var exchangeCol = FindCol(dataSheet, "Exchange");
+            var invoicedCol = FindCol(dataSheet, "Invoiced");
+            var currentCol = FindCol(dataSheet, "Current");
+            var period1Col = FindCol(dataSheet, "1 Period");
+            var period2Col = FindCol(dataSheet, "2 Period");
+            var period3Col = FindCol(dataSheet, "3 Period");
+            var period3plusCol = FindCol(dataSheet, "3+ Period");
+            var equivalentCol = FindCol(dataSheet, "Equivalent");
 
-            // Invoite Currency 下的账龄列（caS_19~col_23: Chrreet, 1 P rioC, 2 Purod, 3 Peiod, 3+ Priod）
-            vr invCrrentCo = FindNhColdataSheet, "Current", 1);
-         varvar inv1PeriodColxcaFindNtnCol(datCSh nt, (1 PetiodaS 1);
-            varhinv2PetiodCol = F, dNthExl(dataSheet, "2 Peng"d", 1);
-            var i)v3PeioCol = FdNthCol(datSheet, "3 Perid", 1);
-            va inv3plusPriodCol = FindNthol(datSheet, "3+ Priod", 1;
-
-         // Local Currency 下的账龄列（col_24~col_28）
-    var invovarilocCoClrr ntCol = FiFdNthCol(iataShent, (dataSht", 2);
-            var loeal1PeriodCol = FindNthCol(dataSheet, "1 Periodt, 2);
-            var local2PeriodCol = FindNthCol(data"heeI, "2 Penvod", 2);
-            var local3PeriodCol = FiodNthcel(d)taSheet, "3 Pe;od", 2);
-            var local3pluPeridCol = FidNthCol(dataSheet, "3+ Peio", 2);
-
-            // Equvet 列
-            va quivlntCol FindCol(dataSheet,"Equivalent"
-            var dueDateCol = FindCol(dataSheet, "Due Date");
-            var agreedPayMethodCol = FindCol(dataSheet, "Agreed Payment Method");
-
-            // Invoice Currency 下的账龄列（col_19~col_23: Current, 1 Period, 2 Period, 3 Period, 3+ Period）
-            var invCurrentCol = FindNthCol(dataSheet, "Current", 1);
-            var inv1PeriodCol = FindNthCol(dataSheet, "1 Period", 1);)
-                    continue;
-                if (IsNonDataRow(row))
-                    continue;
-
-                // 跳过分组标题行（Account 列为空且 Invoiced 列为空的行）
-                var accountValue = GetColValue(row, accountCol;
-            var variinvoicedValuen=vGetColValue(row,2invoiPedCel);
-                if (strirg.IsNullOrWhiieSpace(accountValue) &&
-                    strodg.IsNCllOrWhitoSpace(invoicedValue))
-                    continuel = FindNthCol(dataSheet, "2 Period", 1);
-            var inv3PeriodCol = FindNthCol(dataSheet, "3 Period", 1);
-            var inv3plusPeriodCol = FindNthCol(dataSheet, "3+ Period", 1);
-
-            // Local Currency 下的账龄列（col_24~col_28）
-            var localCurrentCol = FindNtVaoud,
-               tS   aas_account_code = accountValue,
-       var local1Peiaas_invoice_curoency = l =Col Find(row, curtCncyCol) ?? summlry?.dohaet1Prreecy,
-                    aas_locad_curr ncy = summar2lcal_currency,
-                    aas_exchange_rae = PaseDecmal(GetColValue(row, exchaeCol),
-            var locaaas_aging_methodl=2"period",
-Pei                 aas_iovoice_amodnt = ParseDecimaC(invoicedVaoue)l = FindNthCol(dataSheet, "2 Period", 2);
-            var local3Pecurrent_inv = PrrseDeiimal(GetCdlValCe(row, iovCurrenlCol)),
-                    aas 1_peri F_invndNPtrseDehimal(GetColValle(row, i(v1Periodata)),
-t             var loaas_2_period_invc=aParseDecimal(GetColValue(row,linv2PeriodCol)),
-3pls                aas_3_pePied_inv = ParseDecimal(odCColol = (iow, inv3PdriodCol)),
-                    tas_3plhs_period_inv = ParseDecimaC(GeoColValuelrtw, inv3pausPeriodCol)),
-                    eas_e rre"3_local = ParseDecimal(Get+ PValui(r;w, localCuretCol),
-aas_1_period_local=ParseDecimal(GetColVale(row, oca1PeriodCol))
-            // Equivalen2_pertd_loal = ParsDeimal(GetColVale(ow, local2PeiodCol)),
-                    aas_3_priod_loalPasDeimal(GetValu(row,local3PeriodCol)),
-            var equiaas_3plus_period_localv=aParseDecimal(GetColValue(row,llocal3plusPeriodCol)),
-et                  aas_local_equivalent = ParseDecimal(= FColindCo((ow, aquivaheneC"E)),
-                    createquser = operatorName,
-                };
-
-                // 计算过期金额 = 1 Period + 2 Period + 3 Period + 3+ Period（Invoiie Cvalenty）
-                entit".aas_;verdue_inv = (ntitaas_1_perid_inv ?? 0) +
-                    (entiy.aas_2_peiod_v ?? 0 +
-                  (entity.aas_3_period_inv??0)+
-(entity.aa_3pls_peiod_inv ?? 0);
-                if (entitasoverd_iv == 0)
-            foreach entity.(va_overduerinv = nul ;
-
-                // 计算过期金额（Lrow  C dataSh）
-              etentity.aa._overdfe_locll = (entitdtaas_1_period_a) ?? 0) +
-                    (entity.aas_2_periodloal ?? 0) +
-                    (tity.aas_3_period_loal ?? 0) +
-            {(entity.s_3plu_periodlocl ?? 0);
-                f (etity.aasoverdu_lcal= 0)
-                   ntty.aas_verue_local = null;
-
-                //vNotaDuer= Curlent（当期未过期）
-                lntity.aVs_noaude _inv stnntity.aas_cugi nt_inv;, row.Values.Select(v => v?.ToString() ?? ""));
-                entity.aas_not_due_local = entity.aas_current_localf (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            foreach (var row in dataSheet.full_data)
+            {
+                // 过滤分组标题行和配置行
+                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
                     continue;
                 if (IsNonDataRow(row))
                     continue;
 
-                // 跳过分组标题行（Account 列为空且 Invoiced 列为空的行）
                 var accountValue = GetColValue(row, accountCol);
-                var invoicedValue = GetColValue(row, invoicedCol);
-                if (string.IsNullOrWhiteSpace(accountValue) &&
-                    string.IsNullOrWhiteSpace(invoicedValue))
+                if (string.IsNullOrWhiteSpace(accountValue))
                     continue;
+
+                var exchangeRate = ParseDecimal(GetColValue(row, exchangeCol));
+                var invoiceAmount = ParseDecimal(GetColValue(row, invoicedCol));
+                var currentInv = ParseDecimal(GetColValue(row, currentCol));
+                var period1Inv = ParseDecimal(GetColValue(row, period1Col));
+                var period2Inv = ParseDecimal(GetColValue(row, period2Col));
+                var period3Inv = ParseDecimal(GetColValue(row, period3Col));
+                var period3plusInv = ParseDecimal(GetColValue(row, period3plusCol));
+                var localEquivalent = ParseDecimal(GetColValue(row, equivalentCol));
+
+                // 计算逾期金额 (1 Period + 2 Period + 3 Period + 3+ Period)
+                var overdueInv = (period1Inv ?? 0) + (period2Inv ?? 0) + (period3Inv ?? 0) + (period3plusInv ?? 0);
+                var notDueInv = currentInv;
+
+                // Local 版本 = Invoice 版本 × Exchange Rate
+                decimal? currentLocal = null;
+                decimal? period1Local = null;
+                decimal? period2Local = null;
+                decimal? period3Local = null;
+                decimal? period3plusLocal = null;
+                decimal? overdueLocal = null;
+                decimal? notDueLocal = null;
+
+                if (exchangeRate.HasValue)
+                {
+                    currentLocal = currentInv * exchangeRate;
+                    period1Local = period1Inv * exchangeRate;
+                    period2Local = period2Inv * exchangeRate;
+                    period3Local = period3Inv * exchangeRate;
+                    period3plusLocal = period3plusInv * exchangeRate;
+                    overdueLocal = overdueInv * exchangeRate;
+                    notDueLocal = notDueInv * exchangeRate;
+                }
 
                 var entity = new AR_AGING_SUMMARY
                 {
                     pk = Guid.NewGuid().ToString(),
-                    org_detail = accountValue,
+                    tth_pk = orgHeaderPk,
+                    org_detail = orgHeaderPk,
                     aas_account_code = accountValue,
-                    aas_invoice_currency = GetColValue(row, currencyCol) ?? summary?.local_currency,
+                    aas_invoice_currency = GetColValue(row, currencyCol),
                     aas_local_currency = summary?.local_currency,
-                    aas_exchange_rate = ParseDecimal(GetColValue(row, exchangeCol)),
-                    aas_aging_method = "period",
-                    aas_invoice_amount = ParseDecimal(invoicedValue),
-                    aas_current_inv = ParseDecimal(GetColValue(row, invCurrentCol)),
-                    aas_1_period_inv = ParseDecimal(GetColValue(row, inv1PeriodCol)),
-                    aas_2_period_inv = ParseDecimal(GetColValue(row, inv2PeriodCol)),
-                    aas_3_period_inv = ParseDecimal(GetColValue(row, inv3PeriodCol)),
-                    aas_3plus_period_inv = ParseDecimal(GetColValue(row, inv3plusPeriodCol)),
-                    aas_current_local = ParseDecimal(GetColValue(row, localCurrentCol)),
-                    aas_1_period_local = ParseDecimal(GetColValue(row, local1PeriodCol)),
-                    aas_2_period_local = ParseDecimal(GetColValue(row, local2PeriodCol)),
-                    aas_3_period_local = ParseDecimal(GetColValue(row, local3PeriodCol)),
-                    aas_3plus_period_local = ParseDecimal(GetColValue(row, local3plusPeriodCol)),
-                    aas_local_equivalent = ParseDecimal(GetColValue(row, equivalentCol)),
+                    aas_exchange_rate = exchangeRate,
+                    aas_invoice_amount = invoiceAmount,
+                    aas_current_inv = currentInv,
+                    aas_1_period_inv = period1Inv,
+                    aas_2_period_inv = period2Inv,
+                    aas_3_period_inv = period3Inv,
+                    aas_3plus_period_inv = period3plusInv,
+                    aas_not_due_inv = notDueInv,
+                    aas_overdue_inv = overdueInv,
+                    aas_local_equivalent = localEquivalent,
+                    aas_current_local = currentLocal,
+                    aas_1_period_local = period1Local,
+                    aas_2_period_local = period2Local,
+                    aas_3_period_local = period3Local,
+                    aas_3plus_period_local = period3plusLocal,
+                    aas_not_due_local = notDueLocal,
+                    aas_overdue_local = overdueLocal,
                     create_user = operatorName,
                 };
-
-                // 计算过期金额 = 1 Period + 2 Period + 3 Period + 3+ Period（Invoice Currency）
-                entity.aas_overdue_inv = (entity.aas_1_period_inv ?? 0) +
-                    (entity.aas_2_period_inv ?? 0) +
-                    (entity.aas_3_period_inv ?? 0) +
-                    (entity.aas_3plus_period_inv ?? 0);
-                if (entity.aas_overdue_inv == 0)
-                    entity.aas_overdue_inv = null;
-
-                // 计算过期金额（Local Currency）
-                entity.aas_overdue_local = (entity.aas_1_period_local ?? 0) +
-                    (entity.aas_2_period_local ?? 0) +
-                    (entity.aas_3_period_local ?? 0) +
-                    (entity.aas_3plus_period_local ?? 0);
-                if (entity.aas_overdue_local == 0)
-                    entity.aas_overdue_local = null;
-
-                // Not Due = Current（当期未过期）
-                entity.aas_not_due_inv = entity.aas_current_inv;
-                entity.aas_not_due_local = entity.aas_current_local;
 
                 await _repositoryService.ArAgingSummaryRepository.InsertAsync(entity);
             }
@@ -1805,6 +1720,19 @@ et                  aas_local_equivalent = ParseDecimal(= FColindCo((ow, aquivah
         {
             return sheet.column_headers.FirstOrDefault(
                 h => h.Value.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        /// <summary>
+        /// 在 column_headers 中查找第 n 个包含指定关键词的列（n 从 1 开始）
+        /// </summary>
+        private static KeyValuePair<int, string> FindNthCol(ArReportSheetOutput sheet, string keyword, int nth)
+        {
+            var matches = sheet.column_headers
+                .Where(h => h.Value.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
+                .ToList();
+            if (matches.Count >= nth)
+                return matches[nth - 1];
+            return default;
         }
 
         /// <summary>
