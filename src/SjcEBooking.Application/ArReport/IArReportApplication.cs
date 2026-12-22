@@ -47,5 +47,36 @@ namespace SjcEBooking.Application.ArReport
         /// 分页查询 NET_AR_AP_MATCHING（AR/AP净额匹配）数据
         /// </summary>
         Task<NetArApMatchingQueryOutput> QueryNetArApMatching(NetArApMatchingQueryInput input);
+
+        /// <summary>
+        /// 导出上传历史记录为Excel
+        /// </summary>
+        Task<byte[]> ExportImportLog(ArImportLogQueryInput input);
+
+        /// <summary>
+        /// 导出 AR_PROFILE 数据为Excel
+        /// </summary>
+        Task<byte[]> ExportArProfile(ArProfileQueryInput input);
+
+        /// <summary>
+        /// 导出 SOA_RECORD 数据为Excel
+        /// </summary>
+        Task<byte[]> ExportSoaRecord(SoaRecordQueryInput input);
+
+        /// <summary>
+        /// 导出 AR_AGING_SUMMARY 数据为Excel
+        /// </summary>
+        Task<byte[]> ExportArAgingSummary(ArAgingSummaryQueryInput input);
+
+        /// <summary>
+        /// 导出 NET_AR_AP_MATCHING 数据为Excel
+        /// </summary>
+        Task<byte[]> ExportNetArApMatching(NetArApMatchingQueryInput input);
+
+        /// <summary>
+        /// 综合统计面板：导入汇总 + 按周统计 + 金额汇总
+        /// 可选按 import_year/import_week 筛选
+        /// </summary>
+        Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input);
     }
 }

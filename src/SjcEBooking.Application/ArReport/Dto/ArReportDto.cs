@@ -442,4 +442,185 @@ namespace SjcEBooking.Application.ArReport.Dto
         public DateTime CreationTime { get; set; }
     }
 
+    // ========== 综合统计面板 ==========
+
+    /// <summary>
+    /// 统计面板查询输入（可选按年份/周数筛选）
+    /// </summary>
+    public class ArReportStatisticsInput
+    {
+        /// <summary>
+        /// 年份筛选（不传则统计全部）
+        /// </summary>
+        public int? import_year { get; set; }
+
+        /// <summary>
+        /// ISO周数筛选（不传则统计全部）
+        /// </summary>
+        public int? import_week { get; set; }
+    }
+
+    /// <summary>
+    /// 综合统计面板输出
+    /// </summary>
+    public class ArReportStatisticsOutput
+    {
+        /// <summary>
+        /// 导入汇总
+        /// </summary>
+        public ArReportImportSummary import_summary { get; set; } = new ArReportImportSummary();
+
+        /// <summary>
+        /// 按周统计列表
+        /// </summary>
+        public List<ArReportWeeklyStatistics> weekly_statistics { get; set; } = new List<ArReportWeeklyStatistics>();
+
+        /// <summary>
+        /// 金额汇总
+        /// </summary>
+        public ArReportAmountSummary amount_summary { get; set; } = new ArReportAmountSummary();
+    }
+
+    /// <summary>
+    /// 导入汇总统计
+    /// </summary>
+    public class ArReportImportSummary
+    {
+        /// <summary>
+        /// 总导入次数
+        /// </summary>
+        public int total_import_count { get; set; }
+
+        /// <summary>
+        /// Main Details 总行数
+        /// </summary>
+        public int total_main_details_rows { get; set; }
+
+        /// <summary>
+        /// Statement of Account 总行数
+        /// </summary>
+        public int total_statement_rows { get; set; }
+
+        /// <summary>
+        /// Outstanding AR 总行数
+        /// </summary>
+        public int total_outstanding_ar_rows { get; set; }
+
+        /// <summary>
+        /// Net AR&AP 总行数
+        /// </summary>
+        public int total_net_ar_ap_rows { get; set; }
+
+        /// <summary>
+        /// 总明细行数
+        /// </summary>
+        public int total_detail_rows { get; set; }
+
+        /// <summary>
+        /// AR_PROFILE 记录总数
+        /// </summary>
+        public int ar_profile_count { get; set; }
+
+        /// <summary>
+        /// SOA_RECORD 记录总数
+        /// </summary>
+        public int soa_record_count { get; set; }
+
+        /// <summary>
+        /// AR_AGING_SUMMARY 记录总数
+        /// </summary>
+        public int ar_aging_summary_count { get; set; }
+
+        /// <summary>
+        /// NET_AR_AP_MATCHING 记录总数
+        /// </summary>
+        public int net_ar_ap_matching_count { get; set; }
+
+        /// <summary>
+        /// 最新导入批次号
+        /// </summary>
+        public string latest_import_batch_no { get; set; }
+
+        /// <summary>
+        /// 最新上传日期
+        /// </summary>
+        public DateTime? latest_upload_date { get; set; }
+    }
+
+    /// <summary>
+    /// 按周统计
+    /// </summary>
+    public class ArReportWeeklyStatistics
+    {
+        public int import_year { get; set; }
+        public int import_week { get; set; }
+        public int import_count { get; set; }
+        public int main_details_rows { get; set; }
+        public int statement_rows { get; set; }
+        public int outstanding_ar_rows { get; set; }
+        public int net_ar_ap_rows { get; set; }
+        public int detail_rows { get; set; }
+    }
+
+    /// <summary>
+    /// 金额汇总统计
+    /// </summary>
+    public class ArReportAmountSummary
+    {
+        /// <summary>
+        /// SOA 总余额合计
+        /// </summary>
+        public decimal? total_soa_balance { get; set; }
+
+        /// <summary>
+        /// SOA 过期金额合计
+        /// </summary>
+        public decimal? total_soa_overdue { get; set; }
+
+        /// <summary>
+        /// AR 发票金额合计
+        /// </summary>
+        public decimal? total_ar_invoice_amount { get; set; }
+
+        /// <summary>
+        /// AR 过期发票金额合计
+        /// </summary>
+        public decimal? total_ar_overdue_inv { get; set; }
+
+        /// <summary>
+        /// AR 本地等值合计
+        /// </summary>
+        public decimal? total_ar_local_equivalent { get; set; }
+
+        /// <summary>
+        /// AR/AP - AR 发票金额合计
+        /// </summary>
+        public decimal? total_net_ar_invoice_amount { get; set; }
+
+        /// <summary>
+        /// AR/AP - AP 发票金额合计
+        /// </summary>
+        public decimal? total_net_ap_invoice_amount { get; set; }
+
+        /// <summary>
+        /// AR/AP - 净额合计
+        /// </summary>
+        public decimal? total_net_amount { get; set; }
+
+        /// <summary>
+        /// AR/AP - AR 本地金额合计
+        /// </summary>
+        public decimal? total_net_ar_local_amount { get; set; }
+
+        /// <summary>
+        /// AR/AP - AP 本地金额合计
+        /// </summary>
+        public decimal? total_net_ap_local_amount { get; set; }
+
+        /// <summary>
+        /// AR/AP - 净额本地合计
+        /// </summary>
+        public decimal? total_net_local_amount { get; set; }
+    }
+
 }

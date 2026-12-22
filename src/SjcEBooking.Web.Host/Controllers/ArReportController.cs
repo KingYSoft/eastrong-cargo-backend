@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
@@ -166,6 +167,97 @@ namespace SjcEBooking.Web.Host.Controllers
             {
                 Data = result
             };
+        }
+
+        /// <summary>
+        /// 综合统计面板：导入汇总 + 按周统计 + 金额汇总
+        /// 可选按 import_year/import_week 筛选
+        /// </summary>
+        [HttpGet]
+        [Route("statistics")]
+        public async Task<JsonResponse<ArReportStatisticsOutput>> GetStatistics(
+            [FromQuery] ArReportStatisticsInput input)
+        {
+            var result = await _arReportApplication.GetStatistics(input);
+            return new JsonResponse<ArReportStatisticsOutput>
+            {
+                Data = result
+            };
+        }
+
+        /// <summary>
+        /// 导出上传历史记录为Excel
+        /// </summary>
+        [HttpGet]
+        [Route("import-log/export")]
+        public async Task<IActionResult> ExportImportLog([FromQuery] ArImportLogQueryInput input)
+        {
+            var bytes = await _arReportApplication.ExportImportLog(input);
+            var fileName = $"ar-import-log-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+            return File(
+                bytes,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileName);
+        }
+
+        /// <summary>
+        /// 导出 AR_PROFILE 数据为Excel
+        /// </summary>
+        [HttpGet]
+        [Route("ar-profile/export")]
+        public async Task<IActionResult> ExportArProfile([FromQuery] ArProfileQueryInput input)
+        {
+            var bytes = await _arReportApplication.ExportArProfile(input);
+            var fileName = $"ar-profile-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+            return File(
+                bytes,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileName);
+        }
+
+        /// <summary>
+        /// 导出 SOA_RECORD 数据为Excel
+        /// </summary>
+        [HttpGet]
+        [Route("soa-record/export")]
+        public async Task<IActionResult> ExportSoaRecord([FromQuery] SoaRecordQueryInput input)
+        {
+            var bytes = await _arReportApplication.ExportSoaRecord(input);
+            var fileName = $"soa-record-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+            return File(
+                bytes,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileName);
+        }
+
+        /// <summary>
+        /// 导出 AR_AGING_SUMMARY 数据为Excel
+        /// </summary>
+        [HttpGet]
+        [Route("ar-aging-summary/export")]
+        public async Task<IActionResult> ExportArAgingSummary([FromQuery] ArAgingSummaryQueryInput input)
+        {
+            var bytes = await _arReportApplication.ExportArAgingSummary(input);
+            var fileName = $"ar-aging-summary-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+            return File(
+                bytes,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileName);
+        }
+
+        /// <summary>
+        /// 导出 NET_AR_AP_MATCHING 数据为Excel
+        /// </summary>
+        [HttpGet]
+        [Route("net-ar-ap-matching/export")]
+        public async Task<IActionResult> ExportNetArApMatching([FromQuery] NetArApMatchingQueryInput input)
+        {
+            var bytes = await _arReportApplication.ExportNetArApMatching(input);
+            var fileName = $"net-ar-ap-matching-{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+            return File(
+                bytes,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileName);
         }
     }
 }

@@ -521,6 +521,574 @@ namespace SjcEBooking.Application.ArReport
             return new NetArApMatchingQueryOutput(count, rows);
         }
 
+        // ========== 导出方法 ==========
+
+        /// <summary>
+        /// 导出上传历史记录为Excel
+        /// </summary>
+        public async Task<byte[]> ExportImportLog(ArImportLogQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.ArImportLogRepository.GetAllReadonly();
+
+            if (input.import_year.HasValue)
+                query = query.Where(x => x.import_year == input.import_year.Value);
+
+            if (input.import_week.HasValue)
+                query = query.Where(x => x.import_week == input.import_week.Value);
+
+            if (!string.IsNullOrWhiteSpace(input.import_status))
+                query = query.Where(x => x.import_status == input.import_status);
+
+            if (!string.IsNullOrWhiteSpace(input.import_batch_no))
+                query = query.Where(x => x.import_batch_no != null && x.import_batch_no.Contains(input.import_batch_no));
+
+            var rows = await query
+                .OrderByDescending(x => x.upload_date)
+                .ThenByDescending(x => x.Id)
+                .Select(x => new ArImportLogDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    import_batch_no = x.import_batch_no,
+                    import_year = x.import_year,
+                    import_week = x.import_week,
+                    upload_date = x.upload_date,
+                    main_details_rows = x.main_details_rows,
+                    statement_rows = x.statement_rows,
+                    outstanding_ar_rows = x.outstanding_ar_rows,
+                    net_ar_ap_rows = x.net_ar_ap_rows,
+                    detail_rows = x.detail_rows,
+                    operator_name = x.operator_name,
+                    import_status = x.import_status,
+                    error_message = x.error_message,
+                    is_active = x.is_active,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            using var package = new ExcelPackage();
+            var worksheet = package.Workbook.Worksheets.Add("Import Log");
+            var headers = new[]
+            {
+                "Batch No", "Year", "Week", "Upload Date",
+                "Main Details Rows", "Statement Rows", "Outstanding AR Rows", "Net AR&AP Rows", "Detail Rows",
+                "Operator", "Status", "Error Message", "Active", "Create User", "Creation Time"
+            };
+
+            WriteHeaders(worksheet, headers);
+
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var r = rows[i];
+                var row = i + 2;
+                worksheet.Cells[row, 1].Value = r.import_batch_no;
+                worksheet.Cells[row, 2].Value = r.import_year;
+                worksheet.Cells[row, 3].Value = r.import_week;
+                worksheet.Cells[row, 4].Value = r.upload_date;
+                worksheet.Cells[row, 5].Value = r.main_details_rows;
+                worksheet.Cells[row, 6].Value = r.statement_rows;
+                worksheet.Cells[row, 7].Value = r.outstanding_ar_rows;
+                worksheet.Cells[row, 8].Value = r.net_ar_ap_rows;
+                worksheet.Cells[row, 9].Value = r.detail_rows;
+                worksheet.Cells[row, 10].Value = r.operator_name;
+                worksheet.Cells[row, 11].Value = r.import_status;
+                worksheet.Cells[row, 12].Value = r.error_message;
+                worksheet.Cells[row, 13].Value = r.is_active;
+                worksheet.Cells[row, 14].Value = r.create_user;
+                worksheet.Cells[row, 15].Value = r.CreationTime;
+            }
+
+            if (rows.Count > 0)
+            {
+                var lastRow = rows.Count + 1;
+                worksheet.Cells[2, 4, lastRow, 4].Style.Numberformat.Format = "yyyy-mm-dd";
+                worksheet.Cells[2, 15, lastRow, 15].Style.Numberformat.Format = "yyyy-mm-dd";
+            }
+
+            worksheet.Cells[1, 1, Math.Max(rows.Count + 1, 1), headers.Length].AutoFilter = true;
+            worksheet.View.FreezePanes(2, 1);
+            worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+            return package.GetAsByteArray();
+        }
+
+        /// <summary>
+        /// 导出 AR_PROFILE 数据为Excel
+        /// </summary>
+        public async Task<byte[]> ExportArProfile(ArProfileQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.ArProfileRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.org_detail))
+                query = query.Where(x => x.org_detail != null && x.org_detail.Contains(input.org_detail));
+
+            if (!string.IsNullOrWhiteSpace(input.arp_std_terms))
+                query = query.Where(x => x.arp_std_terms == input.arp_std_terms);
+
+            if (!string.IsNullOrWhiteSpace(input.arp_credit_approved))
+                query = query.Where(x => x.arp_credit_approved == input.arp_credit_approved);
+
+            if (!string.IsNullOrWhiteSpace(input.arp_credit_on_hold))
+                query = query.Where(x => x.arp_credit_on_hold == input.arp_credit_on_hold);
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Select(x => new ArProfileDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    org_detail = x.org_detail,
+                    org_header = x.org_header,
+                    arp_unloco = x.arp_unloco,
+                    arp_account_group = x.arp_account_group,
+                    arp_account_relationship = x.arp_account_relationship,
+                    arp_category = x.arp_category,
+                    arp_pay_to_override = x.arp_pay_to_override,
+                    arp_multi_currency_pay = x.arp_multi_currency_pay,
+                    arp_tax = x.arp_tax,
+                    arp_adjusted_credit_limit = x.arp_adjusted_credit_limit,
+                    arp_use_settlement_group_limit = x.arp_use_settlement_group_limit,
+                    arp_credit_approved = x.arp_credit_approved,
+                    arp_credit_on_hold = x.arp_credit_on_hold,
+                    arp_review_due = x.arp_review_due,
+                    ar_settlement_group = x.ar_settlement_group,
+                    ar_debtor_group = x.ar_debtor_group,
+                    arp_std_terms = x.arp_std_terms,
+                    arp_dsb_terms = x.arp_dsb_terms,
+                    arp_dsb_as_std_under = x.arp_dsb_as_std_under,
+                    arp_statement_pack = x.arp_statement_pack,
+                    arp_whs_inwards = x.arp_whs_inwards,
+                    arp_whs_out = x.arp_whs_out,
+                    arp_whs_calc_method = x.arp_whs_calc_method,
+                    arp_agreed_payment_method = x.arp_agreed_payment_method,
+                    is_active = x.is_active,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            using var package = new ExcelPackage();
+            var worksheet = package.Workbook.Worksheets.Add("AR Profile");
+            var headers = new[]
+            {
+                "Org Detail", "UN/Loco", "Account Group", "Account Relationship",
+                "Category", "Pay To Override", "Multi Currency Pay", "Tax",
+                "Adjusted Credit Limit", "Use Settlement Group Limit",
+                "Credit Approved", "Credit On Hold", "Review Due",
+                "AR Settlement Group", "AR Debtor Group",
+                "Std Terms", "DSB Terms", "DSB As Std Under",
+                "Statement Pack", "WHS Inwards", "WHS Out", "WHS Calc Method",
+                "Agreed Payment Method", "Active", "Create User", "Creation Time"
+            };
+
+            WriteHeaders(worksheet, headers);
+
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var r = rows[i];
+                var row = i + 2;
+                worksheet.Cells[row, 1].Value = r.org_detail;
+                worksheet.Cells[row, 2].Value = r.arp_unloco;
+                worksheet.Cells[row, 3].Value = r.arp_account_group;
+                worksheet.Cells[row, 4].Value = r.arp_account_relationship;
+                worksheet.Cells[row, 5].Value = r.arp_category;
+                worksheet.Cells[row, 6].Value = r.arp_pay_to_override;
+                worksheet.Cells[row, 7].Value = r.arp_multi_currency_pay;
+                worksheet.Cells[row, 8].Value = r.arp_tax;
+                worksheet.Cells[row, 9].Value = r.arp_adjusted_credit_limit;
+                worksheet.Cells[row, 10].Value = r.arp_use_settlement_group_limit;
+                worksheet.Cells[row, 11].Value = r.arp_credit_approved;
+                worksheet.Cells[row, 12].Value = r.arp_credit_on_hold;
+                worksheet.Cells[row, 13].Value = r.arp_review_due;
+                worksheet.Cells[row, 14].Value = r.ar_settlement_group;
+                worksheet.Cells[row, 15].Value = r.ar_debtor_group;
+                worksheet.Cells[row, 16].Value = r.arp_std_terms;
+                worksheet.Cells[row, 17].Value = r.arp_dsb_terms;
+                worksheet.Cells[row, 18].Value = r.arp_dsb_as_std_under;
+                worksheet.Cells[row, 19].Value = r.arp_statement_pack;
+                worksheet.Cells[row, 20].Value = r.arp_whs_inwards;
+                worksheet.Cells[row, 21].Value = r.arp_whs_out;
+                worksheet.Cells[row, 22].Value = r.arp_whs_calc_method;
+                worksheet.Cells[row, 23].Value = r.arp_agreed_payment_method;
+                worksheet.Cells[row, 24].Value = r.is_active;
+                worksheet.Cells[row, 25].Value = r.create_user;
+                worksheet.Cells[row, 26].Value = r.CreationTime;
+            }
+
+            if (rows.Count > 0)
+            {
+                var lastRow = rows.Count + 1;
+                worksheet.Cells[2, 26, lastRow, 26].Style.Numberformat.Format = "yyyy-mm-dd";
+            }
+
+            worksheet.Cells[1, 1, Math.Max(rows.Count + 1, 1), headers.Length].AutoFilter = true;
+            worksheet.View.FreezePanes(2, 1);
+            worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+            return package.GetAsByteArray();
+        }
+
+        /// <summary>
+        /// 导出 SOA_RECORD 数据为Excel
+        /// </summary>
+        public async Task<byte[]> ExportSoaRecord(SoaRecordQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.SoaRecordRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.soa_account))
+                query = query.Where(x => x.soa_account != null && x.soa_account.Contains(input.soa_account));
+
+            if (!string.IsNullOrWhiteSpace(input.soa_currency))
+                query = query.Where(x => x.soa_currency == input.soa_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.soa_status))
+                query = query.Where(x => x.soa_status == input.soa_status);
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Select(x => new SoaRecordDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    org_detail = x.org_detail,
+                    org_header = x.org_header,
+                    soa_account = x.soa_account,
+                    soa_currency = x.soa_currency,
+                    soa_date = x.soa_date,
+                    soa_cutoff_date = x.soa_cutoff_date,
+                    soa_std_terms = x.soa_std_terms,
+                    soa_dsb_terms = x.soa_dsb_terms,
+                    soa_total_balance = x.soa_total_balance,
+                    soa_overdue_amount = x.soa_overdue_amount,
+                    soa_page_count = x.soa_page_count,
+                    soa_bank_swift = x.soa_bank_swift,
+                    soa_bank_account = x.soa_bank_account,
+                    soa_bank_name = x.soa_bank_name,
+                    soa_bank_pay_ref = x.soa_bank_pay_ref,
+                    soa_mail_payment_address = x.soa_mail_payment_address,
+                    soa_status = x.soa_status,
+                    sys_company = x.sys_company,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            using var package = new ExcelPackage();
+            var worksheet = package.Workbook.Worksheets.Add("SOA Record");
+            var headers = new[]
+            {
+                "Account", "Currency", "Date", "Cutoff Date",
+                "Std Terms", "DSB Terms",
+                "Total Balance", "Overdue Amount", "Page Count",
+                "Bank SWIFT", "Bank Account", "Bank Name", "Bank Pay Ref",
+                "Mail Payment Address", "Status",
+                "Org Detail", "Create User", "Creation Time"
+            };
+
+            WriteHeaders(worksheet, headers);
+
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var r = rows[i];
+                var row = i + 2;
+                worksheet.Cells[row, 1].Value = r.soa_account;
+                worksheet.Cells[row, 2].Value = r.soa_currency;
+                worksheet.Cells[row, 3].Value = r.soa_date;
+                worksheet.Cells[row, 4].Value = r.soa_cutoff_date;
+                worksheet.Cells[row, 5].Value = r.soa_std_terms;
+                worksheet.Cells[row, 6].Value = r.soa_dsb_terms;
+                worksheet.Cells[row, 7].Value = r.soa_total_balance;
+                worksheet.Cells[row, 8].Value = r.soa_overdue_amount;
+                worksheet.Cells[row, 9].Value = r.soa_page_count;
+                worksheet.Cells[row, 10].Value = r.soa_bank_swift;
+                worksheet.Cells[row, 11].Value = r.soa_bank_account;
+                worksheet.Cells[row, 12].Value = r.soa_bank_name;
+                worksheet.Cells[row, 13].Value = r.soa_bank_pay_ref;
+                worksheet.Cells[row, 14].Value = r.soa_mail_payment_address;
+                worksheet.Cells[row, 15].Value = r.soa_status;
+                worksheet.Cells[row, 16].Value = r.org_detail;
+                worksheet.Cells[row, 17].Value = r.create_user;
+                worksheet.Cells[row, 18].Value = r.CreationTime;
+            }
+
+            if (rows.Count > 0)
+            {
+                var lastRow = rows.Count + 1;
+                worksheet.Cells[2, 7, lastRow, 8].Style.Numberformat.Format = "#,##0.00";
+                worksheet.Cells[2, 18, lastRow, 18].Style.Numberformat.Format = "yyyy-mm-dd";
+            }
+
+            worksheet.Cells[1, 1, Math.Max(rows.Count + 1, 1), headers.Length].AutoFilter = true;
+            worksheet.View.FreezePanes(2, 1);
+            worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+            return package.GetAsByteArray();
+        }
+
+        /// <summary>
+        /// 导出 AR_AGING_SUMMARY 数据为Excel
+        /// </summary>
+        public async Task<byte[]> ExportArAgingSummary(ArAgingSummaryQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.aas_account_code))
+                query = query.Where(x => x.aas_account_code != null && x.aas_account_code.Contains(input.aas_account_code));
+
+            if (!string.IsNullOrWhiteSpace(input.aas_invoice_currency))
+                query = query.Where(x => x.aas_invoice_currency == input.aas_invoice_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_local_currency))
+                query = query.Where(x => x.aas_local_currency == input.aas_local_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_aging_method))
+                query = query.Where(x => x.aas_aging_method == input.aas_aging_method);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_period))
+                query = query.Where(x => x.aas_period == input.aas_period);
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Select(x => new ArAgingSummaryDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    tth_pk = x.tth_pk,
+                    org_detail = x.org_detail,
+                    aas_account_code = x.aas_account_code,
+                    aas_invoice_currency = x.aas_invoice_currency,
+                    aas_local_currency = x.aas_local_currency,
+                    aas_exchange_rate = x.aas_exchange_rate,
+                    aas_aging_method = x.aas_aging_method,
+                    aas_period = x.aas_period,
+                    aas_invoice_amount = x.aas_invoice_amount,
+                    aas_current_inv = x.aas_current_inv,
+                    aas_1_period_inv = x.aas_1_period_inv,
+                    aas_2_period_inv = x.aas_2_period_inv,
+                    aas_3_period_inv = x.aas_3_period_inv,
+                    aas_3plus_period_inv = x.aas_3plus_period_inv,
+                    aas_not_due_inv = x.aas_not_due_inv,
+                    aas_current_local = x.aas_current_local,
+                    aas_1_period_local = x.aas_1_period_local,
+                    aas_2_period_local = x.aas_2_period_local,
+                    aas_3_period_local = x.aas_3_period_local,
+                    aas_3plus_period_local = x.aas_3plus_period_local,
+                    aas_not_due_local = x.aas_not_due_local,
+                    aas_local_equivalent = x.aas_local_equivalent,
+                    aas_overdue_inv = x.aas_overdue_inv,
+                    aas_overdue_local = x.aas_overdue_local,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            using var package = new ExcelPackage();
+            var worksheet = package.Workbook.Worksheets.Add("AR Aging Summary");
+            var headers = new[]
+            {
+                "Account Code", "Invoice Currency", "Local Currency",
+                "Exchange Rate", "Aging Method", "Period",
+                "Invoice Amount",
+                "Current Inv", "1 Period Inv", "2 Period Inv", "3 Period Inv", "3+ Period Inv", "Not Due Inv",
+                "Current Local", "1 Period Local", "2 Period Local", "3 Period Local", "3+ Period Local", "Not Due Local",
+                "Local Equivalent", "Overdue Inv", "Overdue Local",
+                "Org Detail", "Create User", "Creation Time"
+            };
+
+            WriteHeaders(worksheet, headers);
+
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var r = rows[i];
+                var row = i + 2;
+                worksheet.Cells[row, 1].Value = r.aas_account_code;
+                worksheet.Cells[row, 2].Value = r.aas_invoice_currency;
+                worksheet.Cells[row, 3].Value = r.aas_local_currency;
+                worksheet.Cells[row, 4].Value = r.aas_exchange_rate;
+                worksheet.Cells[row, 5].Value = r.aas_aging_method;
+                worksheet.Cells[row, 6].Value = r.aas_period;
+                worksheet.Cells[row, 7].Value = r.aas_invoice_amount;
+                worksheet.Cells[row, 8].Value = r.aas_current_inv;
+                worksheet.Cells[row, 9].Value = r.aas_1_period_inv;
+                worksheet.Cells[row, 10].Value = r.aas_2_period_inv;
+                worksheet.Cells[row, 11].Value = r.aas_3_period_inv;
+                worksheet.Cells[row, 12].Value = r.aas_3plus_period_inv;
+                worksheet.Cells[row, 13].Value = r.aas_not_due_inv;
+                worksheet.Cells[row, 14].Value = r.aas_current_local;
+                worksheet.Cells[row, 15].Value = r.aas_1_period_local;
+                worksheet.Cells[row, 16].Value = r.aas_2_period_local;
+                worksheet.Cells[row, 17].Value = r.aas_3_period_local;
+                worksheet.Cells[row, 18].Value = r.aas_3plus_period_local;
+                worksheet.Cells[row, 19].Value = r.aas_not_due_local;
+                worksheet.Cells[row, 20].Value = r.aas_local_equivalent;
+                worksheet.Cells[row, 21].Value = r.aas_overdue_inv;
+                worksheet.Cells[row, 22].Value = r.aas_overdue_local;
+                worksheet.Cells[row, 23].Value = r.org_detail;
+                worksheet.Cells[row, 24].Value = r.create_user;
+                worksheet.Cells[row, 25].Value = r.CreationTime;
+            }
+
+            if (rows.Count > 0)
+            {
+                var lastRow = rows.Count + 1;
+                for (var col = 7; col <= 22; col++)
+                {
+                    worksheet.Cells[2, col, lastRow, col].Style.Numberformat.Format = "#,##0.00";
+                }
+                worksheet.Cells[2, 25, lastRow, 25].Style.Numberformat.Format = "yyyy-mm-dd";
+            }
+
+            worksheet.Cells[1, 1, Math.Max(rows.Count + 1, 1), headers.Length].AutoFilter = true;
+            worksheet.View.FreezePanes(2, 1);
+            worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+            return package.GetAsByteArray();
+        }
+
+        /// <summary>
+        /// 导出 NET_AR_AP_MATCHING 数据为Excel
+        /// </summary>
+        public async Task<byte[]> ExportNetArApMatching(NetArApMatchingQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.nam_ar_account))
+                query = query.Where(x => x.nam_ar_account != null && x.nam_ar_account.Contains(input.nam_ar_account));
+
+            if (!string.IsNullOrWhiteSpace(input.nam_ap_account))
+                query = query.Where(x => x.nam_ap_account != null && x.nam_ap_account.Contains(input.nam_ap_account));
+
+            if (!string.IsNullOrWhiteSpace(input.nam_currency))
+                query = query.Where(x => x.nam_currency == input.nam_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.nam_match_status))
+                query = query.Where(x => x.nam_match_status == input.nam_match_status);
+
+            if (!string.IsNullOrWhiteSpace(input.nam_job_number))
+                query = query.Where(x => x.nam_job_number != null && x.nam_job_number.Contains(input.nam_job_number));
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Select(x => new NetArApMatchingDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    ar_tth_pk = x.ar_tth_pk,
+                    ap_tth_pk = x.ap_tth_pk,
+                    nam_ar_account = x.nam_ar_account,
+                    nam_ap_account = x.nam_ap_account,
+                    nam_currency = x.nam_currency,
+                    nam_ar_invoice_amount = x.nam_ar_invoice_amount,
+                    nam_ap_invoice_amount = x.nam_ap_invoice_amount,
+                    nam_net_amount = x.nam_net_amount,
+                    nam_ar_exchange_rate = x.nam_ar_exchange_rate,
+                    nam_ap_exchange_rate = x.nam_ap_exchange_rate,
+                    nam_ar_local_amount = x.nam_ar_local_amount,
+                    nam_ap_local_amount = x.nam_ap_local_amount,
+                    nam_net_local_amount = x.nam_net_local_amount,
+                    nam_job_number = x.nam_job_number,
+                    nam_house = x.nam_house,
+                    nam_master = x.nam_master,
+                    nam_transport_mode = x.nam_transport_mode,
+                    nam_flight_vessel_voyage = x.nam_flight_vessel_voyage,
+                    nam_match_status = x.nam_match_status,
+                    nam_match_date = x.nam_match_date,
+                    sys_company = x.sys_company,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            using var package = new ExcelPackage();
+            var worksheet = package.Workbook.Worksheets.Add("Net AR&AP Matching");
+            var headers = new[]
+            {
+                "AR Account", "AP Account", "Currency",
+                "AR Invoice Amount", "AP Invoice Amount", "Net Amount",
+                "AR Exchange Rate", "AP Exchange Rate",
+                "AR Local Amount", "AP Local Amount", "Net Local Amount",
+                "Job Number", "House", "Master",
+                "Transport Mode", "Flight/Vessel/Voyage",
+                "Match Status", "Match Date",
+                "Create User", "Creation Time"
+            };
+
+            WriteHeaders(worksheet, headers);
+
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var r = rows[i];
+                var row = i + 2;
+                worksheet.Cells[row, 1].Value = r.nam_ar_account;
+                worksheet.Cells[row, 2].Value = r.nam_ap_account;
+                worksheet.Cells[row, 3].Value = r.nam_currency;
+                worksheet.Cells[row, 4].Value = r.nam_ar_invoice_amount;
+                worksheet.Cells[row, 5].Value = r.nam_ap_invoice_amount;
+                worksheet.Cells[row, 6].Value = r.nam_net_amount;
+                worksheet.Cells[row, 7].Value = r.nam_ar_exchange_rate;
+                worksheet.Cells[row, 8].Value = r.nam_ap_exchange_rate;
+                worksheet.Cells[row, 9].Value = r.nam_ar_local_amount;
+                worksheet.Cells[row, 10].Value = r.nam_ap_local_amount;
+                worksheet.Cells[row, 11].Value = r.nam_net_local_amount;
+                worksheet.Cells[row, 12].Value = r.nam_job_number;
+                worksheet.Cells[row, 13].Value = r.nam_house;
+                worksheet.Cells[row, 14].Value = r.nam_master;
+                worksheet.Cells[row, 15].Value = r.nam_transport_mode;
+                worksheet.Cells[row, 16].Value = r.nam_flight_vessel_voyage;
+                worksheet.Cells[row, 17].Value = r.nam_match_status;
+                worksheet.Cells[row, 18].Value = r.nam_match_date;
+                worksheet.Cells[row, 19].Value = r.create_user;
+                worksheet.Cells[row, 20].Value = r.CreationTime;
+            }
+
+            if (rows.Count > 0)
+            {
+                var lastRow = rows.Count + 1;
+                for (var col = 4; col <= 11; col++)
+                {
+                    worksheet.Cells[2, col, lastRow, col].Style.Numberformat.Format = "#,##0.00";
+                }
+                worksheet.Cells[2, 20, lastRow, 20].Style.Numberformat.Format = "yyyy-mm-dd";
+            }
+
+            worksheet.Cells[1, 1, Math.Max(rows.Count + 1, 1), headers.Length].AutoFilter = true;
+            worksheet.View.FreezePanes(2, 1);
+            worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+            return package.GetAsByteArray();
+        }
+
+        /// <summary>
+        /// 写入Excel表头（统一样式）
+        /// </summary>
+        private static void WriteHeaders(ExcelWorksheet worksheet, string[] headers)
+        {
+            for (var i = 0; i < headers.Length; i++)
+            {
+                worksheet.Cells[1, i + 1].Value = headers[i];
+            }
+
+            using var header = worksheet.Cells[1, 1, 1, headers.Length];
+            header.Style.Font.Name = "Aptos";
+            header.Style.Font.Size = 10;
+            header.Style.Font.Bold = true;
+            header.Style.Font.Color.SetColor(System.Drawing.Color.White);
+            header.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+            header.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(0, 102, 0));
+            header.Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+            header.Style.VerticalAlignment = OfficeOpenXml.Style.ExcelVerticalAlignment.Center;
+            header.Style.WrapText = true;
+
+            worksheet.Row(1).Height = 35;
+        }
+
+
         /// <summary>
         /// 保存导入数据到数据库：先写 AR_IMPORT_LOG，再按报表类型写入对应目标表
         /// </summary>
@@ -1435,6 +2003,108 @@ namespace SjcEBooking.Application.ArReport
 
             summary.unique_accounts = accountSet.Count;
             summary.transaction_count = dataSheet.non_empty_row_count;
+        }
+
+        /// <summary>
+        /// 综合统计面板：导入汇总 + 按周统计 + 金额汇总
+        /// </summary>
+        public async Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input)
+        {
+            input ??= new ArReportStatisticsInput();
+
+            var output = new ArReportStatisticsOutput();
+
+            // ===== 1. 导入汇总 =====
+            var importLogQuery = _repositoryService.ArImportLogRepository.GetAllReadonly();
+            if (input.import_year.HasValue)
+                importLogQuery = importLogQuery.Where(x => x.import_year == input.import_year.Value);
+            if (input.import_week.HasValue)
+                importLogQuery = importLogQuery.Where(x => x.import_week == input.import_week.Value);
+
+            var importLogs = await importLogQuery.ToListAsync();
+
+            output.import_summary = new ArReportImportSummary
+            {
+                total_import_count = importLogs.Count,
+                total_main_details_rows = importLogs.Sum(x => x.main_details_rows ?? 0),
+                total_statement_rows = importLogs.Sum(x => x.statement_rows ?? 0),
+                total_outstanding_ar_rows = importLogs.Sum(x => x.outstanding_ar_rows ?? 0),
+                total_net_ar_ap_rows = importLogs.Sum(x => x.net_ar_ap_rows ?? 0),
+                total_detail_rows = importLogs.Sum(x => x.detail_rows ?? 0),
+                latest_import_batch_no = importLogs
+                    .OrderByDescending(x => x.upload_date)
+                    .FirstOrDefault()?.import_batch_no,
+                latest_upload_date = importLogs
+                    .OrderByDescending(x => x.upload_date)
+                    .FirstOrDefault()?.upload_date,
+            };
+
+            // 各数据表记录总数
+            output.import_summary.ar_profile_count =
+                await _repositoryService.ArProfileRepository.GetAllReadonly().CountAsync();
+            output.import_summary.soa_record_count =
+                await _repositoryService.SoaRecordRepository.GetAllReadonly().CountAsync();
+            output.import_summary.ar_aging_summary_count =
+                await _repositoryService.ArAgingSummaryRepository.GetAllReadonly().CountAsync();
+            output.import_summary.net_ar_ap_matching_count =
+                await _repositoryService.NetArApMatchingRepository.GetAllReadonly().CountAsync();
+
+            // ===== 2. 按周统计 =====
+            var weeklyGroups = importLogs
+                .Where(x => x.import_year.HasValue && x.import_week.HasValue)
+                .GroupBy(x => new { x.import_year, x.import_week })
+                .OrderByDescending(g => g.Key.import_year)
+                .ThenByDescending(g => g.Key.import_week)
+                .ToList();
+
+            foreach (var group in weeklyGroups)
+            {
+                output.weekly_statistics.Add(new ArReportWeeklyStatistics
+                {
+                    import_year = group.Key.import_year.Value,
+                    import_week = group.Key.import_week.Value,
+                    import_count = group.Count(),
+                    main_details_rows = group.Sum(x => x.main_details_rows ?? 0),
+                    statement_rows = group.Sum(x => x.statement_rows ?? 0),
+                    outstanding_ar_rows = group.Sum(x => x.outstanding_ar_rows ?? 0),
+                    net_ar_ap_rows = group.Sum(x => x.net_ar_ap_rows ?? 0),
+                    detail_rows = group.Sum(x => x.detail_rows ?? 0),
+                });
+            }
+
+            // ===== 3. 金额汇总 =====
+            // SOA 金额汇总
+            var soaQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
+            if (input.import_year.HasValue || input.import_week.HasValue)
+            {
+                // SOA_RECORD 没有年份/周字段，通过 AR_IMPORT_LOG 的批次关联筛选
+                // 这里简化处理：如果传了年份/周筛选，只统计该周期导入的 SOA 数据
+                // SOA_RECORD 通过 sys_company/org_header 与导入批次间接关联
+                // 目前 SOA_RECORD 没有 import_batch_no 字段，暂不做年份/周筛选
+            }
+
+            var soaRecords = await soaQuery.ToListAsync();
+            output.amount_summary.total_soa_balance = soaRecords.Sum(x => x.soa_total_balance);
+            output.amount_summary.total_soa_overdue = soaRecords.Sum(x => x.soa_overdue_amount);
+
+            // AR 账龄金额汇总
+            var arAgingQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+            var arAgingRecords = await arAgingQuery.ToListAsync();
+            output.amount_summary.total_ar_invoice_amount = arAgingRecords.Sum(x => x.aas_invoice_amount);
+            output.amount_summary.total_ar_overdue_inv = arAgingRecords.Sum(x => x.aas_overdue_inv);
+            output.amount_summary.total_ar_local_equivalent = arAgingRecords.Sum(x => x.aas_local_equivalent);
+
+            // AR/AP 净额匹配金额汇总
+            var netArApQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+            var netArApRecords = await netArApQuery.ToListAsync();
+            output.amount_summary.total_net_ar_invoice_amount = netArApRecords.Sum(x => x.nam_ar_invoice_amount);
+            output.amount_summary.total_net_ap_invoice_amount = netArApRecords.Sum(x => x.nam_ap_invoice_amount);
+            output.amount_summary.total_net_amount = netArApRecords.Sum(x => x.nam_net_amount);
+            output.amount_summary.total_net_ar_local_amount = netArApRecords.Sum(x => x.nam_ar_local_amount);
+            output.amount_summary.total_net_ap_local_amount = netArApRecords.Sum(x => x.nam_ap_local_amount);
+            output.amount_summary.total_net_local_amount = netArApRecords.Sum(x => x.nam_net_local_amount);
+
+            return output;
         }
     }
 }
