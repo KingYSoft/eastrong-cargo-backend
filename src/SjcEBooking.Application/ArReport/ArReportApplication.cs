@@ -159,7 +159,7 @@ namespace SjcEBooking.Application.ArReport
                 query = query.Where(x => x.import_status == input.import_status);
 
             if (!string.IsNullOrWhiteSpace(input.import_batch_no))
-                query = query.Where(x => x.import_batch_no.Contains(input.import_batch_no));
+                query = query.Where(x => x.import_batch_no != null && x.import_batch_no.Contains(input.import_batch_no));
 
             var count = await query.CountAsync();
 
@@ -191,6 +191,253 @@ namespace SjcEBooking.Application.ArReport
                 .ToListAsync();
 
             return new ArImportLogQueryOutput(count, rows);
+        }
+
+        /// <summary>
+        /// 分页查询 AR_PROFILE 数据
+        /// </summary>
+        public async Task<ArProfileQueryOutput> QueryArProfile(ArProfileQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.ArProfileRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.org_detail))
+                query = query.Where(x => x.org_detail != null && x.org_detail.Contains(input.org_detail));
+
+            if (!string.IsNullOrWhiteSpace(input.arp_std_terms))
+                query = query.Where(x => x.arp_std_terms == input.arp_std_terms);
+
+            if (!string.IsNullOrWhiteSpace(input.arp_credit_approved))
+                query = query.Where(x => x.arp_credit_approved == input.arp_credit_approved);
+
+            if (!string.IsNullOrWhiteSpace(input.arp_credit_on_hold))
+                query = query.Where(x => x.arp_credit_on_hold == input.arp_credit_on_hold);
+
+            var count = await query.CountAsync();
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Skip(input.SkipCount)
+                .Take(input.MaxResultCount)
+                .Select(x => new ArProfileDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    org_detail = x.org_detail,
+                    org_header = x.org_header,
+                    arp_unloco = x.arp_unloco,
+                    arp_account_group = x.arp_account_group,
+                    arp_account_relationship = x.arp_account_relationship,
+                    arp_category = x.arp_category,
+                    arp_pay_to_override = x.arp_pay_to_override,
+                    arp_multi_currency_pay = x.arp_multi_currency_pay,
+                    arp_tax = x.arp_tax,
+                    arp_adjusted_credit_limit = x.arp_adjusted_credit_limit,
+                    arp_use_settlement_group_limit = x.arp_use_settlement_group_limit,
+                    arp_credit_approved = x.arp_credit_approved,
+                    arp_credit_on_hold = x.arp_credit_on_hold,
+                    arp_review_due = x.arp_review_due,
+                    ar_settlement_group = x.ar_settlement_group,
+                    ar_debtor_group = x.ar_debtor_group,
+                    arp_std_terms = x.arp_std_terms,
+                    arp_dsb_terms = x.arp_dsb_terms,
+                    arp_dsb_as_std_under = x.arp_dsb_as_std_under,
+                    arp_statement_pack = x.arp_statement_pack,
+                    arp_whs_inwards = x.arp_whs_inwards,
+                    arp_whs_out = x.arp_whs_out,
+                    arp_whs_calc_method = x.arp_whs_calc_method,
+                    arp_agreed_payment_method = x.arp_agreed_payment_method,
+                    is_active = x.is_active,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            return new ArProfileQueryOutput(count, rows);
+        }
+
+        /// <summary>
+        /// 分页查询 SOA_RECORD 数据
+        /// </summary>
+        public async Task<SoaRecordQueryOutput> QuerySoaRecord(SoaRecordQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.SoaRecordRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.soa_account))
+                query = query.Where(x => x.soa_account != null && x.soa_account.Contains(input.soa_account));
+
+            if (!string.IsNullOrWhiteSpace(input.soa_currency))
+                query = query.Where(x => x.soa_currency == input.soa_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.soa_status))
+                query = query.Where(x => x.soa_status == input.soa_status);
+
+            var count = await query.CountAsync();
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Skip(input.SkipCount)
+                .Take(input.MaxResultCount)
+                .Select(x => new SoaRecordDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    org_detail = x.org_detail,
+                    org_header = x.org_header,
+                    soa_account = x.soa_account,
+                    soa_currency = x.soa_currency,
+                    soa_date = x.soa_date,
+                    soa_cutoff_date = x.soa_cutoff_date,
+                    soa_std_terms = x.soa_std_terms,
+                    soa_dsb_terms = x.soa_dsb_terms,
+                    soa_total_balance = x.soa_total_balance,
+                    soa_overdue_amount = x.soa_overdue_amount,
+                    soa_page_count = x.soa_page_count,
+                    soa_bank_swift = x.soa_bank_swift,
+                    soa_bank_account = x.soa_bank_account,
+                    soa_bank_name = x.soa_bank_name,
+                    soa_bank_pay_ref = x.soa_bank_pay_ref,
+                    soa_mail_payment_address = x.soa_mail_payment_address,
+                    soa_status = x.soa_status,
+                    sys_company = x.sys_company,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            return new SoaRecordQueryOutput(count, rows);
+        }
+
+        /// <summary>
+        /// 分页查询 AR_AGING_SUMMARY 数据
+        /// </summary>
+        public async Task<ArAgingSummaryQueryOutput> QueryArAgingSummary(ArAgingSummaryQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.aas_account_code))
+                query = query.Where(x => x.aas_account_code != null && x.aas_account_code.Contains(input.aas_account_code));
+
+            if (!string.IsNullOrWhiteSpace(input.aas_invoice_currency))
+                query = query.Where(x => x.aas_invoice_currency == input.aas_invoice_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_local_currency))
+                query = query.Where(x => x.aas_local_currency == input.aas_local_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_aging_method))
+                query = query.Where(x => x.aas_aging_method == input.aas_aging_method);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_period))
+                query = query.Where(x => x.aas_period == input.aas_period);
+
+            var count = await query.CountAsync();
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Skip(input.SkipCount)
+                .Take(input.MaxResultCount)
+                .Select(x => new ArAgingSummaryDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    tth_pk = x.tth_pk,
+                    org_detail = x.org_detail,
+                    aas_account_code = x.aas_account_code,
+                    aas_invoice_currency = x.aas_invoice_currency,
+                    aas_local_currency = x.aas_local_currency,
+                    aas_exchange_rate = x.aas_exchange_rate,
+                    aas_aging_method = x.aas_aging_method,
+                    aas_period = x.aas_period,
+                    aas_invoice_amount = x.aas_invoice_amount,
+                    aas_current_inv = x.aas_current_inv,
+                    aas_1_period_inv = x.aas_1_period_inv,
+                    aas_2_period_inv = x.aas_2_period_inv,
+                    aas_3_period_inv = x.aas_3_period_inv,
+                    aas_3plus_period_inv = x.aas_3plus_period_inv,
+                    aas_not_due_inv = x.aas_not_due_inv,
+                    aas_current_local = x.aas_current_local,
+                    aas_1_period_local = x.aas_1_period_local,
+                    aas_2_period_local = x.aas_2_period_local,
+                    aas_3_period_local = x.aas_3_period_local,
+                    aas_3plus_period_local = x.aas_3plus_period_local,
+                    aas_not_due_local = x.aas_not_due_local,
+                    aas_local_equivalent = x.aas_local_equivalent,
+                    aas_overdue_inv = x.aas_overdue_inv,
+                    aas_overdue_local = x.aas_overdue_local,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            return new ArAgingSummaryQueryOutput(count, rows);
+        }
+
+        /// <summary>
+        /// 分页查询 NET_AR_AP_MATCHING 数据
+        /// </summary>
+        public async Task<NetArApMatchingQueryOutput> QueryNetArApMatching(NetArApMatchingQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+
+            if (!string.IsNullOrWhiteSpace(input.nam_ar_account))
+                query = query.Where(x => x.nam_ar_account != null && x.nam_ar_account.Contains(input.nam_ar_account));
+
+            if (!string.IsNullOrWhiteSpace(input.nam_ap_account))
+                query = query.Where(x => x.nam_ap_account != null && x.nam_ap_account.Contains(input.nam_ap_account));
+
+            if (!string.IsNullOrWhiteSpace(input.nam_currency))
+                query = query.Where(x => x.nam_currency == input.nam_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.nam_match_status))
+                query = query.Where(x => x.nam_match_status == input.nam_match_status);
+
+            if (!string.IsNullOrWhiteSpace(input.nam_job_number))
+                query = query.Where(x => x.nam_job_number != null && x.nam_job_number.Contains(input.nam_job_number));
+
+            var count = await query.CountAsync();
+
+            var rows = await query
+                .OrderByDescending(x => x.Id)
+                .Skip(input.SkipCount)
+                .Take(input.MaxResultCount)
+                .Select(x => new NetArApMatchingDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    ar_tth_pk = x.ar_tth_pk,
+                    ap_tth_pk = x.ap_tth_pk,
+                    nam_ar_account = x.nam_ar_account,
+                    nam_ap_account = x.nam_ap_account,
+                    nam_currency = x.nam_currency,
+                    nam_ar_invoice_amount = x.nam_ar_invoice_amount,
+                    nam_ap_invoice_amount = x.nam_ap_invoice_amount,
+                    nam_net_amount = x.nam_net_amount,
+                    nam_ar_exchange_rate = x.nam_ar_exchange_rate,
+                    nam_ap_exchange_rate = x.nam_ap_exchange_rate,
+                    nam_ar_local_amount = x.nam_ar_local_amount,
+                    nam_ap_local_amount = x.nam_ap_local_amount,
+                    nam_net_local_amount = x.nam_net_local_amount,
+                    nam_job_number = x.nam_job_number,
+                    nam_house = x.nam_house,
+                    nam_master = x.nam_master,
+                    nam_transport_mode = x.nam_transport_mode,
+                    nam_flight_vessel_voyage = x.nam_flight_vessel_voyage,
+                    nam_match_status = x.nam_match_status,
+                    nam_match_date = x.nam_match_date,
+                    sys_company = x.sys_company,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            return new NetArApMatchingQueryOutput(count, rows);
         }
 
         /// <summary>
@@ -629,8 +876,8 @@ namespace SjcEBooking.Application.ArReport
                 is_config_sheet = ConfigSheetNames.Contains(worksheet.Name)
             };
 
-            var maxCols = Math.Min(worksheet.Dimension?.Columns ?? 0, 70);
-            var totalRows = sheet.row_count;
+            var maxCols = Math.Min(worksheet.Dimension?.End.Column ?? 0, 70);
+            var totalRows = worksheet.Dimension?.End.Row ?? 0;
 
             // 预览前30行数据
             var maxPreviewRows = Math.Min(30, totalRows);

@@ -25,5 +25,25 @@ namespace SjcEBooking.Application.ArReport
         /// 分页查询上传历史记录
         /// </summary>
         Task<ArImportLogQueryOutput> QueryImportLog(ArImportLogQueryInput input);
+
+        /// <summary>
+        /// 分页查询 AR_PROFILE（AR账户扩展配置）数据
+        /// </summary>
+        Task<ArProfileQueryOutput> QueryArProfile(ArProfileQueryInput input);
+
+        /// <summary>
+        /// 分页查询 SOA_RECORD（对账单记录）数据
+        /// </summary>
+        Task<SoaRecordQueryOutput> QuerySoaRecord(SoaRecordQueryInput input);
+
+        /// <summary>
+        /// 分页查询 AR_AGING_SUMMARY（AR账龄汇总）数据
+        /// </summary>
+        Task<ArAgingSummaryQueryOutput> QueryArAgingSummary(ArAgingSummaryQueryInput input);
+
+        /// <summary>
+        /// 分页查询 NET_AR_AP_MATCHING（AR/AP净额匹配）数据
+        /// </summary>
+        Task<NetArApMatchingQueryOutput> QueryNetArApMatching(NetArApMatchingQueryInput input);
     }
 }

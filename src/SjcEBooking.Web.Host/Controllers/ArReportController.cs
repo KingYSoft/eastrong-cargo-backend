@@ -105,5 +105,65 @@ namespace SjcEBooking.Web.Host.Controllers
                 Data = result
             };
         }
+
+        /// <summary>
+        /// 分页查询 AR_PROFILE（AR账户扩展配置）数据
+        /// </summary>
+        [HttpGet]
+        [Route("ar-profile")]
+        public async Task<JsonResponse<ArProfileQueryOutput>> QueryArProfile(
+            [FromQuery] ArProfileQueryInput input)
+        {
+            var result = await _arReportApplication.QueryArProfile(input);
+            return new JsonResponse<ArProfileQueryOutput>
+            {
+                Data = result
+            };
+        }
+
+        /// <summary>
+        /// 分页查询 SOA_RECORD（对账单记录）数据
+        /// </summary>
+        [HttpGet]
+        [Route("soa-record")]
+        public async Task<JsonResponse<SoaRecordQueryOutput>> QuerySoaRecord(
+            [FromQuery] SoaRecordQueryInput input)
+        {
+            var result = await _arReportApplication.QuerySoaRecord(input);
+            return new JsonResponse<SoaRecordQueryOutput>
+            {
+                Data = result
+            };
+        }
+
+        /// <summary>
+        /// 分页查询 AR_AGING_SUMMARY（AR账龄汇总）数据
+        /// </summary>
+        [HttpGet]
+        [Route("ar-aging-summary")]
+        public async Task<JsonResponse<ArAgingSummaryQueryOutput>> QueryArAgingSummary(
+            [FromQuery] ArAgingSummaryQueryInput input)
+        {
+            var result = await _arReportApplication.QueryArAgingSummary(input);
+            return new JsonResponse<ArAgingSummaryQueryOutput>
+            {
+                Data = result
+            };
+        }
+
+        /// <summary>
+        /// 分页查询 NET_AR_AP_MATCHING（AR/AP净额匹配）数据
+        /// </summary>
+        [HttpGet]
+        [Route("net-ar-ap-matching")]
+        public async Task<JsonResponse<NetArApMatchingQueryOutput>> QueryNetArApMatching(
+            [FromQuery] NetArApMatchingQueryInput input)
+        {
+            var result = await _arReportApplication.QueryNetArApMatching(input);
+            return new JsonResponse<NetArApMatchingQueryOutput>
+            {
+                Data = result
+            };
+        }
     }
 }

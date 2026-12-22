@@ -252,4 +252,194 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string create_user { get; set; }
         public DateTime CreationTime { get; set; }
     }
+
+    // ========== AR_PROFILE 分页查询 ==========
+
+    public class ArProfileQueryInput : QueryPageInput
+    {
+        public string org_detail { get; set; }
+        public string arp_std_terms { get; set; }
+        public string arp_credit_approved { get; set; }
+        public string arp_credit_on_hold { get; set; }
+    }
+
+    public class ArProfileQueryOutput : PagedResultDto<ArProfileDto>
+    {
+        public ArProfileQueryOutput() { }
+        public ArProfileQueryOutput(int totalCount, IReadOnlyList<ArProfileDto> items)
+            : base(totalCount, items) { }
+    }
+
+    public class ArProfileDto
+    {
+        public long Id { get; set; }
+        public string pk { get; set; }
+        public string org_detail { get; set; }
+        public string org_header { get; set; }
+        public string arp_unloco { get; set; }
+        public string arp_account_group { get; set; }
+        public string arp_account_relationship { get; set; }
+        public string arp_category { get; set; }
+        public string arp_pay_to_override { get; set; }
+        public string arp_multi_currency_pay { get; set; }
+        public string arp_tax { get; set; }
+        public decimal? arp_adjusted_credit_limit { get; set; }
+        public string arp_use_settlement_group_limit { get; set; }
+        public string arp_credit_approved { get; set; }
+        public string arp_credit_on_hold { get; set; }
+        public string arp_review_due { get; set; }
+        public string ar_settlement_group { get; set; }
+        public string ar_debtor_group { get; set; }
+        public string arp_std_terms { get; set; }
+        public string arp_dsb_terms { get; set; }
+        public string arp_dsb_as_std_under { get; set; }
+        public string arp_statement_pack { get; set; }
+        public string arp_whs_inwards { get; set; }
+        public string arp_whs_out { get; set; }
+        public string arp_whs_calc_method { get; set; }
+        public string arp_agreed_payment_method { get; set; }
+        public int is_active { get; set; }
+        public string create_user { get; set; }
+        public DateTime CreationTime { get; set; }
+    }
+
+    // ========== SOA_RECORD 分页查询 ==========
+
+    public class SoaRecordQueryInput : QueryPageInput
+    {
+        public string soa_account { get; set; }
+        public string soa_currency { get; set; }
+        public string soa_status { get; set; }
+    }
+
+    public class SoaRecordQueryOutput : PagedResultDto<SoaRecordDto>
+    {
+        public SoaRecordQueryOutput() { }
+        public SoaRecordQueryOutput(int totalCount, IReadOnlyList<SoaRecordDto> items)
+            : base(totalCount, items) { }
+    }
+
+    public class SoaRecordDto
+    {
+        public long Id { get; set; }
+        public string pk { get; set; }
+        public string org_detail { get; set; }
+        public string org_header { get; set; }
+        public string soa_account { get; set; }
+        public string soa_currency { get; set; }
+        public string soa_date { get; set; }
+        public string soa_cutoff_date { get; set; }
+        public string soa_std_terms { get; set; }
+        public string soa_dsb_terms { get; set; }
+        public decimal? soa_total_balance { get; set; }
+        public decimal? soa_overdue_amount { get; set; }
+        public int soa_page_count { get; set; }
+        public string soa_bank_swift { get; set; }
+        public string soa_bank_account { get; set; }
+        public string soa_bank_name { get; set; }
+        public string soa_bank_pay_ref { get; set; }
+        public string soa_mail_payment_address { get; set; }
+        public string soa_status { get; set; }
+        public string sys_company { get; set; }
+        public string create_user { get; set; }
+        public DateTime CreationTime { get; set; }
+    }
+
+    // ========== AR_AGING_SUMMARY 分页查询 ==========
+
+    public class ArAgingSummaryQueryInput : QueryPageInput
+    {
+        public string aas_account_code { get; set; }
+        public string aas_invoice_currency { get; set; }
+        public string aas_local_currency { get; set; }
+        public string aas_aging_method { get; set; }
+        public string aas_period { get; set; }
+    }
+
+    public class ArAgingSummaryQueryOutput : PagedResultDto<ArAgingSummaryDto>
+    {
+        public ArAgingSummaryQueryOutput() { }
+        public ArAgingSummaryQueryOutput(int totalCount, IReadOnlyList<ArAgingSummaryDto> items)
+            : base(totalCount, items) { }
+    }
+
+    public class ArAgingSummaryDto
+    {
+        public long Id { get; set; }
+        public string pk { get; set; }
+        public string tth_pk { get; set; }
+        public string org_detail { get; set; }
+        public string aas_account_code { get; set; }
+        public string aas_invoice_currency { get; set; }
+        public string aas_local_currency { get; set; }
+        public decimal? aas_exchange_rate { get; set; }
+        public string aas_aging_method { get; set; }
+        public string aas_period { get; set; }
+        public decimal? aas_invoice_amount { get; set; }
+        public decimal? aas_current_inv { get; set; }
+        public decimal? aas_1_period_inv { get; set; }
+        public decimal? aas_2_period_inv { get; set; }
+        public decimal? aas_3_period_inv { get; set; }
+        public decimal? aas_3plus_period_inv { get; set; }
+        public decimal? aas_not_due_inv { get; set; }
+        public decimal? aas_current_local { get; set; }
+        public decimal? aas_1_period_local { get; set; }
+        public decimal? aas_2_period_local { get; set; }
+        public decimal? aas_3_period_local { get; set; }
+        public decimal? aas_3plus_period_local { get; set; }
+        public decimal? aas_not_due_local { get; set; }
+        public decimal? aas_local_equivalent { get; set; }
+        public decimal? aas_overdue_inv { get; set; }
+        public decimal? aas_overdue_local { get; set; }
+        public string create_user { get; set; }
+        public DateTime CreationTime { get; set; }
+    }
+
+    // ========== NET_AR_AP_MATCHING 分页查询 ==========
+
+    public class NetArApMatchingQueryInput : QueryPageInput
+    {
+        public string nam_ar_account { get; set; }
+        public string nam_ap_account { get; set; }
+        public string nam_currency { get; set; }
+        public string nam_match_status { get; set; }
+        public string nam_job_number { get; set; }
+    }
+
+    public class NetArApMatchingQueryOutput : PagedResultDto<NetArApMatchingDto>
+    {
+        public NetArApMatchingQueryOutput() { }
+        public NetArApMatchingQueryOutput(int totalCount, IReadOnlyList<NetArApMatchingDto> items)
+            : base(totalCount, items) { }
+    }
+
+    public class NetArApMatchingDto
+    {
+        public long Id { get; set; }
+        public string pk { get; set; }
+        public string ar_tth_pk { get; set; }
+        public string ap_tth_pk { get; set; }
+        public string nam_ar_account { get; set; }
+        public string nam_ap_account { get; set; }
+        public string nam_currency { get; set; }
+        public decimal? nam_ar_invoice_amount { get; set; }
+        public decimal? nam_ap_invoice_amount { get; set; }
+        public decimal? nam_net_amount { get; set; }
+        public decimal? nam_ar_exchange_rate { get; set; }
+        public decimal? nam_ap_exchange_rate { get; set; }
+        public decimal? nam_ar_local_amount { get; set; }
+        public decimal? nam_ap_local_amount { get; set; }
+        public decimal? nam_net_local_amount { get; set; }
+        public string nam_job_number { get; set; }
+        public string nam_house { get; set; }
+        public string nam_master { get; set; }
+        public string nam_transport_mode { get; set; }
+        public string nam_flight_vessel_voyage { get; set; }
+        public string nam_match_status { get; set; }
+        public string nam_match_date { get; set; }
+        public string sys_company { get; set; }
+        public string create_user { get; set; }
+        public DateTime CreationTime { get; set; }
+    }
+
 }
