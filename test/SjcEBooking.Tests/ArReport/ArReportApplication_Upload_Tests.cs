@@ -236,7 +236,7 @@ namespace SjcEBooking.Tests.ArReport
                 new ArReportFileInput { file_name = "test.xlsx", file_content = Array.Empty<byte>() }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(1);
             result.unrecognized_files.ShouldBe(1);
@@ -257,7 +257,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(1);
             result.results[0].is_recognized.ShouldBeTrue();
@@ -278,7 +278,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(1);
             result.results[0].is_recognized.ShouldBeTrue();
@@ -299,7 +299,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(1);
             result.results[0].is_recognized.ShouldBeTrue();
@@ -320,7 +320,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(1);
             result.results[0].is_recognized.ShouldBeTrue();
@@ -346,7 +346,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(1);
             result.results[0].is_recognized.ShouldBeFalse();
@@ -373,7 +373,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.has_duplicate.ShouldBeTrue();
             result.duplicate_message.ShouldContain("main_details");
@@ -394,7 +394,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 5);
+            var result = await app.UploadAndRecognize(files, null, 2026, 5);
 
             result.import_year.ShouldBe(2026);
             result.import_week.ShouldBe(5);
@@ -414,7 +414,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.week_start_date.ShouldBe(new DateTime(2025, 12, 29));
             result.week_end_date.ShouldBe(new DateTime(2026, 1, 4));
@@ -448,7 +448,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             result.total_files.ShouldBe(4);
             result.recognized_files.ShouldBe(4);
@@ -469,7 +469,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var summary = result.results[0].summary;
             summary.ShouldNotBeNull();
@@ -491,7 +491,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var summary = result.results[0].summary;
             summary.ShouldNotBeNull();
@@ -515,7 +515,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var summary = result.results[0].summary;
             summary.ShouldNotBeNull();
@@ -536,7 +536,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var summary = result.results[0].summary;
             summary.ShouldNotBeNull();
@@ -556,7 +556,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 10);
+            var result = await app.UploadAndRecognize(files, null, 2026, 10);
 
             result.import_batch_no.ShouldStartWith("AR-2026-W10-");
         }
@@ -574,7 +574,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var sheets = result.results[0].sheets;
             sheets.ShouldNotBeEmpty();
@@ -596,7 +596,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var dataSheet = result.results[0].sheets
                 .FirstOrDefault(s => !s.is_config_sheet && s.sheet_name == "Main Details");
@@ -621,7 +621,7 @@ namespace SjcEBooking.Tests.ArReport
                 }
             };
 
-            var result = await app.UploadAndRecognize(files, 2026, 1);
+            var result = await app.UploadAndRecognize(files, null, 2026, 1);
 
             var dataSheet = result.results[0].sheets
                 .FirstOrDefault(s => !s.is_config_sheet && s.sheet_name == "Main Details");

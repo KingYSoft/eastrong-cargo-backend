@@ -34,7 +34,8 @@ namespace SjcEBooking.Web.Host.Controllers
         ///   - Statement of Account.xlsx → soa_record
         ///   - Outstanding AR in Invoice Currency.xlsx → ar_aging_summary
         ///   - Net AR&AP Outstanding Transactions.xlsx → net_ar_ap_matching
-        /// import_year/import_week 不传时自动计算当前ISO周
+        /// 周期参数优先级: week字符串 > import_year/import_week > 自动计算当前ISO周
+        /// week 参数格式: "Week 51 (Dec 14 – Dec 20)"
         /// </summary>
         [HttpPost]
         [Route("upload")]
@@ -42,6 +43,7 @@ namespace SjcEBooking.Web.Host.Controllers
         [RequestSizeLimit(50 * 1024 * 1024)]
         public async Task<JsonResponse<ArReportUploadOutput>> Upload(
             List<IFormFile> files,
+            string week,
             int? import_year,
             int? import_week,
             CancellationToken cancellationToken)
@@ -82,7 +84,7 @@ namespace SjcEBooking.Web.Host.Controllers
             }
 
             var result = await _arReportApplication.UploadAndRecognize(
-                fileInputs, week);
+                fileInputs, week, import_year, import_week);
 
             return new JsonResponse<ArReportUploadOutput>
             {
