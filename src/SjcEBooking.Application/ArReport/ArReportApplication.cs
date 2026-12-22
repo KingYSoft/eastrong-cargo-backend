@@ -1185,6 +1185,23 @@ namespace SjcEBooking.Application.ArReport
             var detailRows = (mainDetailsRows ?? 0) + (statementRows ?? 0) +
                              (outstandingArRows ?? 0) + (netArApRows ?? 0);
 
+            // 0. 周期去重：如果当前周期已上传过，删除旧的 AR_IMPORT_LOG 记录
+            var existingLogs = await _repositoryService.ArImportLogRepository
+                .GetAllReadonly()
+                .Where(x => x.import_year == output.import_year &&
+                            x.import_week == output.import_week &&
+                            x.is_active == 1)
+                .ToListAsync();
+
+            if (existingLogs.Count > 0)
+            {
+                foreach (var oldLog in existingLogs)
+                {
+                    oldLog.is_active = 0;
+                    await _repositoryService.ArImportLogRepository.UpdateAsync(oldLog);
+                }
+            }
+
             // 1. 按报表类型保存数据到对应目标表
             foreach (var result in recognizedResults)
             {
