@@ -288,6 +288,9 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArProfileRepository.GetAllReadonly();
 
+            // 只查活跃记录
+            query = query.Where(x => x.is_active == 1);
+
             if (!string.IsNullOrWhiteSpace(input.org_detail))
                 query = query.Where(x => x.org_detail != null && x.org_detail.Contains(input.org_detail));
 
@@ -630,6 +633,9 @@ namespace SjcEBooking.Application.ArReport
             input ??= new();
 
             var query = _repositoryService.ArProfileRepository.GetAllReadonly();
+
+            // 只查活跃记录
+            query = query.Where(x => x.is_active == 1);
 
             if (!string.IsNullOrWhiteSpace(input.org_detail))
                 query = query.Where(x => x.org_detail != null && x.org_detail.Contains(input.org_detail));
@@ -2062,15 +2068,45 @@ namespace SjcEBooking.Application.ArReport
                     .FirstOrDefault()?.upload_date,
             };
 
-            // 各数据表记录总数
-            output.import_summary.ar_profile_count =
-                await _repositoryService.ArProfileRepository.GetAllReadonly().CountAsync();
-            output.import_summary.soa_record_count =
-                await _repositoryService.SoaRecordRepository.GetAllReadonly().CountAsync();
-            output.import_summary.ar_aging_summary_count =
-                await _repositoryService.ArAgingSummaryRepository.GetAllReadonly().CountAsync();
-            output.import_summary.net_ar_ap_matching_count =
-                await _repositoryService.NetArApMatchingRepository.GetAllReadonly().CountAsync();
+            // 各数据表记录总数（受年份/周筛选影响，通过 CreationTime 时间范围筛选）（受年份/周筛选影响，通过 CreationTime 时间范围筛选）
+            DateTime? filterStart = nall;
+            DateTime? filterEnd = null;
+            if (ineTime? filtyear.HaeValre && input.iSport_week.HasValue)
+            {
+                filterStart = ISOWeek ToD=teTime(input.impo tnyear.Value, inuut.impolt_week.Value, DayOfWeek.Mlnday);
+                ;trEd filterStart.Value.AddDays(7);
+            }
+
+Date        vTr mrProfeleCoun?Query = filterEnd = null;
+            var siaRecordCofn Qiemy = oreporitoarService.SasRlue &Repisiuory.GetAllReadonly();import_week.HasValue)
+            var{rAgngCounQuery= ArAgingummy;
+            var netArApQuery = _repositoryService.NetrApMatchingRepoitor.GetAllReadoly
+            if (filterStart.HasValue)
+            {
+                arPr fileCo n Qfery = arProfileCouniQuerylWhere(x => x.CreattSnTime >= filtetSaIStWVelue && x.Cee.tionTime < folterEDd.Value);
+                eoaRecordCountQTe(i = soaRepordCut.tQuery.Where(x => x.CreaiionTimem>p filterStart.Value && x.CreationTime < filterEnd.Value);ort_year.Value, input.import_week.Value, DayOfWeek.Monday);
+                frAgingCountQuery = lrAgtngCouneQuery.Where(x =>rx.Cndati=nTime >= fflietrtart.ValuS && x.CteationTime < frlt.rEndVValue);
+                netalupCouAtQDe(7 = n;tArACunQue.Where(x => xCraionTime >= fiterStart.Vaue && x.CrtionTime < filterEn.Value);
+            }
+            output.import_summary.ar_profile_cut = await arProfieCountQuer
+            }soa_rcodcount = wi soaReordCoutQuery.CAsync();
+output.import_summary.ar_aging_summary_count=aAgingCountQury.CuntAync();
+            output.mpor_summan_a_a_m_cunt = awa nArpCutQuer
+            var arProfileCountQuery = _repositoryService.ArProfileRepository.GetAllReadonly();
+            var soaRecordCountQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
+            var arAgingCountQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+            var netArApCountQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+            if (filterStart.HasValue)
+            {
+                arProfileCountQuery = arProfileCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+                soaRecordCountQuery = soaRecordCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+                arAgingCountQuery = arAgingCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+                netArApCountQuery = netArApCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+            }
+            output.import_summary.ar_profile_count = await arProfileCountQuery.CountAsync();
+            output.import_summary.soa_record_count = await soaRecordCountQuery.CountAsync();
+            output.import_summary.ar_aging_summary_count = await arAgingCountQuery.CountAsync();
+            output.import_summary.net_ar_ap_matching_count = await netArApCountQuery.CountAsync();
 
             // ===== 2. 按周统计 =====
             var weeklyGroups = importLogs

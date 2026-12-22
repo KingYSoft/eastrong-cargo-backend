@@ -261,6 +261,8 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string arp_std_terms { get; set; }
         public string arp_credit_approved { get; set; }
         public string arp_credit_on_hold { get; set; }
+        public int? import_year { get; set; }
+        public int? import_week { get; set; }
     }
 
     public class ArProfileQueryOutput : PagedResultDto<ArProfileDto>
@@ -310,6 +312,10 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string soa_account { get; set; }
         public string soa_currency { get; set; }
         public string soa_status { get; set; }
+        public int? import_year { get; set; }
+        public int? import_week { get; set; }
+        public int? import_year { get; set; }
+        public int? import_week { get; set; }
     }
 
     public class SoaRecordQueryOutput : PagedResultDto<SoaRecordDto>
@@ -354,6 +360,8 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string aas_local_currency { get; set; }
         public string aas_aging_method { get; set; }
         public string aas_period { get; set; }
+        public int? import_year { get; set; }
+        public int? import_week { get; set; }
     }
 
     public class ArAgingSummaryQueryOutput : PagedResultDto<ArAgingSummaryDto>
@@ -404,6 +412,8 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string nam_currency { get; set; }
         public string nam_match_status { get; set; }
         public string nam_job_number { get; set; }
+        public int? import_year { get; set; }
+        public int? import_week { get; set; }
     }
 
     public class NetArApMatchingQueryOutput : PagedResultDto<NetArApMatchingDto>
