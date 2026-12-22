@@ -1355,30 +1355,98 @@ namespace SjcEBooking.Application.ArReport
                 return;
 
             var summary = result.summary;
-            var termsCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Std. Terms", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                     h.Value.IndexOf("Terms", StringComparison.OrdinalIgnoreCase) >= 0);
-            var accountCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            // 定位各列
+            var orgCol = FindCol(dataSheet, "Organization");
+            var unlocoCol = FindCol(dataSheet, "UNLOCO");
+            var acctGrpCol = FindCol(dataSheet, "Acct. Grp.");
+            var acctRelCol = FindCol(dataSheet, "Acct. Rel.");
+            var catCol = FindCol(dataSheet, "Cat.");
+            var payToOverrideCol = FindCol(dataSheet, "Pay To Override");
+            var taxCol = FindCol(dataSheet, "Tax");
+            var multiCurPayCol = FindCol(dataSheet, "Multi Cur. Pay");
+            var adjustedCreditLimitCol = FindCol(dataSheet, "Adjusted Credit Limit");
+            var settlementGrpLimitCol = FindCol(dataSheet, "Settlement Grp. Limit");
+            var creditApproveCol = FindCol(dataSheet, "Credit Approve");
+            var creditOnHoldCol = FindCol(dataSheet, "Credit on Hold");
+            var reviewDueCol = FindCol(dataSheet, "Review Due");
+            var settlementGroupCol = FindCol(dataSheet, "Settlement Group");
+            var stdTermsCol = FindCol(dataSheet, "Std. Terms");
+            var dsbAsStdUnderCol = FindCol(dataSheet, "DSB as STD Under");
+            var dsbTermCol = FindCol(dataSheet, "DSB Term");
+            var statementPackCol = FindCol(dataSheet, "Statement Pack");
+            var whsInwardsCol = FindCol(dataSheet, "WHS Inwards");
+            var whsOutCol = FindCol(dataSheet, "WHS Out");
+            var whsCalcMethodCol = FindCol(dataSheet, "WHS Calc. Method");
 
             foreach (var row in dataSheet.full_data)
             {
+                // 跳过 AUTOHEIGHTMODE 等非数据行
+                if (IsNonDataRow(row))
+                    continue;
+
                 var entity = new AR_PROFILE
                 {
                     pk = Guid.NewGuid().ToString(),
                     org_header = orgHeaderPk,
-                    arp_std_terms = termsCol.Key > 0
-                        ? row.GetValueOrDefault($"col_{termsCol.Key}")?.ToString()
-                        : summary?.std_terms,
+                    org_detail = GetColValue(row, orgCol),
+                    arp_unloco = GetColValue(row, unlocoCol),
+                    arp_account_group = GetColValue(row, acctGrpCol),
+                    arp_account_relationship = GetColValue(row, acctRelCol),
+                    arp_category = GetColValue(row, catCol),
+                    arp_pay_to_override = GetColValue(row, payToOverrideCol),
+                    arp_tax = GetColValue(row, taxCol),
+                    arp_multi_currency_pay = GetColValue(row, multiCurPayCol),
+                    arp_adjusted_credit_limit = ParseDecimal(GetColValue(row, adjustedCreditLimitCol)),
+                    arp_use_settlement_group_limit = GetColValue(row, settlementGrpLimitCol),
+                    arp_credit_approved = GetColValue(row, creditApproveCol),
+                    arp_credit_on_hold = GetColValue(row, creditOnHoldCol),
+                    arp_review_due = GetColValue(row, reviewDueCol),
+                    ar_settlement_group = GetColValue(row, settlementGroupCol),
+                    arp_std_terms = GetColValue(row, stdTermsCol) ?? summary?.std_terms,
+                    arp_dsb_as_std_under = GetColValue(row, dsbAsStdUnderCol),
+                    arp_dsb_terms = GetColValue(row, dsbTermCol),
+                    arp_statement_pack = GetColValue(row, statementPackCol),
+                    arp_whs_inwards = GetColValue(row, whsInwardsCol),
+                    arp_whs_out = GetColValue(row, whsOutCol),
+                    arp_whs_calc_method = GetColValue(row, whsCalcMethodCol),
                     is_active = 1,
                     create_user = operatorName,
                 };
+            foreach (var row in dataSheet.full_data)
+            {
+                // 跳过 AUTOHEIGHTMODE 等非数据行
+                if (IsNonDataRow(row))
+                    continue;
 
-                if (accountCol.Key > 0)
+                var entity = new AR_PROFILE
                 {
-                    var accountCode = row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString();
-                    entity.org_detail = accountCode;
-                }
+                    pk = Guid.NewGuid().ToString(),
+                    org_header = orgHeaderPk,
+                    org_detail = GetColValue(row, orgCol),
+                    arp_unloco = GetColValue(row, unlocoCol),
+                    arp_account_group = GetColValue(row, acctGrpCol),
+                    arp_account_relationship = GetColValue(row, acctRelCol),
+                    arp_category = GetColValue(row, catCol),
+                    arp_pay_to_override = GetColValue(row, payToOverrideCol),
+                    arp_tax = GetColValue(row, taxCol),
+                    arp_multi_currency_pay = GetColValue(row, multiCurPayCol),
+                    arp_adjusted_credit_limit = ParseDecimal(GetColValue(row, adjustedCreditLimitCol)),
+                    arp_use_settlement_group_limit = GetColValue(row, settlementGrpLimitCol),
+                    arp_credit_approved = GetColValue(row, creditApproveCol),
+                    arp_credit_on_hold = GetColValue(row, creditOnHoldCol),
+                    arp_review_due = GetColValue(row, reviewDueCol),
+                    ar_settlement_group = GetColValue(row, settlementGroupCol),
+                    arp_std_terms = GetColValue(row, stdTermsCol) ?? summary?.std_terms,
+                    arp_dsb_as_std_under = GetColValue(row, dsbAsStdUnderCol),
+                    arp_dsb_terms = GetColValue(row, dsbTermCol),
+                    arp_statement_pack = GetColValue(row, statementPackCol),
+                    arp_whs_inwards = GetColValue(row, whsInwardsCol),
+                    arp_whs_out = GetColValue(row, whsOutCol),
+                    arp_whs_calc_method = GetColValue(row, whsCalcMethodCol),
+                    is_active = 1,
+                    create_user = operatorName,
+                };
 
                 await _repositoryService.ArProfileRepository.InsertAsync(entity);
             }
@@ -1399,19 +1467,61 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
+            // 从列头定位日期和金额列
+            var dateCol = FindCol(dataSheet, "DATE");
+            var dueDateCol = FindCol(dataSheet, "DUE DATE");
+            var invAmtCol = FindCol(dataSheet, "INV. AMT");
+            var balanceCol = FindCol(dataSheet, "BALANCE");
+            var totalCol = FindCol(dataSheet, "TOTAL");
+
+            // 从数据行提取 soa_date（第一条数据行的 DATE 列）
+            string soaDate = null;
+            string soaCutoffDate = null;
+            decimal? soaOverdueAmount = null;
+            decimal? soaTotalBalanceFromData = null;
+
+            foreach (var row in dataSheet.full_data)
+            {
+                if (IsNonDataRow(row))
+                    continue;
+
+                if (string.IsNullOrEmpty(soaDate))
+                    soaDate = GetColValue(row, dateCol);
+
+                if (string.IsNullOrEmpty(soaCutoffDate))
+                    soaCutoffDate = GetColValue(row, dueDateCol);
+
+                // 累计 INV. AMT 作为 overdue_amount（负值合计的绝对值）
+                var invAmt = ParseDecimal(GetColValue(row, invAmtCol));
+                if (invAmt.HasValue)
+                    soaOverdueAmount = (soaOverdueAmount ?? 0) + Math.Abs(invAmt.Value);
+
+                // 取最后一行的 BALANCE 或 TOTAL 作为 total_balance
+                var balanceVal = ParseDecimal(GetColValue(row, balanceCol));
+                var totalVal = ParseDecimal(GetColValue(row, totalCol));
+                if (totalVal.HasValue)
+                    soaTotalBalanceFromData = totalVal;
+                else if (balanceVal.HasValue)
+                    soaTotalBalanceFromData = balanceVal;
+            }
+
             var soaRecord = new SOA_RECORD
             {
                 pk = Guid.NewGuid().ToString(),
                 org_header = orgHeaderPk,
+                org_detail = summary?.account_code,
                 soa_account = summary?.account_code,
                 soa_currency = summary?.currency,
+                soa_date = soaDate,
+                soa_cutoff_date = soaCutoffDate,
                 soa_std_terms = summary?.std_terms,
-                soa_total_balance = ParseDecimal(summary?.total_balance),
-                soa_overdue_amount = ParseDecimal(summary?.overdue_amount),
+                soa_total_balance = ParseDecimal(summary?.total_balance) ?? soaTotalBalanceFromData,
+                soa_overdue_amount = ParseDecimal(summary?.overdue_amount) ?? soaOverdueAmount,
                 soa_bank_swift = summary?.bank_swift,
                 soa_bank_account = summary?.bank_account,
                 soa_bank_name = summary?.bank_name,
                 soa_bank_pay_ref = summary?.pay_ref,
+                soa_mail_payment_address = summary?.bank_name,
                 soa_status = "imported",
                 sys_company = orgHeaderPk,
                 create_user = operatorName,
@@ -1557,6 +1667,36 @@ namespace SjcEBooking.Application.ArReport
             if (decimal.TryParse(cleaned, out var result))
                 return result;
             return null;
+        }
+
+        /// <summary>
+        /// 在 column_headers 中查找包含指定关键词的列
+        /// </summary>
+        private static KeyValuePair<int, string> FindCol(ArReportSheetOutput sheet, string keyword)
+        {
+            return sheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        /// <summary>
+        /// 从数据行中提取指定列的值
+        /// </summary>
+        private static string GetColValue(Dictionary<string, object> row, KeyValuePair<int, string> col)
+        {
+            return col.Key > 0
+                ? row.GetValueOrDefault($"col_{col.Key}")?.ToString()?.Trim()
+                : null;
+        }
+
+        /// <summary>
+        /// 判断是否为非数据行（AUTOHEIGHTMODE、配置行等）
+        /// </summary>
+        private static bool IsNonDataRow(Dictionary<string, object> row)
+        {
+            var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+            return allValues.IndexOf("AUTOHEIGHTMODE", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   allValues.IndexOf("PageStyle", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   allValues.IndexOf("DataContext", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
 
