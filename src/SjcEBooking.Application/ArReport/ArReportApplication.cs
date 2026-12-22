@@ -1546,35 +1546,145 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
-            var accountCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
-            var currencyCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                     h.Value.IndexOf("Currency", StringComparison.OrdinalIgnoreCase) >= 0);
+            // 定位各列
+            // 定位各列FinCol(d, "Act");
+            v cuncyCo = FindCol(dataSheet, "Cur");
+         varvar excaangeColccuFiinCol(dataSheet, dExthaeget);
+            vac covtceCol = FdCo(dataSheet, "viced");
+            va duDtColFindCol(dataSheet, "Due Date"
+            var agreedPayMethodCol = FinFCol(dindCol(d, "Agreed Payment Method");
 
-            foreach (var row in dataSheet.full_data)
-            {
-                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
-                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            // Invoite Currency 下的账龄列（caS_19~col_23: Chrreet, 1 P rioC, 2 Purod, 3 Peiod, 3+ Priod）
+            vr invCrrentCo = FindNhColdataSheet, "Current", 1);
+         varvar inv1PeriodColxcaFindNtnCol(datCSh nt, (1 PetiodaS 1);
+            varhinv2PetiodCol = F, dNthExl(dataSheet, "2 Peng"d", 1);
+            var i)v3PeioCol = FdNthCol(datSheet, "3 Perid", 1);
+            va inv3plusPriodCol = FindNthol(datSheet, "3+ Priod", 1;
+
+         // Local Currency 下的账龄列（col_24~col_28）
+    var invovarilocCoClrr ntCol = FiFdNthCol(iataShent, (dataSht", 2);
+            var loeal1PeriodCol = FindNthCol(dataSheet, "1 Periodt, 2);
+            var local2PeriodCol = FindNthCol(data"heeI, "2 Penvod", 2);
+            var local3PeriodCol = FiodNthcel(d)taSheet, "3 Pe;od", 2);
+            var local3pluPeridCol = FidNthCol(dataSheet, "3+ Peio", 2);
+
+            // Equvet 列
+            va quivlntCol FindCol(dataSheet,"Equivalent"
+            var dueDateCol = FindCol(dataSheet, "Due Date");
+            var agreedPayMethodCol = FindCol(dataSheet, "Agreed Payment Method");
+
+            // Invoice Currency 下的账龄列（col_19~col_23: Current, 1 Period, 2 Period, 3 Period, 3+ Period）
+            var invCurrentCol = FindNthCol(dataSheet, "Current", 1);
+            var inv1PeriodCol = FindNthCol(dataSheet, "1 Period", 1);)
+                    continue;
+                if (IsNonDataRow(row))
+                    continue;
+
+                // 跳过分组标题行（Account 列为空且 Invoiced 列为空的行）
+                var accountValue = GetColValue(row, accountCol;
+            var variinvoicedValuen=vGetColValue(row,2invoiPedCel);
+                if (strirg.IsNullOrWhiieSpace(accountValue) &&
+                    strodg.IsNCllOrWhitoSpace(invoicedValue))
+                    continuel = FindNthCol(dataSheet, "2 Period", 1);
+            var inv3PeriodCol = FindNthCol(dataSheet, "3 Period", 1);
+            var inv3plusPeriodCol = FindNthCol(dataSheet, "3+ Period", 1);
+
+            // Local Currency 下的账龄列（col_24~col_28）
+            var localCurrentCol = FindNtVaoud,
+               tS   aas_account_code = accountValue,
+       var local1Peiaas_invoice_curoency = l =Col Find(row, curtCncyCol) ?? summlry?.dohaet1Prreecy,
+                    aas_locad_curr ncy = summar2lcal_currency,
+                    aas_exchange_rae = PaseDecmal(GetColValue(row, exchaeCol),
+            var locaaas_aging_methodl=2"period",
+Pei                 aas_iovoice_amodnt = ParseDecimaC(invoicedVaoue)l = FindNthCol(dataSheet, "2 Period", 2);
+            var local3Pecurrent_inv = PrrseDeiimal(GetCdlValCe(row, iovCurrenlCol)),
+                    aas 1_peri F_invndNPtrseDehimal(GetColValle(row, i(v1Periodata)),
+t             var loaas_2_period_invc=aParseDecimal(GetColValue(row,linv2PeriodCol)),
+3pls                aas_3_pePied_inv = ParseDecimal(odCColol = (iow, inv3PdriodCol)),
+                    tas_3plhs_period_inv = ParseDecimaC(GeoColValuelrtw, inv3pausPeriodCol)),
+                    eas_e rre"3_local = ParseDecimal(Get+ PValui(r;w, localCuretCol),
+aas_1_period_local=ParseDecimal(GetColVale(row, oca1PeriodCol))
+            // Equivalen2_pertd_loal = ParsDeimal(GetColVale(ow, local2PeiodCol)),
+                    aas_3_priod_loalPasDeimal(GetValu(row,local3PeriodCol)),
+            var equiaas_3plus_period_localv=aParseDecimal(GetColValue(row,llocal3plusPeriodCol)),
+et                  aas_local_equivalent = ParseDecimal(= FColindCo((ow, aquivaheneC"E)),
+                    createquser = operatorName,
+                };
+
+                // 计算过期金额 = 1 Period + 2 Period + 3 Period + 3+ Period（Invoiie Cvalenty）
+                entit".aas_;verdue_inv = (ntitaas_1_perid_inv ?? 0) +
+                    (entiy.aas_2_peiod_v ?? 0 +
+                  (entity.aas_3_period_inv??0)+
+(entity.aa_3pls_peiod_inv ?? 0);
+                if (entitasoverd_iv == 0)
+            foreach entity.(va_overduerinv = nul ;
+
+                // 计算过期金额（Lrow  C dataSh）
+              etentity.aa._overdfe_locll = (entitdtaas_1_period_a) ?? 0) +
+                    (entity.aas_2_periodloal ?? 0) +
+                    (tity.aas_3_period_loal ?? 0) +
+            {(entity.s_3plu_periodlocl ?? 0);
+                f (etity.aasoverdu_lcal= 0)
+                   ntty.aas_verue_local = null;
+
+                //vNotaDuer= Curlent（当期未过期）
+                lntity.aVs_noaude _inv stnntity.aas_cugi nt_inv;, row.Values.Select(v => v?.ToString() ?? ""));
+                entity.aas_not_due_local = entity.aas_current_localf (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                    continue;
+                if (IsNonDataRow(row))
+                    continue;
+
+                // 跳过分组标题行（Account 列为空且 Invoiced 列为空的行）
+                var accountValue = GetColValue(row, accountCol);
+                var invoicedValue = GetColValue(row, invoicedCol);
+                if (string.IsNullOrWhiteSpace(accountValue) &&
+                    string.IsNullOrWhiteSpace(invoicedValue))
                     continue;
 
                 var entity = new AR_AGING_SUMMARY
                 {
                     pk = Guid.NewGuid().ToString(),
-                    org_detail = accountCol.Key > 0
-                        ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
-                        : null,
-                    aas_account_code = accountCol.Key > 0
-                        ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
-                        : null,
-                    aas_invoice_currency = currencyCol.Key > 0
-                        ? row.GetValueOrDefault($"col_{currencyCol.Key}")?.ToString()
-                        : summary?.local_currency,
+                    org_detail = accountValue,
+                    aas_account_code = accountValue,
+                    aas_invoice_currency = GetColValue(row, currencyCol) ?? summary?.local_currency,
                     aas_local_currency = summary?.local_currency,
+                    aas_exchange_rate = ParseDecimal(GetColValue(row, exchangeCol)),
                     aas_aging_method = "period",
+                    aas_invoice_amount = ParseDecimal(invoicedValue),
+                    aas_current_inv = ParseDecimal(GetColValue(row, invCurrentCol)),
+                    aas_1_period_inv = ParseDecimal(GetColValue(row, inv1PeriodCol)),
+                    aas_2_period_inv = ParseDecimal(GetColValue(row, inv2PeriodCol)),
+                    aas_3_period_inv = ParseDecimal(GetColValue(row, inv3PeriodCol)),
+                    aas_3plus_period_inv = ParseDecimal(GetColValue(row, inv3plusPeriodCol)),
+                    aas_current_local = ParseDecimal(GetColValue(row, localCurrentCol)),
+                    aas_1_period_local = ParseDecimal(GetColValue(row, local1PeriodCol)),
+                    aas_2_period_local = ParseDecimal(GetColValue(row, local2PeriodCol)),
+                    aas_3_period_local = ParseDecimal(GetColValue(row, local3PeriodCol)),
+                    aas_3plus_period_local = ParseDecimal(GetColValue(row, local3plusPeriodCol)),
+                    aas_local_equivalent = ParseDecimal(GetColValue(row, equivalentCol)),
                     create_user = operatorName,
                 };
+
+                // 计算过期金额 = 1 Period + 2 Period + 3 Period + 3+ Period（Invoice Currency）
+                entity.aas_overdue_inv = (entity.aas_1_period_inv ?? 0) +
+                    (entity.aas_2_period_inv ?? 0) +
+                    (entity.aas_3_period_inv ?? 0) +
+                    (entity.aas_3plus_period_inv ?? 0);
+                if (entity.aas_overdue_inv == 0)
+                    entity.aas_overdue_inv = null;
+
+                // 计算过期金额（Local Currency）
+                entity.aas_overdue_local = (entity.aas_1_period_local ?? 0) +
+                    (entity.aas_2_period_local ?? 0) +
+                    (entity.aas_3_period_local ?? 0) +
+                    (entity.aas_3plus_period_local ?? 0);
+                if (entity.aas_overdue_local == 0)
+                    entity.aas_overdue_local = null;
+
+                // Not Due = Current（当期未过期）
+                entity.aas_not_due_inv = entity.aas_current_inv;
+                entity.aas_not_due_local = entity.aas_current_local;
 
                 await _repositoryService.ArAgingSummaryRepository.InsertAsync(entity);
             }
@@ -1597,19 +1707,18 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
-            var ledgerCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Lgr", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                     h.Value.IndexOf("Ledger", StringComparison.OrdinalIgnoreCase) >= 0);
-            var accountCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
-            var currencyCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                     h.Value.IndexOf("Currency", StringComparison.OrdinalIgnoreCase) >= 0);
-            var invoiceAmountCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Invoice", StringComparison.OrdinalIgnoreCase) >= 0 &&
-                     h.Value.IndexOf("Amount", StringComparison.OrdinalIgnoreCase) >= 0);
-            var jobCol = dataSheet.column_headers.FirstOrDefault(
-                h => h.Value.IndexOf("Job", StringComparison.OrdinalIgnoreCase) >= 0);
+            // 定位各列
+            var ledgerCol = FindCol(dataSheet, "Lgr");
+            var accountCol = FindCol(dataSheet, "Account");
+            var currencyCol = FindCol(dataSheet, "Cur");
+            var invoiceTotalCol = FindCol(dataSheet, "Invoice Total");
+            var exchangeCol = FindCol(dataSheet, "Exchange");
+            var localTotalCol = FindCol(dataSheet, "Local Total");
+            var jobCol = FindCol(dataSheet, "Job Number");
+            var houseCol = FindCol(dataSheet, "House");
+            var masterCol = FindCol(dataSheet, "Master");
+            var transportModeCol = FindCol(dataSheet, "Transport Mode");
+            var flightVesselCol = FindCol(dataSheet, "Flight/Vessel/Voyage");
 
             foreach (var row in dataSheet.full_data)
             {
@@ -1617,40 +1726,60 @@ namespace SjcEBooking.Application.ArReport
                 if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
                     continue;
+                if (IsNonDataRow(row))
+                    continue;
 
-                var ledgerValue = ledgerCol.Key > 0
-                    ? row.GetValueOrDefault($"col_{ledgerCol.Key}")?.ToString()
-                    : null;
+                var ledgerValue = GetColValue(row, ledgerCol);
+                var accountValue = GetColValue(row, accountCol);
+
+                // 跳过无 Ledger 值的标题行（如 "ACCOUNT - 10000FOS 10000"）
+                if (string.IsNullOrWhiteSpace(ledgerValue) &&
+                    string.IsNullOrWhiteSpace(accountValue))
+                    continue;
+
+                var invoiceAmount = ParseDecimal(GetColValue(row, invoiceTotalCol));
+                var exchangeRate = ParseDecimal(GetColValue(row, exchangeCol));
+                var localTotal = ParseDecimal(GetColValue(row, localTotalCol));
 
                 var entity = new NET_AR_AP_MATCHING
                 {
                     pk = Guid.NewGuid().ToString(),
                     nam_ar_account = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
-                        ? (accountCol.Key > 0 ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString() : null)
+                        ? accountValue
                         : null,
                     nam_ap_account = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
-                        ? (accountCol.Key > 0 ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString() : null)
+                        ? accountValue
                         : null,
-                    nam_currency = currencyCol.Key > 0
-                        ? row.GetValueOrDefault($"col_{currencyCol.Key}")?.ToString()
-                        : summary?.local_currency,
-                    nam_job_number = jobCol.Key > 0
-                        ? row.GetValueOrDefault($"col_{jobCol.Key}")?.ToString()
+                    nam_currency = GetColValue(row, currencyCol) ?? summary?.local_currency,
+                    nam_ar_invoice_amount = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
+                        ? invoiceAmount
                         : null,
+                    nam_ap_invoice_amount = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
+                        ? invoiceAmount
+                        : null,
+                    nam_net_amount = invoiceAmount,
+                    nam_ar_exchange_rate = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
+                        ? exchangeRate
+                        : null,
+                    nam_ap_exchange_rate = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
+                        ? exchangeRate
+                        : null,
+                    nam_ar_local_amount = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
+                        ? localTotal
+                        : null,
+                    nam_ap_local_amount = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
+                        ? localTotal
+                        : null,
+                    nam_net_local_amount = localTotal,
+                    nam_job_number = GetColValue(row, jobCol),
+                    nam_house = GetColValue(row, houseCol),
+                    nam_master = GetColValue(row, masterCol),
+                    nam_transport_mode = GetColValue(row, transportModeCol),
+                    nam_flight_vessel_voyage = GetColValue(row, flightVesselCol),
                     nam_match_status = "imported",
                     sys_company = orgHeaderPk,
                     create_user = operatorName,
                 };
-
-                if (invoiceAmountCol.Key > 0)
-                {
-                    var invoiceAmount = ParseDecimal(
-                        row.GetValueOrDefault($"col_{invoiceAmountCol.Key}")?.ToString());
-                    if (ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase))
-                        entity.nam_ar_invoice_amount = invoiceAmount;
-                    else if (ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase))
-                        entity.nam_ap_invoice_amount = invoiceAmount;
-                }
 
                 await _repositoryService.NetArApMatchingRepository.InsertAsync(entity);
             }
