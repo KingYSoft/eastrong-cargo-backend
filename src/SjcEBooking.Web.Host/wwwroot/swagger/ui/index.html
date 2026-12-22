@@ -85,7 +85,7 @@
 
                 var token = abp.auth.getToken();
                 request.headers.Authorization = token ? "Bearer " + token : null;
-                var matchUrls = ["http://43.228.125.82:6082"];
+                var matchUrls = ["http://43.228.125.82:7072"];
                 matchUrls.forEach(item => {
                     var baseUrl = request.url.substr(0, item.length);
                     var afterUrl = request.url.substr(item.length);
