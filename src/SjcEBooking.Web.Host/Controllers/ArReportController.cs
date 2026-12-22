@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using Facade;
+using Facade.Core.Web;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using SjcEBooking.Application.ArReport;
+using SjcEBooking.Application.ArReport.Dto;
+using SjcEBooking.Web.Core.Controllers;
+
+namespace SjcEBooking.Web.Host.Controllers
+{
+    /// <summary>
+    /// AR报表文件上传与识别接口
+    /// 支持上传1~4个Excel文件，自动识别每个文件的报表类型并解析数据
+    /// 每种报表类型只允许上传一个文件，不允许重复
+    /// </summary>
+    [Route("ar-report")]
+    public class ArReportController : SjcEBookingControllerBase
+    {
+        private readonly IArReportApplication _arReportApplication;
+
+        public ArReportController(IArReportApplication arReportApplication)
+        {
+            _arReportApplication = arReportApplication;
+        }
+
+        /// <summary>
+        /// 上传AR报表Excel文件（1~4个），自动识别每个文件的报表类型并解析数据
+        /// 支持的文件类型（每种只能上传一个）:
+        ///   - Main Details.xlsx → ar_profile
+        ///   - Statement of Account.xlsx → soa_record
+        ///   - Outstanding AR in Invoice Currency.xlsx → ar_aging_summary
+        ///   - Net AR&AP Outstanding Transactions.xlsx → net_ar_ap_matching
+        /// import_year/import_week 不传时自动计算当前ISO周
+        /// </summary>
+        [HttpPost]
+        [Route("upload")]
+        [Consumes("multipart/form-data")]
+        [RequestSizeLimit(50 * 1024 * 1024)]
+        public async Task<JsonResponse<ArReportUploadOutput>> Upload(
+            List<IFormFile> files,
+            int? import_year,
+            int? import_week,
+            CancellationToken cancellationToken)
+        {
+            if (files == null || files.Count == 0)
+            {
+                throw new AppException("No files uploaded.");
+            }
+
+            // 最多4个文件
+            if (files.Count > ArReportApplication.MaxFiles)
+            {
+                throw new AppException(
+                    $"Maximum {ArReportApplication.MaxFiles} files allowed, " +
+                    $"but received {files.Count}.");
+            }
+
+            var fileInputs = new List<ArReportFileInput>();
+
+            foreach (var file in files)
+            {
+                if (file.Length == 0)
+                    continue;
+
+                await using var memoryStream = new MemoryStream();
+                await file.CopyToAsync(memoryStream, cancellationToken);
+
+                fileInputs.Add(new ArReportFileInput
+                {
+                    file_name = file.FileName,
+                    file_content = memoryStream.ToArray()
+                });
+            }
+
+            if (fileInputs.Count == 0)
+            {
+                throw new AppException("All uploaded files are empty.");
+            }
+
+            var result = await _arReportApplication.UploadAndRecognize(
+                fileInputs, import_year, import_week);
+
+            return new JsonResponse<ArReportUploadOutput>
+            {
+                Data = result
+            };
+        }
+    }
+}

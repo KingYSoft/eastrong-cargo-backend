@@ -1,0 +1,1058 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using OfficeOpenXml;
+using SjcEBooking.Application.ArReport.Dto;
+using SjcEBooking.DomainService.Authorization.Session;
+using SjcEBooking.DomainService.Repositories;
+using SjcEBooking.DomainService.Share.Po;
+
+namespace SjcEBooking.Application.ArReport
+{
+    /// <summary>
+    /// AR报表文件上传与识别服务
+    /// 支持4种报表类型，每种类型只能上传一个文件
+    /// </summary>
+    public class ArReportApplication : SjcEBookingApplicationBase, IArReportApplication
+    {
+        private readonly IRepositoryService _repositoryService;
+        private readonly ISessionManager _sessionManager;
+
+        public ArReportApplication(IRepositoryService repositoryService, ISessionManager sessionManager)
+        {
+            _repositoryService = repositoryService;
+            _sessionManager = sessionManager;
+        }
+
+        /// <summary>
+        /// 支持的报表类型数量
+        /// </summary>
+        public const int MaxFiles = 4;
+
+        /// <summary>
+        /// 文件名 → 报表类型识别规则
+        /// </summary>
+        private static readonly Dictionary<string, (string report_type, string target_table)> FileNameRules =
+            new Dictionary<string, (string, string)>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "Main Details", ("main_details", "ar_profile") },
+                { "Statement of Account", ("statement_of_account", "soa_record") },
+                { "Outstanding AR", ("outstanding_ar", "ar_aging_summary") },
+                { "Net AR&AP", ("net_ar_ap", "net_ar_ap_matching") },
+                { "Net AR&AP Outstanding", ("net_ar_ap", "net_ar_ap_matching") },
+            };
+
+        /// <summary>
+        /// Sheet名 → 配置Sheet识别（非数据Sheet）
+        /// </summary>
+        private static readonly HashSet<string> ConfigSheetNames =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "Filter", "GroupBys", "Sort", "Optional Templates",
+                "Charge Grouping Roll Up Setting",
+                "MIC(Month Invoice) Date Setting",
+                "Currency Exchange (CFX) Uplift"
+            };
+
+        public async Task<ArReportUploadOutput> UploadAndRecognize(
+            List<ArReportFileInput> files,
+            int? import_year = null,
+            int? import_week = null)
+        {
+            // 计算周期信息：不传参数时自动计算当前ISO周
+            int year, week;
+            if (import_year.HasValue && import_week.HasValue)
+            {
+                year = import_year.Value;
+                week = import_week.Value;
+            }
+            else
+            {
+                var now = DateTime.UtcNow;
+                var isoWeek = ISOWeek.GetWeekOfYear(now);
+                year = ISOWeek.GetYear(now);
+                week = isoWeek;
+            }
+
+            // 计算 week_start_date（周一）和 week_end_date（周日）
+            var weekStartDate = ISOWeek.ToDateTime(year, week, DayOfWeek.Monday);
+            var weekEndDate = weekStartDate.AddDays(6);
+
+            // 生成导入批次号
+            var importBatchNo = $"AR-{year}-W{week:D2}-{DateTime.UtcNow:yyyyMMddHHmmss}";
+
+            var output = new ArReportUploadOutput
+            {
+                total_files = files.Count,
+                import_batch_no = importBatchNo,
+                import_year = year,
+                import_week = week,
+                week_start_date = weekStartDate,
+                week_end_date = weekEndDate
+            };
+
+            var recognizedResults = new List<ArReportFileRecognizeOutput>();
+            foreach (var file in files)
+            {
+                var result = await RecognizeSingleFile(file);
+                recognizedResults.Add(result);
+            }
+
+            var typeGroups = recognizedResults
+                .Where(r => r.is_recognized && r.report_type != "unknown")
+                .GroupBy(r => r.report_type)
+                .Where(g => g.Count() > 1)
+                .ToList();
+
+            if (typeGroups.Count > 0)
+            {
+                output.has_duplicate = true;
+                var dupDescriptions = typeGroups.Select(g =>
+                    $"Report type '{g.Key}' has {g.Count()} files: " +
+                    string.Join(", ", g.Select(x => x.file_name)));
+                output.duplicate_message = string.Join("; ", dupDescriptions);
+
+                foreach (var group in typeGroups)
+                {
+                    foreach (var item in group)
+                    {
+                        item.is_duplicate = true;
+                    }
+                }
+            }
+
+            foreach (var result in recognizedResults)
+            {
+                output.results.Add(result);
+                if (result.is_recognized && !result.is_duplicate)
+                    output.recognized_files++;
+                else
+                    output.unrecognized_files++;
+            }
+
+            // 保存识别成功且非重复的数据到数据库
+            await SaveImportDataAsync(output, recognizedResults);
+
+            return output;
+        }
+
+        /// <summary>
+        /// 保存导入数据到数据库：先写 AR_IMPORT_LOG，再按报表类型写入对应目标表
+        /// </summary>
+        private async Task SaveImportDataAsync(
+            ArReportUploadOutput output,
+            List<ArReportFileRecognizeOutput> recognizedResults)
+        {
+            var session = await _sessionManager.UserSession();
+            var operatorName = session?.full_name ?? session?.login_name ?? "";
+            var orgHeaderPk = session?.org_header_pk ?? "";
+
+            // 收集各报表类型的行数
+            int? mainDetailsRows = null;
+            int? statementRows = null;
+            int? outstandingArRows = null;
+            int? netArApRows = null;
+
+            foreach (var result in recognizedResults)
+            {
+                if (!result.is_recognized || result.is_duplicate)
+                    continue;
+
+                var rowCount = result.sheets
+                    .Where(s => !s.is_config_sheet)
+                    .Sum(s => s.non_empty_row_count);
+
+                switch (result.report_type)
+                {
+                    case "main_details":
+                        mainDetailsRows = rowCount;
+                        break;
+                    case "statement_of_account":
+                        statementRows = rowCount;
+                        break;
+                    case "outstanding_ar":
+                        outstandingArRows = rowCount;
+                        break;
+                    case "net_ar_ap":
+                        netArApRows = rowCount;
+                        break;
+                }
+            }
+
+            var detailRows = (mainDetailsRows ?? 0) + (statementRows ?? 0) +
+                             (outstandingArRows ?? 0) + (netArApRows ?? 0);
+
+            // 1. 保存 AR_IMPORT_LOG
+            var importLog = new AR_IMPORT_LOG
+            {
+                pk = Guid.NewGuid().ToString(),
+                import_batch_no = output.import_batch_no,
+                import_year = output.import_year,
+                import_week = output.import_week,
+                upload_date = DateTime.UtcNow,
+                main_details_rows = mainDetailsRows,
+                statement_rows = statementRows,
+                outstanding_ar_rows = outstandingArRows,
+                net_ar_ap_rows = netArApRows,
+                detail_rows = detailRows > 0 ? detailRows : (int?)null,
+                operator_name = operatorName,
+                import_status = "imported",
+                is_active = 1,
+                create_user = operatorName,
+            };
+            await _repositoryService.ArImportLogRepository.InsertAsync(importLog);
+
+            // 2. 按报表类型保存数据到对应目标表
+            foreach (var result in recognizedResults)
+            {
+                if (!result.is_recognized || result.is_duplicate)
+                    continue;
+
+                switch (result.report_type)
+                {
+                    case "main_details":
+                        await SaveMainDetailsAsync(result, output, orgHeaderPk, operatorName);
+                        break;
+                    case "statement_of_account":
+                        await SaveStatementOfAccountAsync(result, output, orgHeaderPk, operatorName);
+                        break;
+                    case "outstanding_ar":
+                        await SaveOutstandingArAsync(result, output, orgHeaderPk, operatorName);
+                        break;
+                    case "net_ar_ap":
+                        await SaveNetArApAsync(result, output, orgHeaderPk, operatorName);
+                        break;
+                }
+            }
+
+            await CurrentUnitOfWork.SaveChangesAsync();
+        }
+
+        /// <summary>
+        /// 保存 Main Details 数据到 AR_PROFILE 表
+        /// </summary>
+        private async Task SaveMainDetailsAsync(
+            ArReportFileRecognizeOutput result,
+            ArReportUploadOutput output,
+            string orgHeaderPk,
+            string operatorName)
+        {
+            var dataSheet = result.sheets.FirstOrDefault(s =>
+                s.sheet_name.IndexOf("Main Details", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                !s.is_config_sheet);
+            if (dataSheet == null || dataSheet.full_data.Count == 0)
+                return;
+
+            var summary = result.summary;
+            var termsCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Std. Terms", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     h.Value.IndexOf("Terms", StringComparison.OrdinalIgnoreCase) >= 0);
+            var accountCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            foreach (var row in dataSheet.full_data)
+            {
+                var entity = new AR_PROFILE
+                {
+                    pk = Guid.NewGuid().ToString(),
+                    org_header = orgHeaderPk,
+                    arp_std_terms = termsCol.Key > 0
+                        ? row.GetValueOrDefault($"col_{termsCol.Key}")?.ToString()
+                        : summary?.std_terms,
+                    is_active = 1,
+                    create_user = operatorName,
+                };
+
+                if (accountCol.Key > 0)
+                {
+                    var accountCode = row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString();
+                    entity.org_detail = accountCode;
+                }
+
+                await _repositoryService.ArProfileRepository.InsertAsync(entity);
+            }
+        }
+
+        /// <summary>
+        /// 保存 Statement of Account 数据到 SOA_RECORD 表
+        /// </summary>
+        private async Task SaveStatementOfAccountAsync(
+            ArReportFileRecognizeOutput result,
+            ArReportUploadOutput output,
+            string orgHeaderPk,
+            string operatorName)
+        {
+            var dataSheet = result.sheets.FirstOrDefault(s => !s.is_config_sheet);
+            if (dataSheet == null || dataSheet.full_data.Count == 0)
+                return;
+
+            var summary = result.summary;
+
+            var soaRecord = new SOA_RECORD
+            {
+                pk = Guid.NewGuid().ToString(),
+                org_header = orgHeaderPk,
+                soa_account = summary?.account_code,
+                soa_currency = summary?.currency,
+                soa_std_terms = summary?.std_terms,
+                soa_total_balance = ParseDecimal(summary?.total_balance),
+                soa_overdue_amount = ParseDecimal(summary?.overdue_amount),
+                soa_bank_swift = summary?.bank_swift,
+                soa_bank_account = summary?.bank_account,
+                soa_bank_name = summary?.bank_name,
+                soa_bank_pay_ref = summary?.pay_ref,
+                soa_status = "imported",
+                sys_company = orgHeaderPk,
+                create_user = operatorName,
+            };
+            await _repositoryService.SoaRecordRepository.InsertAsync(soaRecord);
+        }
+
+        /// <summary>
+        /// 保存 Outstanding AR 数据到 AR_AGING_SUMMARY 表
+        /// </summary>
+        private async Task SaveOutstandingArAsync(
+            ArReportFileRecognizeOutput result,
+            ArReportUploadOutput output,
+            string orgHeaderPk,
+            string operatorName)
+        {
+            var dataSheet = result.sheets.FirstOrDefault(s =>
+                s.sheet_name.IndexOf("Outstanding AR", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                !s.is_config_sheet);
+            if (dataSheet == null || dataSheet.full_data.Count == 0)
+                return;
+
+            var summary = result.summary;
+
+            var accountCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
+            var currencyCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     h.Value.IndexOf("Currency", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            foreach (var row in dataSheet.full_data)
+            {
+                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                    continue;
+
+                var entity = new AR_AGING_SUMMARY
+                {
+                    pk = Guid.NewGuid().ToString(),
+                    org_detail = orgHeaderPk,
+                    aas_account_code = accountCol.Key > 0
+                        ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
+                        : null,
+                    aas_invoice_currency = currencyCol.Key > 0
+                        ? row.GetValueOrDefault($"col_{currencyCol.Key}")?.ToString()
+                        : summary?.local_currency,
+                    aas_local_currency = summary?.local_currency,
+                    aas_aging_method = "period",
+                    create_user = operatorName,
+                };
+
+                await _repositoryService.ArAgingSummaryRepository.InsertAsync(entity);
+            }
+        }
+
+        /// <summary>
+        /// 保存 Net AR&AP 数据到 NET_AR_AP_MATCHING 表
+        /// </summary>
+        private async Task SaveNetArApAsync(
+            ArReportFileRecognizeOutput result,
+            ArReportUploadOutput output,
+            string orgHeaderPk,
+            string operatorName)
+        {
+            var dataSheet = result.sheets.FirstOrDefault(s =>
+                s.sheet_name.IndexOf("Net AR", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                !s.is_config_sheet);
+            if (dataSheet == null || dataSheet.full_data.Count == 0)
+                return;
+
+            var summary = result.summary;
+
+            var ledgerCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Lgr", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     h.Value.IndexOf("Ledger", StringComparison.OrdinalIgnoreCase) >= 0);
+            var accountCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
+            var currencyCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     h.Value.IndexOf("Currency", StringComparison.OrdinalIgnoreCase) >= 0);
+            var invoiceAmountCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Invoice", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                     h.Value.IndexOf("Amount", StringComparison.OrdinalIgnoreCase) >= 0);
+            var jobCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Job", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            foreach (var row in dataSheet.full_data)
+            {
+                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                    continue;
+
+                var ledgerValue = ledgerCol.Key > 0
+                    ? row.GetValueOrDefault($"col_{ledgerCol.Key}")?.ToString()
+                    : null;
+
+                var entity = new NET_AR_AP_MATCHING
+                {
+                    pk = Guid.NewGuid().ToString(),
+                    nam_ar_account = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
+                        ? (accountCol.Key > 0 ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString() : null)
+                        : null,
+                    nam_ap_account = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
+                        ? (accountCol.Key > 0 ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString() : null)
+                        : null,
+                    nam_currency = currencyCol.Key > 0
+                        ? row.GetValueOrDefault($"col_{currencyCol.Key}")?.ToString()
+                        : summary?.local_currency,
+                    nam_job_number = jobCol.Key > 0
+                        ? row.GetValueOrDefault($"col_{jobCol.Key}")?.ToString()
+                        : null,
+                    nam_match_status = "imported",
+                    sys_company = orgHeaderPk,
+                    create_user = operatorName,
+                };
+
+                if (invoiceAmountCol.Key > 0)
+                {
+                    var invoiceAmount = ParseDecimal(
+                        row.GetValueOrDefault($"col_{invoiceAmountCol.Key}")?.ToString());
+                    if (ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase))
+                        entity.nam_ar_invoice_amount = invoiceAmount;
+                    else if (ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase))
+                        entity.nam_ap_invoice_amount = invoiceAmount;
+                }
+
+                await _repositoryService.NetArApMatchingRepository.InsertAsync(entity);
+            }
+        }
+
+        /// <summary>
+        /// 解析字符串为 decimal?，失败返回 null
+        /// </summary>
+        private static decimal? ParseDecimal(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return null;
+            var cleaned = value.Replace(",", "").Replace("$", "").Trim();
+            if (decimal.TryParse(cleaned, out var result))
+                return result;
+            return null;
+        }
+
+
+        private Task<ArReportFileRecognizeOutput> RecognizeSingleFile(ArReportFileInput file)
+        {
+            var result = new ArReportFileRecognizeOutput
+            {
+                file_name = file.file_name
+            };
+
+            if (file.file_content == null || file.file_content.Length == 0)
+            {
+                result.error_message = "File content is empty.";
+                return Task.FromResult(result);
+            }
+
+            var (report_type, target_table, reason) = RecognizeByFileName(file.file_name);
+            result.report_type = report_type;
+            result.target_table = target_table;
+            result.recognize_reason = reason;
+
+            try
+            {
+                using var stream = new MemoryStream(file.file_content);
+                using var package = new ExcelPackage(stream);
+
+                foreach (var worksheet in package.Workbook.Worksheets)
+                {
+                    var sheetOutput = ParseWorksheet(worksheet);
+                    result.sheets.Add(sheetOutput);
+                }
+
+                if (!result.is_recognized && result.report_type == "unknown")
+                {
+                    var contentResult = RecognizeByContent(result.sheets);
+                    if (contentResult != null)
+                    {
+                        result.report_type = contentResult.Value.report_type;
+                        result.target_table = contentResult.Value.target_table;
+                        result.recognize_reason = "Recognized by sheet content: " + contentResult.Value.reason;
+                    }
+                }
+
+                result.is_recognized = result.report_type != "unknown";
+
+                if (result.is_recognized)
+                {
+                    result.summary = ExtractSummary(result.report_type, result.sheets);
+                }
+            }
+            catch (Exception ex)
+            {
+                result.error_message = "Failed to parse Excel: " + ex.Message;
+            }
+
+            return Task.FromResult(result);
+        }
+
+        private (string report_type, string target_table, string reason) RecognizeByFileName(string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName))
+                return ("unknown", "", "File name is empty.");
+
+            foreach (var rule in FileNameRules)
+            {
+                if (fileName.IndexOf(rule.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return (rule.Value.report_type, rule.Value.target_table,
+                        $"File name contains '{rule.Key}'.");
+                }
+            }
+
+            return ("unknown", "", "No matching file name pattern.");
+        }
+
+        private (string report_type, string target_table, string reason)? RecognizeByContent(
+            List<ArReportSheetOutput> sheets)
+        {
+            if (sheets.Any(s => s.sheet_name.IndexOf("Main Details", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                sheets.Any(s => s.sheet_name.IndexOf("Charge Grouping", StringComparison.OrdinalIgnoreCase) >= 0))
+            {
+                return ("main_details", "ar_profile",
+                    "Contains 'Main Details' and 'Charge Grouping' sheets.");
+            }
+
+            var soaSheet = sheets.FirstOrDefault(s =>
+                s.preview_data.Any(row =>
+                    row.Values.Any(v => v != null &&
+                        v.ToString().IndexOf("STATEMENT OF ACCOUNT", StringComparison.OrdinalIgnoreCase) >= 0)));
+            if (soaSheet != null)
+            {
+                return ("statement_of_account", "soa_record",
+                    "Contains 'STATEMENT OF ACCOUNT' text in data.");
+            }
+
+            if (sheets.Any(s => s.sheet_name.IndexOf("Outstanding AR", StringComparison.OrdinalIgnoreCase) >= 0) ||
+                sheets.Any(s => s.is_config_sheet &&
+                    s.sheet_name.Equals("Filter", StringComparison.OrdinalIgnoreCase) &&
+                    s.preview_data.Any(row => row.Values.Any(v => v != null &&
+                        v.ToString().IndexOf("Aging", StringComparison.OrdinalIgnoreCase) >= 0))))
+            {
+                return ("outstanding_ar", "ar_aging_summary",
+                    "Contains 'Outstanding AR' sheet or Aging filter.");
+            }
+
+            if (sheets.Any(s => s.sheet_name.IndexOf("Net AR", StringComparison.OrdinalIgnoreCase) >= 0) ||
+                sheets.Any(s => s.sheet_name.IndexOf("Net AR&AP", StringComparison.OrdinalIgnoreCase) >= 0))
+            {
+                return ("net_ar_ap", "net_ar_ap_matching",
+                    "Contains 'Net AR&AP' sheet.");
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 解析单个Worksheet，提取预览数据、完整数据、列头映射
+        /// </summary>
+        private ArReportSheetOutput ParseWorksheet(ExcelWorksheet worksheet)
+        {
+            var sheet = new ArReportSheetOutput
+            {
+                sheet_name = worksheet.Name,
+                row_count = worksheet.Dimension?.Rows ?? 0,
+                column_count = worksheet.Dimension?.Columns ?? 0,
+                is_config_sheet = ConfigSheetNames.Contains(worksheet.Name)
+            };
+
+            var maxCols = Math.Min(worksheet.Dimension?.Columns ?? 0, 70);
+            var totalRows = sheet.row_count;
+
+            // 预览前30行数据
+            var maxPreviewRows = Math.Min(30, totalRows);
+            for (int row = 1; row <= maxPreviewRows; row++)
+            {
+                var rowData = new Dictionary<string, object>();
+                for (int col = 1; col <= maxCols; col++)
+                {
+                    var cellValue = worksheet.Cells[row, col].Text;
+                    if (!string.IsNullOrWhiteSpace(cellValue))
+                    {
+                        rowData[$"col_{col}"] = cellValue;
+                    }
+                }
+                if (rowData.Count > 0)
+                    sheet.preview_data.Add(rowData);
+            }
+
+            // 对于非配置Sheet，解析完整数据
+            if (!sheet.is_config_sheet && totalRows > 0)
+            {
+                // 识别表头行：在前30行中找到包含最多已知列名关键词的行
+                int headerRow = FindHeaderRow(worksheet, maxCols, totalRows);
+                int dataStartRow = headerRow + 1;
+
+                sheet.data_start_row = dataStartRow;
+
+                // 提取列头映射
+                for (int col = 1; col <= maxCols; col++)
+                {
+                    var headerValue = worksheet.Cells[headerRow, col].Text;
+                    if (!string.IsNullOrWhiteSpace(headerValue))
+                    {
+                        sheet.column_headers[col] = headerValue;
+                    }
+                }
+
+                // 解析完整数据行
+                // 注意：full_data 的 key 使用 col_{N} 格式而非列头名，
+                // 因为列头可能重复（如 Outstanding AR 有多个 "Current" 列），
+                // 用列头名做 key 会导致数据覆盖丢失
+                int nonEmptyCount = 0;
+                for (int row = dataStartRow; row <= totalRows; row++)
+                {
+                    var rowData = new Dictionary<string, object>();
+                    for (int col = 1; col <= maxCols; col++)
+                    {
+                        var cellValue = worksheet.Cells[row, col].Text;
+                        if (!string.IsNullOrWhiteSpace(cellValue))
+                        {
+                            rowData[$"col_{col}"] = cellValue;
+                        }
+                    }
+                    if (rowData.Count > 0)
+                    {
+                        sheet.full_data.Add(rowData);
+                        nonEmptyCount++;
+                    }
+                }
+                sheet.non_empty_row_count = nonEmptyCount;
+            }
+
+            return sheet;
+        }
+
+        /// <summary>
+        /// 已知列名关键词，用于识别表头行
+        /// </summary>
+        private static readonly string[] KnownHeaderKeywords =
+        {
+            "Account", "Transaction", "Date", "Invoice", "Organization",
+            "Type", "Currency", "Cur", "Balance", "Amount", "Total",
+            "Description", "Due", "Lgr", "Ledger", "UNLOCO", "Terms",
+            "ETD", "Exchange", "Local", "Aging", "Overdue", "Method",
+            "Code", "Name", "Number", "Ref", "Credit", "Settlement",
+            "WHS", "Calc", "Acct", "Grp", "Pay", "Job", "Agreed",
+            "Invoiced", "POST", "NOT DUE", "Branch"
+        };
+
+        /// <summary>
+        /// 在前30行中找到包含最多已知列名关键词的行作为表头行
+        /// </summary>
+        private int FindHeaderRow(ExcelWorksheet worksheet, int maxCols, int totalRows)
+        {
+            int bestRow = 1;
+            int bestScore = 0;
+
+            int searchRows = Math.Min(30, totalRows);
+            for (int row = 1; row <= searchRows; row++)
+            {
+                int score = 0;
+                for (int col = 1; col <= maxCols; col++)
+                {
+                    var cellText = worksheet.Cells[row, col].Text;
+                    if (string.IsNullOrWhiteSpace(cellText)) continue;
+
+                    foreach (var keyword in KnownHeaderKeywords)
+                    {
+                        if (cellText.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            score++;
+                            break;
+                        }
+                    }
+                }
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestRow = row;
+                }
+            }
+
+            // 如果没有匹配到任何关键词，默认使用第1行
+            return bestRow;
+        }
+
+        /// <summary>
+        /// 按报表类型提取关键汇总信息
+        /// </summary>
+        private ArReportSummaryOutput ExtractSummary(string reportType, List<ArReportSheetOutput> sheets)
+        {
+            var summary = new ArReportSummaryOutput();
+
+            switch (reportType)
+            {
+                case "main_details":
+                    ExtractMainDetailsSummary(summary, sheets);
+                    break;
+                case "statement_of_account":
+                    ExtractSoaSummary(summary, sheets);
+                    break;
+                case "outstanding_ar":
+                    ExtractOutstandingArSummary(summary, sheets);
+                    break;
+                case "net_ar_ap":
+                    ExtractNetArApSummary(summary, sheets);
+                    break;
+            }
+
+            return summary;
+        }
+
+        private void ExtractMainDetailsSummary(ArReportSummaryOutput summary, List<ArReportSheetOutput> sheets)
+        {
+            var dataSheet = sheets.FirstOrDefault(s =>
+                s.sheet_name.IndexOf("Main Details", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                !s.is_config_sheet);
+            if (dataSheet == null) return;
+
+            foreach (var row in dataSheet.preview_data)
+            {
+                foreach (var val in row.Values)
+                {
+                    var text = val?.ToString() ?? "";
+                    if (string.IsNullOrEmpty(summary.account_code) &&
+                        text.Length >= 5 && text.Length <= 15 &&
+                        text.All(c => char.IsUpper(c) || char.IsDigit(c)) &&
+                        text.IndexOf("EASINT", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        summary.account_code = text;
+                    }
+                }
+            }
+
+            if (dataSheet.column_headers.Count > 0 && dataSheet.full_data.Count > 0)
+            {
+                var firstDataRow = dataSheet.full_data.FirstOrDefault();
+
+                // 通过 column_headers 映射找到列号，再用 col_{N} 作为 key 查找
+                var currencyCol = dataSheet.column_headers.FirstOrDefault(
+                    h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         h.Value.IndexOf("Currency", StringComparison.OrdinalIgnoreCase) >= 0);
+                if (currencyCol.Key > 0 && firstDataRow != null)
+                {
+                    var currencyKey = $"col_{currencyCol.Key}";
+                    if (firstDataRow.ContainsKey(currencyKey))
+                    {
+                        summary.currency = firstDataRow[currencyKey]?.ToString();
+                    }
+                }
+
+                var termsCol = dataSheet.column_headers.FirstOrDefault(
+                    h => h.Value.IndexOf("Std. Terms", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         h.Value.IndexOf("Terms", StringComparison.OrdinalIgnoreCase) >= 0);
+                if (termsCol.Key > 0 && firstDataRow != null)
+                {
+                    var termsKey = $"col_{termsCol.Key}";
+                    if (firstDataRow.ContainsKey(termsKey))
+                    {
+                        summary.std_terms = firstDataRow[termsKey]?.ToString();
+                    }
+                }
+            }
+
+            summary.transaction_count = dataSheet.non_empty_row_count;
+        }
+
+        private void ExtractSoaSummary(ArReportSummaryOutput summary, List<ArReportSheetOutput> sheets)
+        {
+            var dataSheet = sheets.FirstOrDefault(s => !s.is_config_sheet);
+            if (dataSheet == null) return;
+
+            foreach (var row in dataSheet.preview_data)
+            {
+                foreach (var val in row.Values)
+                {
+                    var text = val?.ToString() ?? "";
+                    if (string.IsNullOrEmpty(summary.account_code) &&
+                        text.Length >= 5 && text.Length <= 15 &&
+                        text.All(c => char.IsUpper(c) || char.IsDigit(c)) &&
+                        text.IndexOf("EASINT", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        summary.account_code = text;
+                    }
+                }
+            }
+
+            // 从完整数据末尾搜索银行信息（银行信息总是在SOA文件末尾）
+            // 只搜索最后20行，避免匹配到交易描述中的"银行"等关键词
+            var lastRows = dataSheet.full_data.Skip(Math.Max(0, dataSheet.full_data.Count - 20)).ToList();
+            foreach (var row in lastRows)
+            {
+                var rowAllText = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+
+                // SWIFT代码：行中包含"SWIFT"关键词时，从该行所有值中提取SWIFT代码格式
+                if (string.IsNullOrEmpty(summary.bank_swift) &&
+                    rowAllText.IndexOf("SWIFT", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    // SWIFT代码格式：8或11位大写字母+数字（如BKCHCNBJ300）
+                    var swiftMatch = System.Text.RegularExpressions.Regex.Match(
+                        rowAllText, @"\b[A-Z]{8,11}\d*\b");
+                    if (swiftMatch.Success)
+                    {
+                        summary.bank_swift = swiftMatch.Value;
+                    }
+                }
+
+                // 银行账号：行中包含"Account"关键词时，优先选择纯数字串
+                if (string.IsNullOrEmpty(summary.bank_account) &&
+                    rowAllText.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    foreach (var val in row.Values)
+                    {
+                        var text = val?.ToString() ?? "";
+                        // 优先匹配纯数字串（银行账号通常是纯数字，如446859251712）
+                        if (text.Length >= 8 && text.All(char.IsDigit))
+                        {
+                            summary.bank_account = text;
+                            break;
+                        }
+                    }
+                    // 如果没有纯数字串，再匹配数字为主的串（排除"Account"本身和公司名）
+                    if (string.IsNullOrEmpty(summary.bank_account))
+                    {
+                        foreach (var val in row.Values)
+                        {
+                            var text = val?.ToString() ?? "";
+                            if (text.Length >= 8 && text.Any(char.IsDigit) &&
+                                !text.Equals("Account", StringComparison.OrdinalIgnoreCase) &&
+                                // 排除包含字母+数字混合的长文本（如公司地址）
+                                text.Count(char.IsDigit) >= text.Length / 2)
+                            {
+                                summary.bank_account = text;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                // 银行名称：行中包含"Bank"或"银行"关键词时，排除标题文本
+                if (string.IsNullOrEmpty(summary.bank_name) &&
+                    (rowAllText.IndexOf("Bank", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     rowAllText.IndexOf("银行", StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    foreach (var val in row.Values)
+                    {
+                        var text = val?.ToString() ?? "";
+                        // 排除 "Bank Payments To:" 这种标题文本，优先匹配实际银行名称
+                        if ((text.IndexOf("Bank", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                             text.IndexOf("银行", StringComparison.OrdinalIgnoreCase) >= 0) &&
+                            text.Length > 4 &&
+                            !text.StartsWith("Bank Payments", StringComparison.OrdinalIgnoreCase) &&
+                            !text.Equals("Bank", StringComparison.OrdinalIgnoreCase) &&
+                            !text.Equals("Bank Payments To:", StringComparison.OrdinalIgnoreCase))
+                        {
+                            summary.bank_name = text;
+                            break;
+                        }
+                    }
+                }
+
+                // 付款参考：行中包含"Pay Ref"关键词时
+                if (string.IsNullOrEmpty(summary.pay_ref) &&
+                    rowAllText.IndexOf("Pay Ref", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    foreach (var val in row.Values)
+                    {
+                        var text = val?.ToString() ?? "";
+                        if (!text.Equals("Pay Ref", StringComparison.OrdinalIgnoreCase) &&
+                            !string.IsNullOrWhiteSpace(text))
+                        {
+                            summary.pay_ref = text;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // 从完整数据中查找总余额
+            foreach (var row in dataSheet.full_data)
+            {
+                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+                if (string.IsNullOrEmpty(summary.total_balance) &&
+                    (allValues.IndexOf("Balance", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     allValues.IndexOf("Total", StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    var rowHasBalance = row.Values.Any(v =>
+                        (v?.ToString() ?? "").IndexOf("Balance", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        (v?.ToString() ?? "").IndexOf("Total", StringComparison.OrdinalIgnoreCase) >= 0);
+                    if (rowHasBalance)
+                    {
+                        var allNumbers = System.Text.RegularExpressions.Regex.Matches(
+                            allValues, @"[\d,]+\.?\d*");
+                        decimal maxVal = 0;
+                        foreach (System.Text.RegularExpressions.Match m in allNumbers)
+                        {
+                            if (decimal.TryParse(m.Value.Replace(",", ""), out var num) && num > maxVal)
+                            {
+                                maxVal = num;
+                            }
+                        }
+                        if (maxVal > 0)
+                        {
+                            summary.total_balance = maxVal.ToString("N2");
+                        }
+                    }
+                }
+            }
+
+            summary.transaction_count = dataSheet.non_empty_row_count;
+        }
+
+        private void ExtractOutstandingArSummary(ArReportSummaryOutput summary, List<ArReportSheetOutput> sheets)
+        {
+            var dataSheet = sheets.FirstOrDefault(s =>
+                s.sheet_name.IndexOf("Outstanding AR", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                !s.is_config_sheet);
+            if (dataSheet == null) return;
+
+            // 从完整数据中搜索 GRAND TOTAL 行
+            foreach (var row in dataSheet.full_data)
+            {
+                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
+                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    var allNumbers = System.Text.RegularExpressions.Regex.Matches(
+                        allValues, @"[\d,]+\.?\d*");
+                    decimal maxVal = 0;
+                    foreach (System.Text.RegularExpressions.Match m in allNumbers)
+                    {
+                        if (decimal.TryParse(m.Value.Replace(",", ""), out var num) && num > maxVal)
+                        {
+                            maxVal = num;
+                        }
+                    }
+                    if (maxVal > 0)
+                    {
+                        summary.total_balance = maxVal.ToString("N2");
+                    }
+                    break;
+                }
+            }
+
+            foreach (var row in dataSheet.preview_data)
+            {
+                foreach (var val in row.Values)
+                {
+                    var text = val?.ToString() ?? "";
+                    if (string.IsNullOrEmpty(summary.local_currency) &&
+                        (text.Equals("CNY", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("USD", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("EUR", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        summary.local_currency = text;
+                    }
+                }
+            }
+
+            // 通过 column_headers 找到 "Account" 列号，再用 col_{N} 作为 key
+            var accountColEntry = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
+            if (accountColEntry.Key > 0)
+            {
+                var accountKey = $"col_{accountColEntry.Key}";
+                var accountSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var row in dataSheet.full_data)
+                {
+                    if (row.ContainsKey(accountKey))
+                    {
+                        var acctVal = row[accountKey]?.ToString() ?? "";
+                        if (!string.IsNullOrWhiteSpace(acctVal) &&
+                            acctVal.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) < 0 &&
+                            acctVal.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) < 0)
+                        {
+                            accountSet.Add(acctVal);
+                        }
+                    }
+                }
+                summary.unique_accounts = accountSet.Count;
+            }
+
+            summary.transaction_count = dataSheet.non_empty_row_count;
+        }
+
+        private void ExtractNetArApSummary(ArReportSummaryOutput summary, List<ArReportSheetOutput> sheets)
+        {
+            var dataSheet = sheets.FirstOrDefault(s =>
+                s.sheet_name.IndexOf("Net AR", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                !s.is_config_sheet);
+            if (dataSheet == null) return;
+
+            foreach (var row in dataSheet.preview_data)
+            {
+                foreach (var val in row.Values)
+                {
+                    var text = val?.ToString() ?? "";
+                    if (string.IsNullOrEmpty(summary.local_currency) &&
+                        (text.Equals("CNY", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("USD", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("EUR", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        summary.local_currency = text;
+                    }
+                }
+            }
+
+            // 通过 column_headers 找到列号，再用 col_{N} 作为 key
+            var ledgerColEntry = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Lgr", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     h.Value.IndexOf("Ledger", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            var accountColEntry = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Account", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            var accountSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            var ledgerKey = ledgerColEntry.Key > 0 ? $"col_{ledgerColEntry.Key}" : null;
+            var accountKey = accountColEntry.Key > 0 ? $"col_{accountColEntry.Key}" : null;
+
+            foreach (var row in dataSheet.full_data)
+            {
+                if (ledgerKey != null && row.ContainsKey(ledgerKey))
+                {
+                    var ledgerVal = row[ledgerKey]?.ToString() ?? "";
+                    if (ledgerVal.Equals("AR", StringComparison.OrdinalIgnoreCase))
+                        summary.ar_count++;
+                    else if (ledgerVal.Equals("AP", StringComparison.OrdinalIgnoreCase))
+                        summary.ap_count++;
+                }
+
+                if (accountKey != null && row.ContainsKey(accountKey))
+                {
+                    var acctVal = row[accountKey]?.ToString() ?? "";
+                    if (!string.IsNullOrWhiteSpace(acctVal) &&
+                        acctVal.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) < 0 &&
+                        acctVal.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        accountSet.Add(acctVal);
+                    }
+                }
+            }
+
+
+            summary.unique_accounts = accountSet.Count;
+            summary.transaction_count = dataSheet.non_empty_row_count;
+        }
+    }
+}
