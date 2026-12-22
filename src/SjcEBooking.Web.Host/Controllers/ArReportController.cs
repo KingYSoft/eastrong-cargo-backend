@@ -82,7 +82,7 @@ namespace SjcEBooking.Web.Host.Controllers
             }
 
             var result = await _arReportApplication.UploadAndRecognize(
-                fileInputs, import_year, import_week);
+                fileInputs, week);
 
             return new JsonResponse<ArReportUploadOutput>
             {

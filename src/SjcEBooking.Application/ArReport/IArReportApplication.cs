@@ -14,12 +14,11 @@ namespace SjcEBooking.Application.ArReport
         /// <summary>
         /// 上传并识别多个AR报表Excel文件
         /// 返回每个文件的识别结果和解析数据
-        /// import_year/import_week 不传时自动计算当前ISO周
+        /// week 参数格式: "Week 51 (Dec 14 – Dec 20)"，不传时自动计算当前ISO周
         /// </summary>
         Task<ArReportUploadOutput> UploadAndRecognize(
             List<ArReportFileInput> files,
-            int? import_year = null,
-            int? import_week = null);
+            string week = null);
 
         /// <summary>
         /// 分页查询上传历史记录
