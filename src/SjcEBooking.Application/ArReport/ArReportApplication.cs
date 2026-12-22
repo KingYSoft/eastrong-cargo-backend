@@ -1304,7 +1304,7 @@ namespace SjcEBooking.Application.ArReport
                     pk = Guid.NewGuid().ToString(),
                     org_detail = accountCol.Key > 0
                         ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
-                        : orgHeaderPk,
+                        : null,
                     aas_account_code = accountCol.Key > 0
                         ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
                         : null,
