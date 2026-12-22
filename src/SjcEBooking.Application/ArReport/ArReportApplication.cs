@@ -202,17 +202,19 @@ namespace SjcEBooking.Application.ArReport
                     System.Globalization.CultureInfo.InvariantCulture);
             }
 
-            // 跨年处理: 如果开始日期月份是12月但解析出来的日期比当前日期早很多，
-            // 或者结束日期月份是1月而开始日期月份是12月，需要调整年份
-            if (weekStart.Month == 12 && now.Month <= 6)
+            // 跨年处理: 通过 weekEnd 月份 < weekStart 月份判断是否跨年
+            // 例如 "Week 1 (Dec 28 – Jan 3)" → weekStart=Dec 28, weekEnd=Jan 3
+            // weekEnd.Month(1) < weekStart.Month(12) → 跨年，weekEnd需加一年
+            if (weekEnd.Month < weekStart.Month)
             {
-                // Dec 14 属于上一年
-                weekStart = weekStart.AddYears(-1);
-            }
-            if (weekEnd.Month == 1 && weekStart.Month == 12)
-            {
-                // 结束日期属于下一年
                 weekEnd = weekEnd.AddYears(1);
+            }
+            // 如果 weekStart 在未来（比当前日期晚超过30天），说明年份推断错误，应减一年
+            if (weekStart > now.AddDays(30))
+            {
+                weekStart = weekStart.AddYears(-1);
+                if (weekEnd.Year > weekStart.Year + 1)
+                    weekEnd = weekEnd.AddYears(-1);
             }
 
             // 从 weekStart 推断 ISO year（ISO周可能跨年）
@@ -230,14 +232,17 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArImportLogRepository.GetAllReadonly();
 
-            if (input.import_year.HasValue)
+            // 只查活跃记录
+            query = query.Where(x => x.is_active == 1);
+
+            if (input.import_year.HasValue && input.import_year.Value > 0)
                 query = query.Where(x => x.import_year == input.import_year.Value);
 
-            if (input.import_week.HasValue)
+            if (input.import_week.HasValue && input.import_week.Value > 0)
                 query = query.Where(x => x.import_week == input.import_week.Value);
 
             if (!string.IsNullOrWhiteSpace(input.import_status))
-                query = query.Where(x => x.import_status == input.import_status);
+                query = query.Where(x => x.import_status.ToLower() == input.import_status.ToLower());
 
             if (!string.IsNullOrWhiteSpace(input.import_batch_no))
                 query = query.Where(x => x.import_batch_no != null && x.import_batch_no.Contains(input.import_batch_no));
@@ -532,14 +537,17 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArImportLogRepository.GetAllReadonly();
 
-            if (input.import_year.HasValue)
+            // 只查活跃记录
+            query = query.Where(x => x.is_active == 1);
+
+            if (input.import_year.HasValue && input.import_year.Value > 0)
                 query = query.Where(x => x.import_year == input.import_year.Value);
 
-            if (input.import_week.HasValue)
+            if (input.import_week.HasValue && input.import_week.Value > 0)
                 query = query.Where(x => x.import_week == input.import_week.Value);
 
             if (!string.IsNullOrWhiteSpace(input.import_status))
-                query = query.Where(x => x.import_status == input.import_status);
+                query = query.Where(x => x.import_status.ToLower() == input.import_status.ToLower());
 
             if (!string.IsNullOrWhiteSpace(input.import_batch_no))
                 query = query.Where(x => x.import_batch_no != null && x.import_batch_no.Contains(input.import_batch_no));
@@ -1090,7 +1098,7 @@ namespace SjcEBooking.Application.ArReport
 
 
         /// <summary>
-        /// 保存导入数据到数据库：先写 AR_IMPORT_LOG，再按报表类型写入对应目标表
+        /// 保存导入数据到数据库：先按报表类型写入对应目标表，最后写 AR_IMPORT_LOG 汇总记录
         /// </summary>
         private async Task SaveImportDataAsync(
             ArReportUploadOutput output,
@@ -1294,7 +1302,9 @@ namespace SjcEBooking.Application.ArReport
                 var entity = new AR_AGING_SUMMARY
                 {
                     pk = Guid.NewGuid().ToString(),
-                    org_detail = orgHeaderPk,
+                    org_detail = accountCol.Key > 0
+                        ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
+                        : orgHeaderPk,
                     aas_account_code = accountCol.Key > 0
                         ? row.GetValueOrDefault($"col_{accountCol.Key}")?.ToString()
                         : null,
@@ -1742,6 +1752,20 @@ namespace SjcEBooking.Application.ArReport
                     {
                         summary.account_code = text;
                     }
+
+                    // 提取币种代码（CNY/USD/EUR等常见3字母币种）
+                    if (string.IsNullOrEmpty(summary.currency) &&
+                        (text.Equals("CNY", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("USD", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("EUR", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("GBP", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("HKD", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("JPY", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("SGD", StringComparison.OrdinalIgnoreCase) ||
+                         text.Equals("AUD", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        summary.currency = text;
+                    }
                 }
             }
 
@@ -1836,34 +1860,32 @@ namespace SjcEBooking.Application.ArReport
                 }
             }
 
-            // 从完整数据中查找总余额
-            foreach (var row in dataSheet.full_data)
+            // 通过 column_headers 定位 "Balance"/"Total" 列，再从数据行提取数值
+            var balanceCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Balance", StringComparison.OrdinalIgnoreCase) >= 0);
+            var totalCol = dataSheet.column_headers.FirstOrDefault(
+                h => h.Value.IndexOf("Total", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            // 优先用 Balance 列，其次用 Total 列
+            var targetCol = balanceCol.Key > 0 ? balanceCol : totalCol;
+            if (targetCol.Key > 0)
             {
-                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
-                if (string.IsNullOrEmpty(summary.total_balance) &&
-                    (allValues.IndexOf("Balance", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                     allValues.IndexOf("Total", StringComparison.OrdinalIgnoreCase) >= 0))
+                var balanceKey = $"col_{targetCol.Key}";
+                decimal maxVal = 0;
+                foreach (var row in dataSheet.full_data)
                 {
-                    var rowHasBalance = row.Values.Any(v =>
-                        (v?.ToString() ?? "").IndexOf("Balance", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        (v?.ToString() ?? "").IndexOf("Total", StringComparison.OrdinalIgnoreCase) >= 0);
-                    if (rowHasBalance)
+                    if (row.ContainsKey(balanceKey))
                     {
-                        var allNumbers = System.Text.RegularExpressions.Regex.Matches(
-                            allValues, @"[\d,]+\.?\d*");
-                        decimal maxVal = 0;
-                        foreach (System.Text.RegularExpressions.Match m in allNumbers)
+                        var parsed = ParseDecimal(row[balanceKey]?.ToString());
+                        if (parsed.HasValue && parsed.Value > maxVal)
                         {
-                            if (decimal.TryParse(m.Value.Replace(",", ""), out var num) && num > maxVal)
-                            {
-                                maxVal = num;
-                            }
-                        }
-                        if (maxVal > 0)
-                        {
-                            summary.total_balance = maxVal.ToString("N2");
+                            maxVal = parsed.Value;
                         }
                     }
+                }
+                if (maxVal > 0)
+                {
+                    summary.total_balance = maxVal.ToString("N2");
                 }
             }
 
@@ -2016,6 +2038,7 @@ namespace SjcEBooking.Application.ArReport
 
             // ===== 1. 导入汇总 =====
             var importLogQuery = _repositoryService.ArImportLogRepository.GetAllReadonly();
+            importLogQuery = importLogQuery.Where(x => x.is_active == 1);
             if (input.import_year.HasValue)
                 importLogQuery = importLogQuery.Where(x => x.import_year == input.import_year.Value);
             if (input.import_week.HasValue)
