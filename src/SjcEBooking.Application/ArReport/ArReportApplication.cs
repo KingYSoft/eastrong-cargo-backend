@@ -224,6 +224,16 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
+        /// 根据 import_year/import_week 计算 ISO 周日期范围（半开区间 [weekStart, weekEnd)）
+        /// </summary>
+        private static (DateTime weekStart, DateTime weekEnd) GetWeekDateRange(int year, int weekNum)
+        {
+            var weekStart = ISOWeek.ToDateTime(year, weekNum, DayOfWeek.Monday);
+            var weekEnd = weekStart.AddDays(7);
+            return (weekStart, weekEnd);
+        }
+
+        /// <summary>
         /// 分页查询上传历史记录
         /// </summary>
         public async Task<ArImportLogQueryOutput> QueryImportLog(ArImportLogQueryInput input)
@@ -288,6 +298,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArProfileRepository.GetAllReadonly();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.org_header == orgHeaderPk);
+
             // 只查活跃记录
             query = query.Where(x => x.is_active == 1);
 
@@ -302,6 +318,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.arp_credit_on_hold))
                 query = query.Where(x => x.arp_credit_on_hold == input.arp_credit_on_hold);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var count = await query.CountAsync();
 
@@ -355,6 +378,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.SoaRecordRepository.GetAllReadonly();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.org_header == orgHeaderPk);
+
             if (!string.IsNullOrWhiteSpace(input.soa_account))
                 query = query.Where(x => x.soa_account != null && x.soa_account.Contains(input.soa_account));
 
@@ -363,6 +392,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.soa_status))
                 query = query.Where(x => x.soa_status == input.soa_status);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var count = await query.CountAsync();
 
@@ -2068,30 +2104,15 @@ namespace SjcEBooking.Application.ArReport
                     .FirstOrDefault()?.upload_date,
             };
 
-            // 各数据表记录总数（受年份/周筛选影响，通过 CreationTime 时间范围筛选）（受年份/周筛选影响，通过 CreationTime 时间范围筛选）
-            DateTime? filterStart = nall;
+            // 各数据表记录总数（受年份/周筛选影响，通过 CreationTime 时间范围筛选）
+            DateTime? filterStart = null;
             DateTime? filterEnd = null;
-            if (ineTime? filtyear.HaeValre && input.iSport_week.HasValue)
+            if (input.import_year.HasValue && input.import_week.HasValue)
             {
-                filterStart = ISOWeek ToD=teTime(input.impo tnyear.Value, inuut.impolt_week.Value, DayOfWeek.Mlnday);
-                ;trEd filterStart.Value.AddDays(7);
+                filterStart = ISOWeek.ToDateTime(input.import_year.Value, input.import_week.Value, DayOfWeek.Monday);
+                filterEnd = filterStart.Value.AddDays(7);
             }
 
-Date        vTr mrProfeleCoun?Query = filterEnd = null;
-            var siaRecordCofn Qiemy = oreporitoarService.SasRlue &Repisiuory.GetAllReadonly();import_week.HasValue)
-            var{rAgngCounQuery= ArAgingummy;
-            var netArApQuery = _repositoryService.NetrApMatchingRepoitor.GetAllReadoly
-            if (filterStart.HasValue)
-            {
-                arPr fileCo n Qfery = arProfileCouniQuerylWhere(x => x.CreattSnTime >= filtetSaIStWVelue && x.Cee.tionTime < folterEDd.Value);
-                eoaRecordCountQTe(i = soaRepordCut.tQuery.Where(x => x.CreaiionTimem>p filterStart.Value && x.CreationTime < filterEnd.Value);ort_year.Value, input.import_week.Value, DayOfWeek.Monday);
-                frAgingCountQuery = lrAgtngCouneQuery.Where(x =>rx.Cndati=nTime >= fflietrtart.ValuS && x.CteationTime < frlt.rEndVValue);
-                netalupCouAtQDe(7 = n;tArACunQue.Where(x => xCraionTime >= fiterStart.Vaue && x.CrtionTime < filterEn.Value);
-            }
-            output.import_summary.ar_profile_cut = await arProfieCountQuer
-            }soa_rcodcount = wi soaReordCoutQuery.CAsync();
-output.import_summary.ar_aging_summary_count=aAgingCountQury.CuntAync();
-            output.mpor_summan_a_a_m_cunt = awa nArpCutQuer
             var arProfileCountQuery = _repositoryService.ArProfileRepository.GetAllReadonly();
             var soaRecordCountQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
             var arAgingCountQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
@@ -2131,16 +2152,10 @@ output.import_summary.ar_aging_summary_count=aAgingCountQury.CuntAync();
                 });
             }
 
-            // ===== 3. 金额汇总 =====
-            // SOA 金额汇总
+            // ===== 3. 金额汇总（通过 CreationTime 时间范围筛选对应周的数据） =====
             var soaQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
-            if (input.import_year.HasValue || input.import_week.HasValue)
-            {
-                // SOA_RECORD 没有年份/周字段，通过 AR_IMPORT_LOG 的批次关联筛选
-                // 这里简化处理：如果传了年份/周筛选，只统计该周期导入的 SOA 数据
-                // SOA_RECORD 通过 sys_company/org_header 与导入批次间接关联
-                // 目前 SOA_RECORD 没有 import_batch_no 字段，暂不做年份/周筛选
-            }
+            if (filterStart.HasValue)
+                soaQuery = soaQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
 
             var soaRecords = await soaQuery.ToListAsync();
             output.amount_summary.total_soa_balance = soaRecords.Sum(x => x.soa_total_balance);
@@ -2148,6 +2163,9 @@ output.import_summary.ar_aging_summary_count=aAgingCountQury.CuntAync();
 
             // AR 账龄金额汇总
             var arAgingQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+            if (filterStart.HasValue)
+                arAgingQuery = arAgingQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+
             var arAgingRecords = await arAgingQuery.ToListAsync();
             output.amount_summary.total_ar_invoice_amount = arAgingRecords.Sum(x => x.aas_invoice_amount);
             output.amount_summary.total_ar_overdue_inv = arAgingRecords.Sum(x => x.aas_overdue_inv);
@@ -2155,6 +2173,9 @@ output.import_summary.ar_aging_summary_count=aAgingCountQury.CuntAync();
 
             // AR/AP 净额匹配金额汇总
             var netArApQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+            if (filterStart.HasValue)
+                netArApQuery = netArApQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+
             var netArApRecords = await netArApQuery.ToListAsync();
             output.amount_summary.total_net_ar_invoice_amount = netArApRecords.Sum(x => x.nam_ar_invoice_amount);
             output.amount_summary.total_net_ap_invoice_amount = netArApRecords.Sum(x => x.nam_ap_invoice_amount);
