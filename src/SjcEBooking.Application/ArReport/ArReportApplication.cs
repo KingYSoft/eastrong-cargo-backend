@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using SjcEBooking.Application.ArReport.Dto;
 using SjcEBooking.DomainService.Authorization.Session;
@@ -137,6 +138,59 @@ namespace SjcEBooking.Application.ArReport
             await SaveImportDataAsync(output, recognizedResults);
 
             return output;
+        }
+
+        /// <summary>
+        /// 分页查询上传历史记录
+        /// </summary>
+        public async Task<ArImportLogQueryOutput> QueryImportLog(ArImportLogQueryInput input)
+        {
+            input ??= new();
+
+            var query = _repositoryService.ArImportLogRepository.GetAllReadonly();
+
+            if (input.import_year.HasValue)
+                query = query.Where(x => x.import_year == input.import_year.Value);
+
+            if (input.import_week.HasValue)
+                query = query.Where(x => x.import_week == input.import_week.Value);
+
+            if (!string.IsNullOrWhiteSpace(input.import_status))
+                query = query.Where(x => x.import_status == input.import_status);
+
+            if (!string.IsNullOrWhiteSpace(input.import_batch_no))
+                query = query.Where(x => x.import_batch_no.Contains(input.import_batch_no));
+
+            var count = await query.CountAsync();
+
+            var rows = await query
+                .OrderByDescending(x => x.upload_date)
+                .ThenByDescending(x => x.Id)
+                .Skip(input.SkipCount)
+                .Take(input.MaxResultCount)
+                .Select(x => new ArImportLogDto
+                {
+                    Id = x.Id,
+                    pk = x.pk,
+                    import_batch_no = x.import_batch_no,
+                    import_year = x.import_year,
+                    import_week = x.import_week,
+                    upload_date = x.upload_date,
+                    main_details_rows = x.main_details_rows,
+                    statement_rows = x.statement_rows,
+                    outstanding_ar_rows = x.outstanding_ar_rows,
+                    net_ar_ap_rows = x.net_ar_ap_rows,
+                    detail_rows = x.detail_rows,
+                    operator_name = x.operator_name,
+                    import_status = x.import_status,
+                    error_message = x.error_message,
+                    is_active = x.is_active,
+                    create_user = x.create_user,
+                    CreationTime = x.CreationTime,
+                })
+                .ToListAsync();
+
+            return new ArImportLogQueryOutput(count, rows);
         }
 
         /// <summary>

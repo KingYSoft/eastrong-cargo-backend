@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Abp.Application.Services.Dto;
+using SjcEBooking.Application.Common.Dto;
 
 namespace SjcEBooking.Application.ArReport.Dto
 {
@@ -188,5 +190,66 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// 非空数据行数
         /// </summary>
         public int non_empty_row_count { get; set; }
+    }
+
+    /// <summary>
+    /// 上传历史分页查询输入
+    /// </summary>
+    public class ArImportLogQueryInput : QueryPageInput
+    {
+        /// <summary>
+        /// 导入年份筛选
+        /// </summary>
+        public int? import_year { get; set; }
+
+        /// <summary>
+        /// 导入周数筛选
+        /// </summary>
+        public int? import_week { get; set; }
+
+        /// <summary>
+        /// 导入状态筛选
+        /// </summary>
+        public string import_status { get; set; }
+
+        /// <summary>
+        /// 批次号筛选
+        /// </summary>
+        public string import_batch_no { get; set; }
+    }
+
+    /// <summary>
+    /// 上传历史分页查询输出
+    /// </summary>
+    public class ArImportLogQueryOutput : PagedResultDto<ArImportLogDto>
+    {
+        public ArImportLogQueryOutput() { }
+
+        public ArImportLogQueryOutput(int totalCount, IReadOnlyList<ArImportLogDto> items)
+            : base(totalCount, items) { }
+    }
+
+    /// <summary>
+    /// 上传历史记录DTO
+    /// </summary>
+    public class ArImportLogDto
+    {
+        public long Id { get; set; }
+        public string pk { get; set; }
+        public string import_batch_no { get; set; }
+        public int? import_year { get; set; }
+        public int? import_week { get; set; }
+        public DateTime? upload_date { get; set; }
+        public int? main_details_rows { get; set; }
+        public int? statement_rows { get; set; }
+        public int? outstanding_ar_rows { get; set; }
+        public int? net_ar_ap_rows { get; set; }
+        public int? detail_rows { get; set; }
+        public string operator_name { get; set; }
+        public string import_status { get; set; }
+        public string error_message { get; set; }
+        public int is_active { get; set; }
+        public string create_user { get; set; }
+        public DateTime CreationTime { get; set; }
     }
 }

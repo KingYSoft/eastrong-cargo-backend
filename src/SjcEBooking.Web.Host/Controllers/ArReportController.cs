@@ -89,5 +89,21 @@ namespace SjcEBooking.Web.Host.Controllers
                 Data = result
             };
         }
+
+        /// <summary>
+        /// 分页查询AR报表上传历史记录
+        /// 支持按 import_year、import_week、import_status、import_batch_no 筛选
+        /// </summary>
+        [HttpGet]
+        [Route("import-log")]
+        public async Task<JsonResponse<ArImportLogQueryOutput>> QueryImportLog(
+            [FromQuery] ArImportLogQueryInput input)
+        {
+            var result = await _arReportApplication.QueryImportLog(input);
+            return new JsonResponse<ArImportLogQueryOutput>
+            {
+                Data = result
+            };
+        }
     }
 }

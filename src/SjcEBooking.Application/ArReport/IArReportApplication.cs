@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Abp.Application.Services.Dto;
 using SjcEBooking.Application.ArReport.Dto;
 
 namespace SjcEBooking.Application.ArReport
@@ -19,5 +20,10 @@ namespace SjcEBooking.Application.ArReport
             List<ArReportFileInput> files,
             int? import_year = null,
             int? import_week = null);
+
+        /// <summary>
+        /// 分页查询上传历史记录
+        /// </summary>
+        Task<ArImportLogQueryOutput> QueryImportLog(ArImportLogQueryInput input);
     }
 }
