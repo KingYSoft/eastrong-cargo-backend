@@ -445,6 +445,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
 
+            // 组织隔离（AR_AGING_SUMMARY 的 org_detail 存储的是 org_header_pk）
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.org_detail == orgHeaderPk);
+
             if (!string.IsNullOrWhiteSpace(input.aas_account_code))
                 query = query.Where(x => x.aas_account_code != null && x.aas_account_code.Contains(input.aas_account_code));
 
@@ -459,6 +465,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.aas_period))
                 query = query.Where(x => x.aas_period == input.aas_period);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var count = await query.CountAsync();
 
@@ -511,6 +524,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.sys_company == orgHeaderPk);
+
             if (!string.IsNullOrWhiteSpace(input.nam_ar_account))
                 query = query.Where(x => x.nam_ar_account != null && x.nam_ar_account.Contains(input.nam_ar_account));
 
@@ -525,6 +544,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.nam_job_number))
                 query = query.Where(x => x.nam_job_number != null && x.nam_job_number.Contains(input.nam_job_number));
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var count = await query.CountAsync();
 
@@ -670,6 +696,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArProfileRepository.GetAllReadonly();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.org_header == orgHeaderPk);
+
             // 只查活跃记录
             query = query.Where(x => x.is_active == 1);
 
@@ -684,6 +716,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.arp_credit_on_hold))
                 query = query.Where(x => x.arp_credit_on_hold == input.arp_credit_on_hold);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var rows = await query
                 .OrderByDescending(x => x.Id)
@@ -790,6 +829,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.SoaRecordRepository.GetAllReadonly();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.org_header == orgHeaderPk);
+
             if (!string.IsNullOrWhiteSpace(input.soa_account))
                 query = query.Where(x => x.soa_account != null && x.soa_account.Contains(input.soa_account));
 
@@ -798,6 +843,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.soa_status))
                 query = query.Where(x => x.soa_status == input.soa_status);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var rows = await query
                 .OrderByDescending(x => x.Id)
@@ -888,6 +940,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
 
+            // 组织隔离（AR_AGING_SUMMARY 的 org_detail 存储的是 org_header_pk）
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.org_detail == orgHeaderPk);
+
             if (!string.IsNullOrWhiteSpace(input.aas_account_code))
                 query = query.Where(x => x.aas_account_code != null && x.aas_account_code.Contains(input.aas_account_code));
 
@@ -902,6 +960,26 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.aas_period))
                 query = query.Where(x => x.aas_period == input.aas_period);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
+
+            if (!string.IsNullOrWhiteSpace(input.aas_aging_method))
+                query = query.Where(x => x.aas_aging_method == input.aas_aging_method);
+
+            if (!string.IsNullOrWhiteSpace(input.aas_period))
+                query = query.Where(x => x.aas_period == input.aas_period);
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var rows = await query
                 .OrderByDescending(x => x.Id)
@@ -1009,6 +1087,12 @@ namespace SjcEBooking.Application.ArReport
 
             var query = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.sys_company == orgHeaderPk);
+
             if (!string.IsNullOrWhiteSpace(input.nam_ar_account))
                 query = query.Where(x => x.nam_ar_account != null && x.nam_ar_account.Contains(input.nam_ar_account));
 
@@ -1023,6 +1107,13 @@ namespace SjcEBooking.Application.ArReport
 
             if (!string.IsNullOrWhiteSpace(input.nam_job_number))
                 query = query.Where(x => x.nam_job_number != null && x.nam_job_number.Contains(input.nam_job_number));
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
 
             var rows = await query
                 .OrderByDescending(x => x.Id)
@@ -1930,21 +2021,68 @@ namespace SjcEBooking.Application.ArReport
             if (targetCol.Key > 0)
             {
                 var balanceKey = $"col_{targetCol.Key}";
-                decimal maxVal = 0;
-                foreach (var row in dataSheet.full_data)
+                // 优先取最后一行的值（SOA 的 Balance 列通常是累计余额，最后一行即总余额）
+                decimal? lastVal = null;
+                for (int i = dataSheet.full_data.Count - 1; i >= 0; i--)
                 {
+                    var row = dataSheet.full_data[i];
                     if (row.ContainsKey(balanceKey))
                     {
                         var parsed = ParseDecimal(row[balanceKey]?.ToString());
-                        if (parsed.HasValue && parsed.Value > maxVal)
+                        if (parsed.HasValue)
                         {
-                            maxVal = parsed.Value;
+                            lastVal = parsed;
+                            break;
                         }
                     }
                 }
-                if (maxVal > 0)
+
+                if (lastVal.HasValue && lastVal.Value > 0)
                 {
-                    summary.total_balance = maxVal.ToString("N2");
+                    summary.total_balance = lastVal.Value.ToString("N2");
+                }
+                else
+                {
+                    // 备选：取最大值
+                    decimal maxVal = 0;
+                    foreach (var row in dataSheet.full_data)
+                    {
+                        if (row.ContainsKey(balanceKey))
+                        {
+                            var parsed = ParseDecimal(row[balanceKey]?.ToString());
+                            if (parsed.HasValue && parsed.Value > maxVal)
+                            {
+                                maxVal = parsed.Value;
+                            }
+                        }
+                    }
+                    if (maxVal > 0)
+                    {
+                        summary.total_balance = maxVal.ToString("N2");
+                    }
+                }
+            }
+
+            // 通过 column_headers 定位 "Cur"/"Currency" 列，提取币种
+            if (string.IsNullOrEmpty(summary.currency))
+            {
+                var currencyCol = dataSheet.column_headers.FirstOrDefault(
+                    h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0);
+                if (currencyCol.Key > 0)
+                {
+                    var currencyKey = $"col_{currencyCol.Key}";
+                    foreach (var row in dataSheet.full_data)
+                    {
+                        if (row.ContainsKey(currencyKey))
+                        {
+                            var currencyVal = row[currencyKey]?.ToString();
+                            if (!string.IsNullOrWhiteSpace(currencyVal))
+                            {
+                                summary.currency = currencyVal;
+                                break;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -2130,10 +2268,23 @@ namespace SjcEBooking.Application.ArReport
                 filterEnd = filterStart.Value.AddDays(7);
             }
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+
             var arProfileCountQuery = _repositoryService.ArProfileRepository.GetAllReadonly();
             var soaRecordCountQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
             var arAgingCountQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
             var netArApCountQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+            {
+                arProfileCountQuery = arProfileCountQuery.Where(x => x.org_header == orgHeaderPk);
+                soaRecordCountQuery = soaRecordCountQuery.Where(x => x.org_header == orgHeaderPk);
+                arAgingCountQuery = arAgingCountQuery.Where(x => x.org_detail == orgHeaderPk);
+                netArApCountQuery = netArApCountQuery.Where(x => x.sys_company == orgHeaderPk);
+            }
+
             if (filterStart.HasValue)
             {
                 arProfileCountQuery = arProfileCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
@@ -2171,6 +2322,8 @@ namespace SjcEBooking.Application.ArReport
 
             // ===== 3. 金额汇总（通过 CreationTime 时间范围筛选对应周的数据） =====
             var soaQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                soaQuery = soaQuery.Where(x => x.org_header == orgHeaderPk);
             if (filterStart.HasValue)
                 soaQuery = soaQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
 
@@ -2180,6 +2333,8 @@ namespace SjcEBooking.Application.ArReport
 
             // AR 账龄金额汇总
             var arAgingQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                arAgingQuery = arAgingQuery.Where(x => x.org_detail == orgHeaderPk);
             if (filterStart.HasValue)
                 arAgingQuery = arAgingQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
 
@@ -2190,6 +2345,8 @@ namespace SjcEBooking.Application.ArReport
 
             // AR/AP 净额匹配金额汇总
             var netArApQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                netArApQuery = netArApQuery.Where(x => x.sys_company == orgHeaderPk);
             if (filterStart.HasValue)
                 netArApQuery = netArApQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
 
