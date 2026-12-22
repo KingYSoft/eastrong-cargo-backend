@@ -314,8 +314,7 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string soa_status { get; set; }
         public int? import_year { get; set; }
         public int? import_week { get; set; }
-        public int? import_year { get; set; }
-        public int? import_week { get; set; }
+
     }
 
     public class SoaRecordQueryOutput : PagedResultDto<SoaRecordDto>
