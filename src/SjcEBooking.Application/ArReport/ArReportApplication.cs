@@ -1135,27 +1135,7 @@ namespace SjcEBooking.Application.ArReport
             var detailRows = (mainDetailsRows ?? 0) + (statementRows ?? 0) +
                              (outstandingArRows ?? 0) + (netArApRows ?? 0);
 
-            // 1. 保存 AR_IMPORT_LOG
-            var importLog = new AR_IMPORT_LOG
-            {
-                pk = Guid.NewGuid().ToString(),
-                import_batch_no = output.import_batch_no,
-                import_year = output.import_year,
-                import_week = output.import_week,
-                upload_date = DateTime.UtcNow,
-                main_details_rows = mainDetailsRows,
-                statement_rows = statementRows,
-                outstanding_ar_rows = outstandingArRows,
-                net_ar_ap_rows = netArApRows,
-                detail_rows = detailRows > 0 ? detailRows : (int?)null,
-                operator_name = operatorName,
-                import_status = "imported",
-                is_active = 1,
-                create_user = operatorName,
-            };
-            await _repositoryService.ArImportLogRepository.InsertAsync(importLog);
-
-            // 2. 按报表类型保存数据到对应目标表
+            // 1. 按报表类型保存数据到对应目标表
             foreach (var result in recognizedResults)
             {
                 if (!result.is_recognized || result.is_duplicate)
@@ -1177,6 +1157,26 @@ namespace SjcEBooking.Application.ArReport
                         break;
                 }
             }
+
+            // 2. 保存 AR_IMPORT_LOG（汇总记录，最后写入）
+            var importLog = new AR_IMPORT_LOG
+            {
+                pk = Guid.NewGuid().ToString(),
+                import_batch_no = output.import_batch_no,
+                import_year = output.import_year,
+                import_week = output.import_week,
+                upload_date = DateTime.UtcNow,
+                main_details_rows = mainDetailsRows,
+                statement_rows = statementRows,
+                outstanding_ar_rows = outstandingArRows,
+                net_ar_ap_rows = netArApRows,
+                detail_rows = detailRows > 0 ? detailRows : (int?)null,
+                operator_name = operatorName,
+                import_status = "imported",
+                is_active = 1,
+                create_user = operatorName,
+            };
+            await _repositoryService.ArImportLogRepository.InsertAsync(importLog);
 
             await CurrentUnitOfWork.SaveChangesAsync();
         }
