@@ -5,7 +5,7 @@ namespace SjcEBooking.Application.Dashboard
 {
     public interface IDashboardApplication : ISjcEBookingApplicationBase
     {
-        Task<DashboardBookingAnalysisOutput> GetBookingAnalysis(string period, int months = 12);
+        Task<DashboardBookingAnalysisOutput> GetBookingAnalysis(string period);
 
         /// <summary>
         /// 查询当前组织最近创建的 Booking。

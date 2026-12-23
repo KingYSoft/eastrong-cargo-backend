@@ -20,13 +20,11 @@ namespace SjcEBooking.Web.Host.Controllers
 
         [HttpGet]
         [Route("booking-analysis")]
-        public async Task<JsonResponse<DashboardBookingAnalysisOutput>> BookingAnalysis(
-            [FromQuery] string period = "lastMonth",
-            [FromQuery] int months = 12)
+        public async Task<JsonResponse<DashboardBookingAnalysisOutput>> BookingAnalysis([FromQuery] string period = "lastMonth")
         {
             return new JsonResponse<DashboardBookingAnalysisOutput>
             {
-                Data = await _dashboardApplication.GetBookingAnalysis(period, months),
+                Data = await _dashboardApplication.GetBookingAnalysis(period),
             };
         }
 
