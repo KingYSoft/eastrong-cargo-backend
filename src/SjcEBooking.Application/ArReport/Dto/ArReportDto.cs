@@ -734,44 +734,25 @@ namespace SjcEBooking.Application.ArReport.Dto
     public class NetArApMatchingStatisticsOutput
     {
         /// <summary>
-        /// 按币种+匹配状态+AR账户分组的统计列表
+
+        /// 运单数（总记录数）
         /// </summary>
-        public List<NetArApMatchingStatisticsItem> items { get; set; } = new List<NetArApMatchingStatisticsItem>();
+        public int shipments_count { get; set; }
 
         /// <summary>
-        /// 总记录数
+        /// AR总额
         /// </summary>
-        public int total_count { get; set; }
+        public decimal? total_ar { get; set; }
 
         /// <summary>
-        /// AR发票金额总计
+        /// AP总额
         /// </summary>
-        public decimal? total_ar_invoice_amount { get; set; }
+        public decimal? total_ap { get; set; }
 
         /// <summary>
-        /// AP发票金额总计
+        /// 净额（total_ar - total_ap）
         /// </summary>
-        public decimal? total_ap_invoice_amount { get; set; }
-
-        /// <summary>
-        /// 净额总计
-        /// </summary>
-        public decimal? total_net_amount { get; set; }
-
-        /// <summary>
-        /// AR本地金额总计
-        /// </summary>
-        public decimal? total_ar_local_amount { get; set; }
-
-        /// <summary>
-        /// AP本地金额总计
-        /// </summary>
-        public decimal? total_ap_local_amount { get; set; }
-
-        /// <summary>
-        /// 净额本地总计
-        /// </summary>
-        public decimal? total_net_local_amount { get; set; }
+        public decimal? net { get; set; }
     }
 
     /// <summary>
