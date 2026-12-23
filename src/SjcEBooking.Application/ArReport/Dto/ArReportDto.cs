@@ -697,7 +697,7 @@ namespace SjcEBooking.Application.ArReport.Dto
     // ========== NET_AR_AP_MATCHING 统计 ==========
 
     /// <summary>
-    /// Net AR&AP 匹配统计查询输入
+    /// Net AR&amp;AP 匹配统计查询输入
     /// 按币种、匹配状态、AR账户三个条件筛选并分组统计
     /// </summary>
     public class NetArApMatchingStatisticsInput
@@ -729,7 +729,7 @@ namespace SjcEBooking.Application.ArReport.Dto
     }
 
     /// <summary>
-    /// Net AR&AP 匹配统计输出
+    /// Net AR&amp;AP 匹配统计输出
     /// </summary>
     public class NetArApMatchingStatisticsOutput
     {

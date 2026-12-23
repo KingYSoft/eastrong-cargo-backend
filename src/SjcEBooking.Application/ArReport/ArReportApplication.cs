@@ -1606,7 +1606,7 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// 保存 Net AR&AP 数据到 NET_AR_AP_MATCHING 表
+        /// 保存 Net AR&amp;AP 数据到 NET_AR_AP_MATCHING 表
         /// </summary>
         private async Task SaveNetArApAsync(
             ArReportFileRecognizeOutput result,
