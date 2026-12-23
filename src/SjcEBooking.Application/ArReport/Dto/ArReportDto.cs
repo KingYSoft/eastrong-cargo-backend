@@ -467,6 +467,60 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// ISO周数筛选（不传则统计全部）
         /// </summary>
         public int? import_week { get; set; }
+
+        /// <summary>
+        /// 时间段筛选：lastMonth, last3Months, thisYear, lastYear, all
+        /// 与 import_year/import_week 叠加生效
+        /// </summary>
+        public string period { get; set; }
+
+        /// <summary>
+        /// 币种筛选（如 USD, CNY 等）
+        /// 筛选 SOA_RECORD.soa_currency / AR_AGING_SUMMARY.aas_invoice_currency / NET_AR_AP_MATCHING.nam_currency
+        /// </summary>
+        public string currency { get; set; }
+
+        /// <summary>
+        /// 分支筛选（通过 ORG_DETAIL.controlling_branch 关联）
+        /// </summary>
+        public string branch { get; set; }
+
+        /// <summary>
+        /// 账龄分析方法筛选（筛选 AR_AGING_SUMMARY.aas_aging_method）
+        /// </summary>
+        public string aging_method { get; set; }
+
+        /// <summary>
+        /// 分组方式：week（默认）, currency, branch, aging_method
+        /// </summary>
+        public string group_by { get; set; }
+
+        /// <summary>
+        /// 时间段筛选：lastMonth, last3Months, thisYear, lastYear, all
+        /// 与 import_year/import_week 叠加生效
+        /// </summary>
+        public string period { get; set; }
+
+        /// <summary>
+        /// 币种筛选（如 USD, CNY 等）
+        /// 筛选 SOA_RECORD.soa_currency / AR_AGING_SUMMARY.aas_invoice_currency / NET_AR_AP_MATCHING.nam_currency
+        /// </summary>
+        public string currency { get; set; }
+
+        /// <summary>
+        /// 分支筛选（通过 ORG_DETAIL.controlling_branch 关联）
+        /// </summary>
+        public string branch { get; set; }
+
+        /// <summary>
+        /// 账龄分析方法筛选（筛选 AR_AGING_SUMMARY.aas_aging_method）
+        /// </summary>
+        public string aging_method { get; set; }
+
+        /// <summary>
+        /// 分组方式：week（默认）, currency, branch, aging_method
+        /// </summary>
+        public string group_by { get; set; }
     }
 
     /// <summary>
