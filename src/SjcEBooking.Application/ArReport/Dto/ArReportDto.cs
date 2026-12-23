@@ -571,6 +571,142 @@ namespace SjcEBooking.Application.ArReport.Dto
         public int detail_rows { get; set; }
     }
 
+    // ========== NET_AR_AP_MATCHING 统计 ==========
+
+    /// <summary>
+    /// Net AR&AP 匹配统计查询输入
+    /// 按币种、匹配状态、AR账户三个条件筛选并分组统计
+    /// </summary>
+    public class NetArApMatchingStatisticsInput
+    {
+        /// <summary>
+        /// 币种筛选
+        /// </summary>
+        public string nam_currency { get; set; }
+
+        /// <summary>
+        /// 匹配状态筛选
+        /// </summary>
+        public string nam_match_status { get; set; }
+
+        /// <summary>
+        /// AR账户筛选
+        /// </summary>
+        public string nam_ar_account { get; set; }
+
+        /// <summary>
+        /// 年份筛选
+        /// </summary>
+        public int? import_year { get; set; }
+
+        /// <summary>
+        /// ISO周数筛选
+        /// </summary>
+        public int? import_week { get; set; }
+    }
+
+    /// <summary>
+    /// Net AR&AP 匹配统计输出
+    /// </summary>
+    public class NetArApMatchingStatisticsOutput
+    {
+        /// <summary>
+        /// 按币种+匹配状态+AR账户分组的统计列表
+        /// </summary>
+        public List<NetArApMatchingStatisticsItem> items { get; set; } = new List<NetArApMatchingStatisticsItem>();
+
+        /// <summary>
+        /// 总记录数
+        /// </summary>
+        public int total_count { get; set; }
+
+        /// <summary>
+        /// AR发票金额总计
+        /// </summary>
+        public decimal? total_ar_invoice_amount { get; set; }
+
+        /// <summary>
+        /// AP发票金额总计
+        /// </summary>
+        public decimal? total_ap_invoice_amount { get; set; }
+
+        /// <summary>
+        /// 净额总计
+        /// </summary>
+        public decimal? total_net_amount { get; set; }
+
+        /// <summary>
+        /// AR本地金额总计
+        /// </summary>
+        public decimal? total_ar_local_amount { get; set; }
+
+        /// <summary>
+        /// AP本地金额总计
+        /// </summary>
+        public decimal? total_ap_local_amount { get; set; }
+
+        /// <summary>
+        /// 净额本地总计
+        /// </summary>
+        public decimal? total_net_local_amount { get; set; }
+    }
+
+    /// <summary>
+    /// 单个分组的统计项
+    /// </summary>
+    public class NetArApMatchingStatisticsItem
+    {
+        /// <summary>
+        /// 币种
+        /// </summary>
+        public string nam_currency { get; set; }
+
+        /// <summary>
+        /// 匹配状态
+        /// </summary>
+        public string nam_match_status { get; set; }
+
+        /// <summary>
+        /// AR账户
+        /// </summary>
+        public string nam_ar_account { get; set; }
+
+        /// <summary>
+        /// 记录数
+        /// </summary>
+        public int record_count { get; set; }
+
+        /// <summary>
+        /// AR发票金额合计
+        /// </summary>
+        public decimal? total_ar_invoice_amount { get; set; }
+
+        /// <summary>
+        /// AP发票金额合计
+        /// </summary>
+        public decimal? total_ap_invoice_amount { get; set; }
+
+        /// <summary>
+        /// 净额合计
+        /// </summary>
+        public decimal? total_net_amount { get; set; }
+
+        /// <summary>
+        /// AR本地金额合计
+        /// </summary>
+        public decimal? total_ar_local_amount { get; set; }
+
+        /// <summary>
+        /// AP本地金额合计
+        /// </summary>
+        public decimal? total_ap_local_amount { get; set; }
+
+        /// <summary>
+        /// 净额本地合计
+        /// </summary>
+        public decimal? total_net_local_amount { get; set; }
+    }
+
     /// <summary>
     /// 金额汇总统计
     /// </summary>

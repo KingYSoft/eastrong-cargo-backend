@@ -2557,5 +2557,81 @@ namespace SjcEBooking.Application.ArReport
 
             return output;
         }
+
+        /// <summary>
+        /// Net AR&AP 匹配统计：按币种、匹配状态、AR账户分组统计
+        /// </summary>
+        public async Task<NetArApMatchingStatisticsOutput> GetNetArApMatchingStatistics(NetArApMatchingStatisticsInput input)
+        {
+            input ??= new NetArApMatchingStatisticsInput();
+
+            var query = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
+
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+            if (!string.IsNullOrEmpty(orgHeaderPk))
+                query = query.Where(x => x.sys_company == orgHeaderPk);
+
+            // 三个筛选条件
+            if (!string.IsNullOrWhiteSpace(input.nam_currency))
+                query = query.Where(x => x.nam_currency == input.nam_currency);
+
+            if (!string.IsNullOrWhiteSpace(input.nam_match_status))
+                query = query.Where(x => x.nam_match_status == input.nam_match_status);
+
+            if (!string.IsNullOrWhiteSpace(input.nam_ar_account))
+                query = query.Where(x => x.nam_ar_account != null && x.nam_ar_account.Contains(input.nam_ar_account));
+
+            // 按年份/周筛选（通过 CreationTime 范围）
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
+                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
+            }
+
+            var records = await query.ToListAsync();
+
+            var output = new NetArApMatchingStatisticsOutput
+            {
+                total_count = records.Count,
+                total_ar_invoice_amount = records.Sum(x => x.nam_ar_invoice_amount),
+                total_ap_invoice_amount = records.Sum(x => x.nam_ap_invoice_amount),
+                total_net_amount = records.Sum(x => x.nam_net_amount),
+                total_ar_local_amount = records.Sum(x => x.nam_ar_local_amount),
+                total_ap_local_amount = records.Sum(x => x.nam_ap_local_amount),
+                total_net_local_amount = records.Sum(x => x.nam_net_local_amount),
+            };
+
+            // 按币种 + 匹配状态 + AR账户 分组统计
+            var groups = records
+                .GroupBy(x => new
+                {
+                    x.nam_currency,
+                    x.nam_match_status,
+                    x.nam_ar_account
+                })
+                .OrderByDescending(g => g.Sum(x => x.nam_net_amount ?? 0))
+                .ToList();
+
+            foreach (var group in groups)
+            {
+                output.items.Add(new NetArApMatchingStatisticsItem
+                {
+                    nam_currency = group.Key.nam_currency,
+                    nam_match_status = group.Key.nam_match_status,
+                    nam_ar_account = group.Key.nam_ar_account,
+                    record_count = group.Count(),
+                    total_ar_invoice_amount = group.Sum(x => x.nam_ar_invoice_amount),
+                    total_ap_invoice_amount = group.Sum(x => x.nam_ap_invoice_amount),
+                    total_net_amount = group.Sum(x => x.nam_net_amount),
+                    total_ar_local_amount = group.Sum(x => x.nam_ar_local_amount),
+                    total_ap_local_amount = group.Sum(x => x.nam_ap_local_amount),
+                    total_net_local_amount = group.Sum(x => x.nam_net_local_amount),
+                });
+            }
+
+            return output;
+        }
     }
 }

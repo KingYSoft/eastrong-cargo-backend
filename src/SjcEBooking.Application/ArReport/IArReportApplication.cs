@@ -78,5 +78,11 @@ namespace SjcEBooking.Application.ArReport
         /// 可选按 import_year/import_week 筛选
         /// </summary>
         Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input);
+
+        /// <summary>
+        /// Net AR&AP 匹配统计：按币种、匹配状态、AR账户分组统计
+        /// 可选按 import_year/import_week 筛选
+        /// </summary>
+        Task<NetArApMatchingStatisticsOutput> GetNetArApMatchingStatistics(NetArApMatchingStatisticsInput input);
     }
 }
