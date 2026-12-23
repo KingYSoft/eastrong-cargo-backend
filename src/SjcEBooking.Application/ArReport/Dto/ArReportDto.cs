@@ -469,175 +469,229 @@ namespace SjcEBooking.Application.ArReport.Dto
         public int? import_week { get; set; }
 
         /// <summary>
-        /// 时间段筛选：lastMonth, last3Months, thisYear, lastYear, all
-        /// 与 import_year/import_week 叠加生效
+        /// 月份筛选，格式 YYYY-MM（如 "2026-10"）
+        /// 对应该月的数据范围，与 import_year/import_week 叠加生效
         /// </summary>
         public string period { get; set; }
 
         /// <summary>
-        /// 币种筛选（如 USD, CNY 等）
+        /// 币种多选筛选（如 ["CNY", "USD", "EUR", "HKD"]）
         /// 筛选 SOA_RECORD.soa_currency / AR_AGING_SUMMARY.aas_invoice_currency / NET_AR_AP_MATCHING.nam_currency
         /// </summary>
-        public string currency { get; set; }
+        public List<string> currencies { get; set; }
 
         /// <summary>
-        /// 分支筛选（通过 ORG_DETAIL.controlling_branch 关联）
+        /// 分支筛选（"ALL" 或具体分支代码如 "SHA"，通过 ORG_DETAIL.controlling_branch 关联）
         /// </summary>
         public string branch { get; set; }
 
         /// <summary>
-        /// 账龄分析方法筛选（筛选 AR_AGING_SUMMARY.aas_aging_method）
+        /// 账龄分析方法筛选（如 "INVOICE_DATE"，筛选 AR_AGING_SUMMARY.aas_aging_method）
         /// </summary>
         public string aging_method { get; set; }
 
         /// <summary>
-        /// 分组方式：week（默认）, currency, branch, aging_method
+        /// 分组方式：AGENT（默认）, currency, branch, aging_method
         /// </summary>
         public string group_by { get; set; }
 
     }
 
     /// <summary>
-    /// 综合统计面板输出
+    /// 首页统计面板输出
     /// </summary>
     public class ArReportStatisticsOutput
     {
         /// <summary>
-        /// 导入汇总
+        /// 元数据（周期、币种、环比变化）
         /// </summary>
-        public ArReportImportSummary import_summary { get; set; } = new ArReportImportSummary();
+        public ArReportStatisticsMeta meta { get; set; } = new ArReportStatisticsMeta();
 
         /// <summary>
-        /// 按周统计列表
+        /// 总到期金额汇总（含账龄分桶）
         /// </summary>
-        public List<ArReportWeeklyStatistics> weekly_statistics { get; set; } = new List<ArReportWeeklyStatistics>();
+        public ArReportStatisticsSummary summary { get; set; } = new ArReportStatisticsSummary();
 
         /// <summary>
-        /// 金额汇总
+        /// 代理/客户排名（Top N）
         /// </summary>
-        public ArReportAmountSummary amount_summary { get; set; } = new ArReportAmountSummary();
+        public ArReportAgentRanking agentRanking { get; set; } = new ArReportAgentRanking();
 
         /// <summary>
-        /// Outstanding by Agent (Top 12) — 按客户排名的未结账款
+        /// 按账龄区间汇总的币种维度金额
         /// </summary>
-        public List<ArReportOutstandingByAgentItem> outstanding_by_agent { get; set; } = new();
-
-        /// <summary>
-        /// Aging Buckets by Currency — 按币种分组的账龄区间
-        /// </summary>
-        public List<ArReportAgingBucketsByCurrencyItem> aging_buckets_by_currency { get; set; } = new();
+        public List<ArReportAgingByCurrencyItem> agingByCurrency { get; set; } = new List<ArReportAgingByCurrencyItem>();
     }
 
     /// <summary>
-    /// 导入汇总统计
+    /// 统计面板元数据
     /// </summary>
-    public class ArReportImportSummary
+    public class ArReportStatisticsMeta
     {
         /// <summary>
-        /// 总导入次数
+        /// 当前周期（YYYYWW 或 YYYYMM 格式）
         /// </summary>
-        public int total_import_count { get; set; }
+        public string period { get; set; }
 
         /// <summary>
-        /// Main Details 总行数
+        /// 基础币种（默认 CNY）
         /// </summary>
-        public int total_main_details_rows { get; set; }
+        public string baseCurrency { get; set; }
 
         /// <summary>
-        /// Statement of Account 总行数
+        /// 汇率日期（与 period 同格式）
         /// </summary>
-        public int total_statement_rows { get; set; }
+        public string exchangeRateDate { get; set; }
 
         /// <summary>
-        /// Outstanding AR 总行数
+        /// 环比变化百分比
         /// </summary>
-        public int total_outstanding_ar_rows { get; set; }
+        public decimal? momChangePct { get; set; }
 
         /// <summary>
-        /// Net AR&AP 总行数
+        /// 环比变化方向（"up" 或 "down"）
         /// </summary>
-        public int total_net_ar_ap_rows { get; set; }
-
-        /// <summary>
-        /// 总明细行数
-        /// </summary>
-        public int total_detail_rows { get; set; }
-
-        /// <summary>
-        /// AR_PROFILE 记录总数
-        /// </summary>
-        public int ar_profile_count { get; set; }
-
-        /// <summary>
-        /// SOA_RECORD 记录总数
-        /// </summary>
-        public int soa_record_count { get; set; }
-
-        /// <summary>
-        /// AR_AGING_SUMMARY 记录总数
-        /// </summary>
-        public int ar_aging_summary_count { get; set; }
-
-        /// <summary>
-        /// NET_AR_AP_MATCHING 记录总数
-        /// </summary>
-        public int net_ar_ap_matching_count { get; set; }
-
-        /// <summary>
-        /// 最新导入批次号
-        /// </summary>
-        public string latest_import_batch_no { get; set; }
-
-        /// <summary>
-        /// 最新上传日期
-        /// </summary>
-        public DateTime? latest_upload_date { get; set; }
+        public string momDirection { get; set; }
     }
 
     /// <summary>
-    /// 按周统计
+    /// 总到期金额汇总
     /// </summary>
-    public class ArReportWeeklyStatistics
+    public class ArReportStatisticsSummary
     {
         /// <summary>
-        /// 导入年份
+        /// 总到期金额（发票币种合计）
         /// </summary>
-        public int import_year { get; set; }
+        public decimal totalDue { get; set; }
 
         /// <summary>
-        /// ISO周数
+        /// 本地 CNY 等值金额
         /// </summary>
-        public int import_week { get; set; }
+        public decimal localCnyEquivalent { get; set; }
 
         /// <summary>
-        /// 该周导入次数
+        /// 账龄分桶列表（4个桶）
         /// </summary>
-        public int import_count { get; set; }
+        public List<ArReportSummaryBucket> buckets { get; set; } = new List<ArReportSummaryBucket>();
+    }
+
+    /// <summary>
+    /// 账龄分桶单项
+    /// </summary>
+    public class ArReportSummaryBucket
+    {
+        /// <summary>
+        /// 桶标识：current, period1, period2, period3
+        /// </summary>
+        public string key { get; set; }
 
         /// <summary>
-        /// Main Details 总行数
+        /// 桶显示标签
         /// </summary>
-        public int main_details_rows { get; set; }
+        public string label { get; set; }
 
         /// <summary>
-        /// Statement of Account 总行数
+        /// 天数范围描述
         /// </summary>
-        public int statement_rows { get; set; }
+        public string days { get; set; }
 
         /// <summary>
-        /// Outstanding AR 总行数
+        /// 该桶金额
         /// </summary>
-        public int outstanding_ar_rows { get; set; }
+        public decimal amount { get; set; }
 
         /// <summary>
-        /// Net AR&AP 总行数
+        /// 占总金额的百分比
         /// </summary>
-        public int net_ar_ap_rows { get; set; }
+        public decimal ratioPct { get; set; }
+    }
+
+    /// <summary>
+    /// 代理/客户排名
+    /// </summary>
+    public class ArReportAgentRanking
+    {
+        /// <summary>
+        /// 排名数量（Top N）
+        /// </summary>
+        public int topN { get; set; }
 
         /// <summary>
-        /// 总明细行数
+        /// Top N 覆盖的逾期 AR 占比
         /// </summary>
-        public int detail_rows { get; set; }
+        public decimal coveragePctOfOverdueAR { get; set; }
+
+        /// <summary>
+        /// 排名列表
+        /// </summary>
+        public List<ArReportAgentRankingItem> items { get; set; } = new List<ArReportAgentRankingItem>();
+    }
+
+    /// <summary>
+    /// 代理排名单项
+    /// </summary>
+    public class ArReportAgentRankingItem
+    {
+        /// <summary>
+        /// 代理/客户代码
+        /// </summary>
+        public string code { get; set; }
+
+        /// <summary>
+        /// 代理/客户名称
+        /// </summary>
+        public string name { get; set; }
+
+        /// <summary>
+        /// 当期（未到期）金额
+        /// </summary>
+        public decimal current { get; set; }
+
+        /// <summary>
+        /// 1期（1-30天）金额
+        /// </summary>
+        public decimal period1 { get; set; }
+
+        /// <summary>
+        /// 2期（31-60天）金额
+        /// </summary>
+        public decimal period2 { get; set; }
+
+        /// <summary>
+        /// 3期以上（61+天）金额
+        /// </summary>
+        public decimal period3 { get; set; }
+
+        /// <summary>
+        /// 总金额
+        /// </summary>
+        public decimal total { get; set; }
+    }
+
+    /// <summary>
+    /// 按账龄区间汇总的币种维度金额
+    /// </summary>
+    public class ArReportAgingByCurrencyItem
+    {
+        /// <summary>
+        /// 桶标识：current, period1, period2, period3
+        /// </summary>
+        public string key { get; set; }
+
+        /// <summary>
+        /// 桶显示标签
+        /// </summary>
+        public string label { get; set; }
+
+        /// <summary>
+        /// CNY 本地金额
+        /// </summary>
+        public decimal cnyLocal { get; set; }
+
+        /// <summary>
+        /// USD 等值金额
+        /// </summary>
+        public decimal usdEquivalent { get; set; }
     }
 
     // ========== NET_AR_AP_MATCHING 统计 ==========
@@ -776,171 +830,6 @@ namespace SjcEBooking.Application.ArReport.Dto
         public decimal? total_net_local_amount { get; set; }
     }
 
-    /// <summary>
-    /// 金额汇总统计
-    /// </summary>
-    public class ArReportAmountSummary
-    {
-        /// <summary>
-        /// SOA 总余额合计
-        /// </summary>
-        public decimal? total_soa_balance { get; set; }
 
-        /// <summary>
-        /// SOA 过期金额合计
-        /// </summary>
-        public decimal? total_soa_overdue { get; set; }
-
-        /// <summary>
-        /// AR 发票金额合计
-        /// </summary>
-        public decimal? total_ar_invoice_amount { get; set; }
-
-        /// <summary>
-        /// AR 过期发票金额合计
-        /// </summary>
-        public decimal? total_ar_overdue_inv { get; set; }
-
-        /// <summary>
-        /// AR 本地等值合计
-        /// </summary>
-        public decimal? total_ar_local_equivalent { get; set; }
-
-        /// <summary>
-        /// AR/AP - AR 发票金额合计
-        /// </summary>
-        public decimal? total_net_ar_invoice_amount { get; set; }
-
-        /// <summary>
-        /// AR/AP - AP 发票金额合计
-        /// </summary>
-        public decimal? total_net_ap_invoice_amount { get; set; }
-
-        /// <summary>
-        /// AR/AP - 净额合计
-        /// </summary>
-        public decimal? total_net_amount { get; set; }
-
-        /// <summary>
-        /// AR/AP - AR 本地金额合计
-        /// </summary>
-        public decimal? total_net_ar_local_amount { get; set; }
-
-        /// <summary>
-        /// AR/AP - AP 本地金额合计
-        /// </summary>
-        public decimal? total_net_ap_local_amount { get; set; }
-
-        /// <summary>
-        /// AR/AP - 净额本地合计
-        /// </summary>
-        public decimal? total_net_local_amount { get; set; }
-    }
-
-    /// <summary>
-    /// Outstanding by Agent 单项 — 按客户排名的未结账款
-    /// </summary>
-    public class ArReportOutstandingByAgentItem
-    {
-        /// <summary>
-        /// 客户/代理代码
-        /// </summary>
-        public string account_code { get; set; }
-
-        /// <summary>
-        /// 币种
-        /// </summary>
-        public string currency { get; set; }
-
-        /// <summary>
-        /// 未结发票金额
-        /// </summary>
-        public decimal? outstanding_inv { get; set; }
-
-        /// <summary>
-        /// 未结本地等值金额
-        /// </summary>
-        public decimal? outstanding_local { get; set; }
-    }
-
-    /// <summary>
-    /// Aging Buckets by Currency 单项 — 按币种分组的账龄区间
-    /// </summary>
-    public class ArReportAgingBucketsByCurrencyItem
-    {
-        /// <summary>
-        /// 发票币种
-        /// </summary>
-        public string currency { get; set; }
-
-        /// <summary>
-        /// 本地币种
-        /// </summary>
-        public string local_currency { get; set; }
-
-        // ===== Invoice 维度 =====
-
-        /// <summary>
-        /// Current — 当期发票金额
-        /// </summary>
-        public decimal? current_inv { get; set; }
-
-        /// <summary>
-        /// 1 Period — 1期发票金额
-        /// </summary>
-        public decimal? period_1_inv { get; set; }
-
-        /// <summary>
-        /// 2 Periods — 2期发票金额
-        /// </summary>
-        public decimal? period_2_inv { get; set; }
-
-        /// <summary>
-        /// 3 Periods — 3期发票金额
-        /// </summary>
-        public decimal? period_3_inv { get; set; }
-
-        /// <summary>
-        /// 3+ Periods — 3期以上发票金额
-        /// </summary>
-        public decimal? period_3plus_inv { get; set; }
-
-        /// <summary>
-        /// Not Due — 未到期发票金额
-        /// </summary>
-        public decimal? not_due_inv { get; set; }
-
-        // ===== Local 维度 =====
-
-        /// <summary>
-        /// Current — 当期本地金额
-        /// </summary>
-        public decimal? current_local { get; set; }
-
-        /// <summary>
-        /// 1 Period — 1期本地金额
-        /// </summary>
-        public decimal? period_1_local { get; set; }
-
-        /// <summary>
-        /// 2 Periods — 2期本地金额
-        /// </summary>
-        public decimal? period_2_local { get; set; }
-
-        /// <summary>
-        /// 3 Periods — 3期本地金额
-        /// </summary>
-        public decimal? period_3_local { get; set; }
-
-        /// <summary>
-        /// 3+ Periods — 3期以上本地金额
-        /// </summary>
-        public decimal? period_3plus_local { get; set; }
-
-        /// <summary>
-        /// Not Due — 未到期本地金额
-        /// </summary>
-        public decimal? not_due_local { get; set; }
-    }
 
 }
