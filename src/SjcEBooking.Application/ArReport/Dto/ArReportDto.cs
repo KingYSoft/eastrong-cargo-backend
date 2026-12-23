@@ -698,24 +698,28 @@ namespace SjcEBooking.Application.ArReport.Dto
 
     /// <summary>
     /// Net AR&amp;AP 匹配统计查询输入
-    /// 按币种、匹配状态、AR账户三个条件筛选并分组统计
     /// </summary>
     public class NetArApMatchingStatisticsInput
     {
         /// <summary>
-        /// 币种筛选
+        /// 搜索关键词，支持按客户名称(Account)、业务单号(Job Number)、船名(Vessel)模糊搜索
         /// </summary>
-        public string nam_currency { get; set; }
+        public string search_keyword { get; set; }
 
         /// <summary>
-        /// 匹配状态筛选
+        /// AR/AP类型筛选："ALL"、"AR"、"AP"
         /// </summary>
-        public string nam_match_status { get; set; }
+        public string ar_ap_type { get; set; }
 
         /// <summary>
-        /// AR账户筛选
+        /// 运输方式筛选："ALL"、"OCEAN"、"AIR"等
         /// </summary>
-        public string nam_ar_account { get; set; }
+        public string transport_mode { get; set; }
+
+        /// <summary>
+        /// 币种筛选："ALL"、"CNY"、"USD"等
+        /// </summary>
+        public string currency { get; set; }
 
         /// <summary>
         /// 年份筛选
@@ -734,18 +738,22 @@ namespace SjcEBooking.Application.ArReport.Dto
     public class NetArApMatchingStatisticsOutput
     {
         /// <summary>
+        /// 统计基准币种
+        /// </summary>
+        public string base_currency { get; set; }
 
+        /// <summary>
         /// 运单数（总记录数）
         /// </summary>
         public int shipments_count { get; set; }
 
         /// <summary>
-        /// AR总额
+        /// AR总额（已转换为基准币种）
         /// </summary>
         public decimal? total_ar { get; set; }
 
         /// <summary>
-        /// AP总额
+        /// AP总额（已转换为基准币种）
         /// </summary>
         public decimal? total_ap { get; set; }
 
@@ -753,6 +761,11 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// 净额（total_ar - total_ap）
         /// </summary>
         public decimal? net { get; set; }
+
+        /// <summary>
+        /// 涉及的币种列表
+        /// </summary>
+        public List<string> currencies { get; set; } = new List<string>();
     }
 
     /// <summary>
