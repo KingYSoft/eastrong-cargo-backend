@@ -2730,7 +2730,7 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// Net AR&AP 匹配统计：按币种、匹配状态、AR账户分组统计
+        /// Net AR&amp;AP 匹配统计：按币种、匹配状态、AR账户分组统计
         /// </summary>
         public async Task<NetArApMatchingStatisticsOutput> GetNetArApMatchingStatistics(NetArApMatchingStatisticsInput input)
         {
