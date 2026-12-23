@@ -561,13 +561,44 @@ namespace SjcEBooking.Application.ArReport.Dto
     /// </summary>
     public class ArReportWeeklyStatistics
     {
+        /// <summary>
+        /// 导入年份
+        /// </summary>
         public int import_year { get; set; }
+
+        /// <summary>
+        /// ISO周数
+        /// </summary>
         public int import_week { get; set; }
+
+        /// <summary>
+        /// 该周导入次数
+        /// </summary>
         public int import_count { get; set; }
+
+        /// <summary>
+        /// Main Details 总行数
+        /// </summary>
         public int main_details_rows { get; set; }
+
+        /// <summary>
+        /// Statement of Account 总行数
+        /// </summary>
         public int statement_rows { get; set; }
+
+        /// <summary>
+        /// Outstanding AR 总行数
+        /// </summary>
         public int outstanding_ar_rows { get; set; }
+
+        /// <summary>
+        /// Net AR&AP 总行数
+        /// </summary>
         public int net_ar_ap_rows { get; set; }
+
+        /// <summary>
+        /// 总明细行数
+        /// </summary>
         public int detail_rows { get; set; }
     }
 

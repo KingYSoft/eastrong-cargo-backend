@@ -21,7 +21,7 @@ namespace SjcEBooking.Application.Dashboard
             _sessionManager = sessionManager;
         }
 
-        public async Task<DashboardBookingAnalysisOutput> GetBookingAnalysis(string period)
+        public async Task<DashboardBookingAnalysisOutput> GetBookingAnalysis(string period, int months = 12)
         {
             var session = await _sessionManager.UserSession();
             var orgHeaderPk = session?.org_header_pk;
@@ -78,7 +78,122 @@ namespace SjcEBooking.Application.Dashboard
                 .OrderByDescending(x => x.count)
                 .ToList();
 
-            output.latest_bookings = await GetLatestBookingDtos(query, 10);
+
+            // Monthly volume 统计
+            var monthCount = Math.Clamp(months, 1, 24);
+            var currentMonth = new DateTime(today.Year, today.Month, 1);
+            var startMonth = currentMonth.AddMonths(1 - monthCount);
+            var endMonth = currentMonth.AddMonths(1);
+            var volumeQuery = query
+                .Where(x => x.CreationTime >= startMonth && x.CreationTime < endMonth);
+            var volumeBookings = await volumeQuery
+                .Select(x => new
+                {
+                    x.pk,
+                    x.CreationTime,
+                    x.bkg_actual_volume,
+                })
+                .ToListAsync();
+
+            var volumeBookingPks = volumeBookings
+                .Select(x => x.pk)
+                .Where(x => !string.IsNullOrWhiteSpace(x))
+                .Distinct()
+                .ToList();
+            var packingRows = volumeBookingPks.Count == 0
+                ? new List<DashboardPackingVolumeDto>()
+                : await _repositoryService.PacJobPackingRepository.GetAllReadonly()
+                    .Where(x => volumeBookingPks.Contains(x.pac_bkg) && x.pac_is_active == 1)
+                    .Select(x => new DashboardPackingVolumeDto
+                    {
+                        pac_bkg = x.pac_bkg,
+                        pac_container_type = x.pac_container_type,
+                        pac_container_count = x.pac_container_count,
+                    })
+                    .ToListAsync();
+
+            var containerTypes = await _repositoryService.ContainerTypeRepository.GetAllReadonly()
+                .Where(x => x.is_active == 1)
+                .Select(x => new
+                {
+                    x.code,
+                    x.container_type,
+                    x.teu,
+                })
+                .ToListAsync();
+            var teuByType = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
+            foreach (var containerType in containerTypes)
+            {
+                var teu = containerType.teu ?? 0;
+                if (!string.IsNullOrWhiteSpace(containerType.code))
+                {
+                    teuByType[containerType.code.Trim()] = teu;
+                }
+
+                if (!string.IsNullOrWhiteSpace(containerType.container_type))
+                {
+                    teuByType[containerType.container_type.Trim()] = teu;
+                }
+            }
+
+            var monthRows = Enumerable.Range(0, monthCount)
+                .Select(index => startMonth.AddMonths(index))
+                .ToDictionary(
+                    month => month.ToString("yyyy-MM"),
+                    month => new DashboardMonthlyVolumeItemOutput
+                    {
+                        month = month.ToString("yyyy-MM"),
+                        month_label = month.ToString("yyyy-MM"),
+                    });
+            var bookingMonthByPk = volumeBookings
+                .Where(x => !string.IsNullOrWhiteSpace(x.pk))
+                .ToDictionary(x => x.pk, x => x.CreationTime.ToString("yyyy-MM"));
+
+            foreach (var booking in volumeBookings)
+            {
+                var monthKey = booking.CreationTime.ToString("yyyy-MM");
+                if (!monthRows.TryGetValue(monthKey, out var row))
+                {
+                    continue;
+                }
+
+                row.booking_count++;
+                row.cbm += booking.bkg_actual_volume ?? 0;
+            }
+
+            foreach (var packing in packingRows)
+            {
+                if (string.IsNullOrWhiteSpace(packing.pac_bkg)
+                    || !bookingMonthByPk.TryGetValue(packing.pac_bkg, out var monthKey)
+                    || !monthRows.TryGetValue(monthKey, out var row)
+                    || string.IsNullOrWhiteSpace(packing.pac_container_type))
+                {
+                    continue;
+                }
+
+                if (teuByType.TryGetValue(packing.pac_container_type.Trim(), out var teu))
+                {
+                    row.teu += teu * (packing.pac_container_count ?? 0);
+                }
+            }
+
+            output.year = today.Year;
+            output.months = monthCount;
+            output.monthly_items = monthRows.Values.ToList();
+            output.total_booking_count = output.monthly_items.Sum(x => x.booking_count);
+            output.total_volume_cbm = output.monthly_items.Sum(x => x.cbm);
+            var ytdMonth = $"{today.Year:D4}-01";
+            var ytdItems = output.monthly_items.Where(x => string.CompareOrdinal(x.month, ytdMonth) >= 0).ToList();
+            output.total_ytd_teu = ytdItems.Sum(x => x.teu);
+            output.total_ytd_volume_cbm = ytdItems.Sum(x => x.cbm);
+            output.peak_teu = output.monthly_items.Count == 0 ? 0 : output.monthly_items.Max(x => x.teu);
+            output.peak_month = output.monthly_items
+                .Where(x => x.teu == output.peak_teu)
+                .Select(x => x.month)
+                .FirstOrDefault();
+            output.average_monthly_teu = output.monthly_items.Count == 0
+                ? 0
+                : Math.Round(output.monthly_items.Sum(x => x.teu) / output.monthly_items.Count, 2);
 
             return output;
         }
