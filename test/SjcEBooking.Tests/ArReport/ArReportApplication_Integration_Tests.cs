@@ -1023,232 +1023,178 @@ namespace SjcEBooking.Tests.ArReport
         // ========== 12. GetStatistics 测试 ==========
 
         [Fact]
-        public async Task GetStatistics_Should_Return_Import_Summary()
+        public async Task GetStatistics_Should_Return_Meta_And_Summary()
         {
-            var importLogs = new List<AR_IMPORT_LOG>
-            {
-                new AR_IMPORT_LOG
-                {
-                    Id = 1, pk = "log-1", import_batch_no = "AR-2026-W01-001",
-                    import_year = 2026, import_week = 1, upload_date = new DateTime(2026, 1, 1),
-                    main_details_rows = 10, statement_rows = 5, outstanding_ar_rows = 100,
-                    net_ar_ap_rows = 50, detail_rows = 165, import_status = "imported",
-                    is_active = 1, create_user = "admin", CreationTime = new DateTime(2026, 1, 1)
-                }
-            };
-
-            var mockLogRepo = new Mock<IArImportLogRepository>();
-            mockLogRepo.Setup(x => x.GetAllReadonly()).Returns(importLogs.BuildMock());
-            _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockLogRepo.Object);
-
-            var mockProfileRepo = new Mock<IArProfileRepository>();
-            mockProfileRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_PROFILE>().BuildMock());
-            _mockRepoService.SetupGet(x => x.ArProfileRepository).Returns(mockProfileRepo.Object);
-
-            var mockSoaRepo = new Mock<ISoaRecordRepository>();
-            mockSoaRepo.Setup(x => x.GetAllReadonly()).Returns(new List<SOA_RECORD>().BuildMock());
-            _mockRepoService.SetupGet(x => x.SoaRecordRepository).Returns(mockSoaRepo.Object);
-
-            var mockAgingRepo = new Mock<IArAgingSummaryRepository>();
-            mockAgingRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_AGING_SUMMARY>().BuildMock());
-            _mockRepoService.SetupGet(x => x.ArAgingSummaryRepository).Returns(mockAgingRepo.Object);
-
-            var mockNetRepo = new Mock<INetArApMatchingRepository>();
-            mockNetRepo.Setup(x => x.GetAllReadonly()).Returns(new List<NET_AR_AP_MATCHING>().BuildMock());
-            _mockRepoService.SetupGet(x => x.NetArApMatchingRepository).Returns(mockNetRepo.Object);
-
-            var app = CreateApplication();
-            var result = await app.GetStatistics(new ArReportStatisticsInput());
-
-            result.import_summary.ShouldNotBeNull();
-            result.import_summary.total_import_count.ShouldBe(1);
-            result.import_summary.total_main_details_rows.ShouldBe(10);
-            result.import_summary.total_statement_rows.ShouldBe(5);
-            result.import_summary.total_outstanding_ar_rows.ShouldBe(100);
-            result.import_summary.total_net_ar_ap_rows.ShouldBe(50);
-            result.import_summary.total_detail_rows.ShouldBe(165);
-        }
-
-        [Fact]
-        public async Task GetStatistics_Should_Return_Weekly_Statistics()
-        {
-            var importLogs = new List<AR_IMPORT_LOG>
-            {
-                new AR_IMPORT_LOG
-                {
-                    Id = 1, pk = "log-1", import_batch_no = "AR-2026-W01-001",
-                    import_year = 2026, import_week = 1, upload_date = new DateTime(2026, 1, 1),
-                    main_details_rows = 10, import_status = "imported",
-                    is_active = 1, create_user = "admin", CreationTime = new DateTime(2026, 1, 1)
-                },
-                new AR_IMPORT_LOG
-                {
-                    Id = 2, pk = "log-2", import_batch_no = "AR-2026-W01-002",
-                    import_year = 2026, import_week = 1, upload_date = new DateTime(2026, 1, 2),
-                    main_details_rows = 5, import_status = "imported",
-                    is_active = 1, create_user = "admin", CreationTime = new DateTime(2026, 1, 2)
-                },
-                new AR_IMPORT_LOG
-                {
-                    Id = 3, pk = "log-3", import_batch_no = "AR-2026-W02-001",
-                    import_year = 2026, import_week = 2, upload_date = new DateTime(2026, 1, 8),
-                    main_details_rows = 8, import_status = "imported",
-                    is_active = 1, create_user = "admin", CreationTime = new DateTime(2026, 1, 8)
-                }
-            };
-
-            var mockLogRepo = new Mock<IArImportLogRepository>();
-            mockLogRepo.Setup(x => x.GetAllReadonly()).Returns(importLogs.BuildMock());
-            _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockLogRepo.Object);
-
-            SetupEmptyReposForStatistics();
-
-            var app = CreateApplication();
-            var result = await app.GetStatistics(new ArReportStatisticsInput());
-
-            result.weekly_statistics.Count.ShouldBe(2);
-            var week1 = result.weekly_statistics.First(w => w.import_week == 1);
-            week1.import_count.ShouldBe(2);
-            week1.main_details_rows.ShouldBe(15);
-            var week2 = result.weekly_statistics.First(w => w.import_week == 2);
-            week2.import_count.ShouldBe(1);
-            week2.main_details_rows.ShouldBe(8);
-        }
-
-        [Fact]
-        public async Task GetStatistics_Should_Filter_By_Year()
-        {
-            var importLogs = new List<AR_IMPORT_LOG>
-            {
-                new AR_IMPORT_LOG
-                {
-                    Id = 1, pk = "log-1", import_batch_no = "AR-2026-W01",
-                    import_year = 2026, import_week = 1, upload_date = new DateTime(2026, 1, 1),
-                    import_status = "imported", is_active = 1, create_user = "admin",
-                    CreationTime = new DateTime(2026, 1, 1)
-                },
-                new AR_IMPORT_LOG
-                {
-                    Id = 2, pk = "log-2", import_batch_no = "AR-2025-W50",
-                    import_year = 2025, import_week = 50, upload_date = new DateTime(2025, 12, 10),
-                    import_status = "imported", is_active = 1, create_user = "admin",
-                    CreationTime = new DateTime(2025, 12, 10)
-                }
-            };
-
-            var mockLogRepo = new Mock<IArImportLogRepository>();
-            mockLogRepo.Setup(x => x.GetAllReadonly()).Returns(importLogs.BuildMock());
-            _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockLogRepo.Object);
-
-            SetupEmptyReposForStatistics();
-
-            var app = CreateApplication();
-            var result = await app.GetStatistics(new ArReportStatisticsInput { import_year = 2026 });
-
-            result.import_summary.total_import_count.ShouldBe(1);
-            result.weekly_statistics.Count.ShouldBe(1);
-            result.weekly_statistics[0].import_year.ShouldBe(2026);
-        }
-
-        [Fact]
-        public async Task GetStatistics_Amount_Summary_Should_Sum_All_Records()
-        {
-            var importLogs = new List<AR_IMPORT_LOG>();
-
-            var mockLogRepo = new Mock<IArImportLogRepository>();
-            mockLogRepo.Setup(x => x.GetAllReadonly()).Returns(importLogs.BuildMock());
-            _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockLogRepo.Object);
-
-            var soaRecords = new List<SOA_RECORD>
-            {
-                new SOA_RECORD { Id = 1, soa_total_balance = 1000m, soa_overdue_amount = 200m },
-                new SOA_RECORD { Id = 2, soa_total_balance = 500m, soa_overdue_amount = 100m }
-            };
-            var mockSoaRepo = new Mock<ISoaRecordRepository>();
-            mockSoaRepo.Setup(x => x.GetAllReadonly()).Returns(soaRecords.BuildMock());
-            _mockRepoService.SetupGet(x => x.SoaRecordRepository).Returns(mockSoaRepo.Object);
-
+            // ISO 2026 W1: 2025-12-29 ~ 2026-01-04
             var arAgingRecords = new List<AR_AGING_SUMMARY>
             {
-                new AR_AGING_SUMMARY { Id = 1, aas_invoice_amount = 7300m, aas_overdue_inv = 3000m, aas_local_equivalent = 7300m },
-                new AR_AGING_SUMMARY { Id = 2, aas_invoice_amount = 5000m, aas_overdue_inv = 1000m, aas_local_equivalent = 5000m }
-            };
-            var mockAgingRepo = new Mock<IArAgingSummaryRepository>();
-            mockAgingRepo.Setup(x => x.GetAllReadonly()).Returns(arAgingRecords.BuildMock());
-            _mockRepoService.SetupGet(x => x.ArAgingSummaryRepository).Returns(mockAgingRepo.Object);
-
-            var netArApRecords = new List<NET_AR_AP_MATCHING>
-            {
-                new NET_AR_AP_MATCHING { Id = 1, nam_ar_invoice_amount = 52933.18m, nam_ap_invoice_amount = 264m, nam_net_amount = 52669.18m }
-            };
-            var mockNetRepo = new Mock<INetArApMatchingRepository>();
-            mockNetRepo.Setup(x => x.GetAllReadonly()).Returns(netArApRecords.BuildMock());
-            _mockRepoService.SetupGet(x => x.NetArApMatchingRepository).Returns(mockNetRepo.Object);
-
-            var mockProfileRepo = new Mock<IArProfileRepository>();
-            mockProfileRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_PROFILE>().BuildMock());
-            _mockRepoService.SetupGet(x => x.ArProfileRepository).Returns(mockProfileRepo.Object);
-
-            var app = CreateApplication();
-            var result = await app.GetStatistics(new ArReportStatisticsInput());
-
-            result.amount_summary.total_soa_balance.ShouldBe(1500m);
-            result.amount_summary.total_soa_overdue.ShouldBe(300m);
-            result.amount_summary.total_ar_invoice_amount.ShouldBe(12300m);
-            result.amount_summary.total_ar_overdue_inv.ShouldBe(4000m);
-            result.amount_summary.total_net_ar_invoice_amount.ShouldBe(52933.18m);
-            result.amount_summary.total_net_ap_invoice_amount.ShouldBe(264m);
-        }
-
-        [Fact]
-        public async Task GetStatistics_With_Year_Filter_Amount_Summary_Should_Not_Filter()
-        {
-            // BUG: GetStatistics 的金额汇总部分即使用户传了 import_year/import_week 也不会筛选
-            // 代码注释说 "目前 SOA_RECORD 没有 import_batch_no 字段，暂不做年份/周筛选"
-            // 这意味着金额汇总永远是全部数据的总和，与导入汇总（会筛选）不一致
-
-            var importLogs = new List<AR_IMPORT_LOG>
-            {
-                new AR_IMPORT_LOG
+                new AR_AGING_SUMMARY
                 {
-                    Id = 1, pk = "log-1", import_batch_no = "AR-2026-W01",
-                    import_year = 2026, import_week = 1, upload_date = new DateTime(2026, 1, 1),
-                    import_status = "imported", is_active = 1, create_user = "admin",
-                    CreationTime = new DateTime(2026, 1, 1)
+                    Id = 1,
+                    org_detail = "org-pk-001",
+                    aas_not_due_inv = 1000m,
+                    aas_1_period_inv = 500m,
+                    aas_2_period_inv = 300m,
+                    aas_3_period_inv = 200m,
+                    aas_3plus_period_inv = 100m,
+                    aas_not_due_local = 1000m,
+                    aas_1_period_local = 500m,
+                    aas_2_period_local = 300m,
+                    aas_3_period_local = 200m,
+                    aas_3plus_period_local = 100m,
+                    CreationTime = new DateTime(2025, 12, 30),
                 }
             };
 
-            var mockLogRepo = new Mock<IArImportLogRepository>();
-            mockLogRepo.Setup(x => x.GetAllReadonly()).Returns(importLogs.BuildMock());
-            _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockLogRepo.Object);
-
-            // SOA 数据没有年份/周信息，但金额汇总仍然会包含这些数据
-            var soaRecords = new List<SOA_RECORD>
-            {
-                new SOA_RECORD { Id = 1, soa_total_balance = 1000m }
-            };
-            var mockSoaRepo = new Mock<ISoaRecordRepository>();
-            mockSoaRepo.Setup(x => x.GetAllReadonly()).Returns(soaRecords.BuildMock());
-            _mockRepoService.SetupGet(x => x.SoaRecordRepository).Returns(mockSoaRepo.Object);
-
-            // 注意：不能调用 SetupEmptyReposForStatistics()，因为它会覆盖上面的 SOA mock
-            var mockProfileRepo = new Mock<IArProfileRepository>();
-            mockProfileRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_PROFILE>().BuildMock());
-            _mockRepoService.SetupGet(x => x.ArProfileRepository).Returns(mockProfileRepo.Object);
-
-            var mockAgingRepo = new Mock<IArAgingSummaryRepository>();
-            mockAgingRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_AGING_SUMMARY>().BuildMock());
-            _mockRepoService.SetupGet(x => x.ArAgingSummaryRepository).Returns(mockAgingRepo.Object);
-
-            var mockNetRepo = new Mock<INetArApMatchingRepository>();
-            mockNetRepo.Setup(x => x.GetAllReadonly()).Returns(new List<NET_AR_AP_MATCHING>().BuildMock());
-            _mockRepoService.SetupGet(x => x.NetArApMatchingRepository).Returns(mockNetRepo.Object);
+            SetupStatisticsRepos(arAgingRecords);
 
             var app = CreateApplication();
-            var result = await app.GetStatistics(new ArReportStatisticsInput { import_year = 2025 });
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput { import_year = 2026, import_week = 1 });
 
-            // 金额汇总不受年份筛选影响 — 这是一个 bug
-            result.amount_summary.total_soa_balance.ShouldBe(1000m);
+            result.meta.ShouldNotBeNull();
+            result.meta.baseCurrency.ShouldBe("CNY");
+            result.meta.period.ShouldBe("202601");
+
+            result.summary.ShouldNotBeNull();
+            result.summary.totalDue.ShouldBe(2100m);
+            result.summary.localCnyEquivalent.ShouldBe(2100m);
+            result.summary.buckets.Count.ShouldBe(4);
+
+            var currentBucket = result.summary.buckets.First(b => b.key == "current");
+            currentBucket.amount.ShouldBe(1000m);
+            currentBucket.ratioPct.ShouldBe(47.6m);
+
+            var period3Bucket = result.summary.buckets.First(b => b.key == "period3");
+            period3Bucket.amount.ShouldBe(300m);
+            period3Bucket.ratioPct.ShouldBe(14.3m);
+        }
+
+        [Fact]
+        public async Task GetStatistics_Should_Return_Agent_Ranking()
+        {
+            // ISO 2026 W1: 2025-12-29 ~ 2026-01-04
+            var arAgingRecords = new List<AR_AGING_SUMMARY>
+            {
+                new AR_AGING_SUMMARY
+                {
+                    Id = 1, aas_account_code = "SSHA0001", org_detail = "org-pk-001",
+                    aas_not_due_inv = 1000m, aas_1_period_inv = 500m,
+                    aas_2_period_inv = 300m, aas_3_period_inv = 200m, aas_3plus_period_inv = 0m,
+                    CreationTime = new DateTime(2025, 12, 30),
+                },
+                new AR_AGING_SUMMARY
+                {
+                    Id = 2, aas_account_code = "SCAN0002", org_detail = "org-pk-001",
+                    aas_not_due_inv = 800m, aas_1_period_inv = 400m,
+                    aas_2_period_inv = 200m, aas_3_period_inv = 100m, aas_3plus_period_inv = 0m,
+                    CreationTime = new DateTime(2025, 12, 30),
+                }
+            };
+
+            var profiles = new List<AR_PROFILE>
+            {
+                new AR_PROFILE { org_detail = "SSHA0001", org_header = "org-pk-001",
+                    arp_account_group = "Shanghai Shine" }
+            };
+
+            SetupStatisticsRepos(arAgingRecords, profiles);
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput { import_year = 2026, import_week = 1 });
+
+            result.agentRanking.ShouldNotBeNull();
+            result.agentRanking.topN.ShouldBe(12);
+            result.agentRanking.items.Count.ShouldBe(2);
+
+            var topAgent = result.agentRanking.items[0];
+            topAgent.code.ShouldBe("SSHA0001");
+            topAgent.name.ShouldBe("Shanghai Shine");
+            topAgent.current.ShouldBe(1000m);
+            topAgent.period1.ShouldBe(500m);
+            topAgent.period2.ShouldBe(300m);
+            topAgent.period3.ShouldBe(200m);
+            topAgent.total.ShouldBe(2000m);
+        }
+
+        [Fact]
+        public async Task GetStatistics_Should_Filter_By_Year_Week()
+        {
+            // ISO 2026 W1: 2025-12-29 ~ 2026-01-04
+            // ISO 2025 W50: 2025-12-08 ~ 2025-12-14
+            var arAgingRecords = new List<AR_AGING_SUMMARY>
+            {
+                new AR_AGING_SUMMARY
+                {
+                    Id = 1, aas_not_due_inv = 1000m, org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 30),
+                },
+                new AR_AGING_SUMMARY
+                {
+                    Id = 2, aas_not_due_inv = 500m, org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 10),
+                }
+            };
+
+            SetupStatisticsRepos(arAgingRecords);
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput { import_year = 2026, import_week = 1 });
+
+            // 只应包含 2026 W1 的数据
+            result.summary.totalDue.ShouldBe(1000m);
+        }
+
+        [Fact]
+        public async Task GetStatistics_Should_Return_AgingByCurrency()
+        {
+            // ISO 2026 W1: 2025-12-29 ~ 2026-01-04
+            var arAgingRecords = new List<AR_AGING_SUMMARY>
+            {
+                new AR_AGING_SUMMARY
+                {
+                    Id = 1, org_detail = "org-pk-001",
+                    aas_not_due_inv = 1000m, aas_1_period_inv = 500m,
+                    aas_2_period_inv = 300m, aas_3_period_inv = 200m, aas_3plus_period_inv = 100m,
+                    aas_not_due_local = 7200m, aas_1_period_local = 3600m,
+                    aas_2_period_local = 2160m, aas_3_period_local = 1440m, aas_3plus_period_local = 720m,
+                    CreationTime = new DateTime(2025, 12, 30),
+                }
+            };
+
+            SetupStatisticsRepos(arAgingRecords);
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput { import_year = 2026, import_week = 1 });
+
+            result.agingByCurrency.Count.ShouldBe(4);
+
+            var currentBucket = result.agingByCurrency.First(b => b.key == "current");
+            currentBucket.cnyLocal.ShouldBe(7200m);
+            currentBucket.usdEquivalent.ShouldBe(1000m);
+
+            var period3Bucket = result.agingByCurrency.First(b => b.key == "period3");
+            period3Bucket.cnyLocal.ShouldBe(2160m);
+            period3Bucket.usdEquivalent.ShouldBe(300m);
+        }
+
+        [Fact]
+        public async Task GetStatistics_With_No_Data_Should_Return_Empty_Structure()
+        {
+            SetupStatisticsRepos(new List<AR_AGING_SUMMARY>());
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput { import_year = 2026, import_week = 1 });
+
+            result.meta.ShouldNotBeNull();
+            result.summary.totalDue.ShouldBe(0m);
+            result.summary.buckets.Count.ShouldBe(4);
+            result.agentRanking.items.Count.ShouldBe(0);
+            result.agingByCurrency.Count.ShouldBe(4);
         }
 
         // ========== 13. 边界情况测试 ==========
@@ -1395,23 +1341,33 @@ namespace SjcEBooking.Tests.ArReport
 
         // ========== 16. 辅助方法 ==========
 
-        private void SetupEmptyReposForStatistics()
+        /// <summary>
+        /// 设置统计面板测试所需的 mock 仓库（AR_AGING_SUMMARY + AR_PROFILE + 其他空仓库）
+        /// </summary>
+        private void SetupStatisticsRepos(
+            List<AR_AGING_SUMMARY> arAgingRecords,
+            List<AR_PROFILE> profiles = null)
         {
+            var mockAgingRepo = new Mock<IArAgingSummaryRepository>();
+            mockAgingRepo.Setup(x => x.GetAllReadonly()).Returns(arAgingRecords.BuildMock());
+            _mockRepoService.SetupGet(x => x.ArAgingSummaryRepository).Returns(mockAgingRepo.Object);
+
             var mockProfileRepo = new Mock<IArProfileRepository>();
-            mockProfileRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_PROFILE>().BuildMock());
+            mockProfileRepo.Setup(x => x.GetAllReadonly())
+                .Returns((profiles ?? new List<AR_PROFILE>()).BuildMock());
             _mockRepoService.SetupGet(x => x.ArProfileRepository).Returns(mockProfileRepo.Object);
 
             var mockSoaRepo = new Mock<ISoaRecordRepository>();
             mockSoaRepo.Setup(x => x.GetAllReadonly()).Returns(new List<SOA_RECORD>().BuildMock());
             _mockRepoService.SetupGet(x => x.SoaRecordRepository).Returns(mockSoaRepo.Object);
 
-            var mockAgingRepo = new Mock<IArAgingSummaryRepository>();
-            mockAgingRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_AGING_SUMMARY>().BuildMock());
-            _mockRepoService.SetupGet(x => x.ArAgingSummaryRepository).Returns(mockAgingRepo.Object);
-
             var mockNetRepo = new Mock<INetArApMatchingRepository>();
             mockNetRepo.Setup(x => x.GetAllReadonly()).Returns(new List<NET_AR_AP_MATCHING>().BuildMock());
             _mockRepoService.SetupGet(x => x.NetArApMatchingRepository).Returns(mockNetRepo.Object);
+
+            var mockLogRepo = new Mock<IArImportLogRepository>();
+            mockLogRepo.Setup(x => x.GetAllReadonly()).Returns(new List<AR_IMPORT_LOG>().BuildMock());
+            _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockLogRepo.Object);
         }
     }
 }

@@ -74,7 +74,7 @@ namespace SjcEBooking.Application.ArReport
         Task<byte[]> ExportNetArApMatching(NetArApMatchingQueryInput input);
 
         /// <summary>
-        /// 综合统计面板：导入汇总 + 按周统计 + 金额汇总
+        /// 首页统计面板：meta + summary + agentRanking + agingByCurrency
         /// 可选按 import_year/import_week 筛选
         /// </summary>
         Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input);

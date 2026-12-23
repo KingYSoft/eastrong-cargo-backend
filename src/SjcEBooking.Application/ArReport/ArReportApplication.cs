@@ -2422,7 +2422,7 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// 综合统计面板：导入汇总 + 按周统计 + 金额汇总
+        /// 首页统计面板：meta + summary + agentRanking + agingByCurrency
         /// </summary>
         public async Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input)
         {
@@ -2437,9 +2437,14 @@ namespace SjcEBooking.Application.ArReport
             // ===== 时间范围筛选 =====
             DateTime? filterStart = null;
             DateTime? filterEnd = null;
+            int? currentYear = null;
+            int? currentWeek = null;
+
             if (input.import_year.HasValue && input.import_week.HasValue)
             {
-                filterStart = ISOWeek.ToDateTime(input.import_year.Value, input.import_week.Value, DayOfWeek.Monday);
+                currentYear = input.import_year.Value;
+                currentWeek = input.import_week.Value;
+                filterStart = ISOWeek.ToDateTime(currentYear.Value, currentWeek.Value, DayOfWeek.Monday);
                 filterEnd = filterStart.Value.AddDays(7);
             }
             else if (!string.IsNullOrWhiteSpace(input.period))
@@ -2478,125 +2483,13 @@ namespace SjcEBooking.Application.ArReport
                     .ToListAsync();
             }
 
-            // ===== 1. 导入汇总 =====
-            var importLogQuery = _repositoryService.ArImportLogRepository.GetAllReadonly();
-            importLogQuery = importLogQuery.Where(x => x.is_active == 1);
-            if (input.import_year.HasValue)
-                importLogQuery = importLogQuery.Where(x => x.import_year == input.import_year.Value);
-            if (input.import_week.HasValue)
-                importLogQuery = importLogQuery.Where(x => x.import_week == input.import_week.Value);
-
-            var importLogs = await importLogQuery.ToListAsync();
-
-            output.import_summary = new ArReportImportSummary
-            {
-                total_import_count = importLogs.Count,
-                total_main_details_rows = importLogs.Sum(x => x.main_details_rows ?? 0),
-                total_statement_rows = importLogs.Sum(x => x.statement_rows ?? 0),
-                total_outstanding_ar_rows = importLogs.Sum(x => x.outstanding_ar_rows ?? 0),
-                total_net_ar_ap_rows = importLogs.Sum(x => x.net_ar_ap_rows ?? 0),
-                total_detail_rows = importLogs.Sum(x => x.detail_rows ?? 0),
-                latest_import_batch_no = importLogs
-                    .OrderByDescending(x => x.upload_date)
-                    .FirstOrDefault()?.import_batch_no,
-                latest_upload_date = importLogs
-                    .OrderByDescending(x => x.upload_date)
-                    .FirstOrDefault()?.upload_date,
-            };
-
-            // 各数据表记录总数
-            var arProfileCountQuery = _repositoryService.ArProfileRepository.GetAllReadonly();
-            var soaRecordCountQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
-            var arAgingCountQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
-            var netArApCountQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
-
-            if (!string.IsNullOrEmpty(orgHeaderPk))
-            {
-                arProfileCountQuery = arProfileCountQuery.Where(x => x.org_header == orgHeaderPk);
-                soaRecordCountQuery = soaRecordCountQuery.Where(x => x.org_header == orgHeaderPk);
-                arAgingCountQuery = arAgingCountQuery.Where(x => x.org_detail == orgHeaderPk);
-                netArApCountQuery = netArApCountQuery.Where(x => x.sys_company == orgHeaderPk);
-            }
-
-            if (filterStart.HasValue)
-            {
-                arProfileCountQuery = arProfileCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
-                soaRecordCountQuery = soaRecordCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
-                arAgingCountQuery = arAgingCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
-                netArApCountQuery = netArApCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
-            }
-
-            // 分支筛选
-            if (branchOrgDetailPks != null)
-            {
-                arProfileCountQuery = arProfileCountQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
-                soaRecordCountQuery = soaRecordCountQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
-                arAgingCountQuery = arAgingCountQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
-            }
-
-            // 币种筛选
-            if (!string.IsNullOrWhiteSpace(input.currency))
-            {
-                soaRecordCountQuery = soaRecordCountQuery.Where(x => x.soa_currency == input.currency);
-                arAgingCountQuery = arAgingCountQuery.Where(x => x.aas_invoice_currency == input.currency);
-                netArApCountQuery = netArApCountQuery.Where(x => x.nam_currency == input.currency);
-            }
-
-            // 账龄分析方法筛选
-            if (!string.IsNullOrWhiteSpace(input.aging_method))
-            {
-                arAgingCountQuery = arAgingCountQuery.Where(x => x.aas_aging_method == input.aging_method);
-            }
-
-            output.import_summary.ar_profile_count = await arProfileCountQuery.CountAsync();
-            output.import_summary.soa_record_count = await soaRecordCountQuery.CountAsync();
-            output.import_summary.ar_aging_summary_count = await arAgingCountQuery.CountAsync();
-            output.import_summary.net_ar_ap_matching_count = await netArApCountQuery.CountAsync();
-
-            // ===== 2. 按周统计 =====
-            var weeklyGroups = importLogs
-                .Where(x => x.import_year.HasValue && x.import_week.HasValue)
-                .GroupBy(x => new { x.import_year, x.import_week })
-                .OrderByDescending(g => g.Key.import_year)
-                .ThenByDescending(g => g.Key.import_week)
-                .ToList();
-
-            foreach (var group in weeklyGroups)
-            {
-                output.weekly_statistics.Add(new ArReportWeeklyStatistics
-                {
-                    import_year = group.Key.import_year.Value,
-                    import_week = group.Key.import_week.Value,
-                    import_count = group.Count(),
-                    main_details_rows = group.Sum(x => x.main_details_rows ?? 0),
-                    statement_rows = group.Sum(x => x.statement_rows ?? 0),
-                    outstanding_ar_rows = group.Sum(x => x.outstanding_ar_rows ?? 0),
-                    net_ar_ap_rows = group.Sum(x => x.net_ar_ap_rows ?? 0),
-                    detail_rows = group.Sum(x => x.detail_rows ?? 0),
-                });
-            }
-
-            // ===== 3. 金额汇总 =====
-            var soaQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
-            if (!string.IsNullOrEmpty(orgHeaderPk))
-                soaQuery = soaQuery.Where(x => x.org_header == orgHeaderPk);
-            if (filterStart.HasValue)
-                soaQuery = soaQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
-            if (branchOrgDetailPks != null)
-                soaQuery = soaQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
-            if (!string.IsNullOrWhiteSpace(input.currency))
-                soaQuery = soaQuery.Where(x => x.soa_currency == input.currency);
-
-            var soaRecords = await soaQuery.ToListAsync();
-            output.amount_summary.total_soa_balance = soaRecords.Sum(x => x.soa_total_balance);
-            output.amount_summary.total_soa_overdue = soaRecords.Sum(x => x.soa_overdue_amount);
-
-            // AR 账龄金额汇总
+            // ===== 查询 AR_AGING_SUMMARY 数据（核心数据源） =====
             var arAgingQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
             if (!string.IsNullOrEmpty(orgHeaderPk))
                 arAgingQuery = arAgingQuery.Where(x => x.org_detail == orgHeaderPk);
             if (filterStart.HasValue)
-                arAgingQuery = arAgingQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+                arAgingQuery = arAgingQuery.Where(
+                    x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
             if (branchOrgDetailPks != null)
                 arAgingQuery = arAgingQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
             if (!string.IsNullOrWhiteSpace(input.currency))
@@ -2605,65 +2498,239 @@ namespace SjcEBooking.Application.ArReport
                 arAgingQuery = arAgingQuery.Where(x => x.aas_aging_method == input.aging_method);
 
             var arAgingRecords = await arAgingQuery.ToListAsync();
-            output.amount_summary.total_ar_invoice_amount = arAgingRecords.Sum(x => x.aas_invoice_amount);
-            output.amount_summary.total_ar_overdue_inv = arAgingRecords.Sum(x => x.aas_overdue_inv);
-            output.amount_summary.total_ar_local_equivalent = arAgingRecords.Sum(x => x.aas_local_equivalent);
 
-            // AR/AP 净额匹配金额汇总
-            var netArApQuery = _repositoryService.NetArApMatchingRepository.GetAllReadonly();
-            if (!string.IsNullOrEmpty(orgHeaderPk))
-                netArApQuery = netArApQuery.Where(x => x.sys_company == orgHeaderPk);
-            if (filterStart.HasValue)
-                netArApQuery = netArApQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
-            if (!string.IsNullOrWhiteSpace(input.currency))
-                netArApQuery = netArApQuery.Where(x => x.nam_currency == input.currency);
+            // ===== 1. meta =====
+            // period 格式：有 import_year/import_week 时用 YYYYWW，否则用当前 YYYYMM
+            string periodStr;
+            if (currentYear.HasValue && currentWeek.HasValue)
+            {
+                periodStr = $"{currentYear.Value}{currentWeek.Value:D2}";
+            }
+            else
+            {
+                var now = DateTime.UtcNow;
+                periodStr = $"{now:yyyyMM}";
+            }
 
-            var netArApRecords = await netArApQuery.ToListAsync();
-            output.amount_summary.total_net_ar_invoice_amount = netArApRecords.Sum(x => x.nam_ar_invoice_amount);
-            output.amount_summary.total_net_ap_invoice_amount = netArApRecords.Sum(x => x.nam_ap_invoice_amount);
-            output.amount_summary.total_net_amount = netArApRecords.Sum(x => x.nam_net_amount);
-            output.amount_summary.total_net_ar_local_amount = netArApRecords.Sum(x => x.nam_ar_local_amount);
-            output.amount_summary.total_net_ap_local_amount = netArApRecords.Sum(x => x.nam_ap_local_amount);
-            output.amount_summary.total_net_local_amount = netArApRecords.Sum(x => x.nam_net_local_amount);
+            output.meta = new ArReportStatisticsMeta
+            {
+                period = periodStr,
+                baseCurrency = "CNY",
+                exchangeRateDate = periodStr,
+            };
 
-            // ===== 4. Outstanding by Agent (Top 12) =====
-            output.outstanding_by_agent = arAgingRecords
+            // 环比变化：与上一期比较 totalDue
+            decimal currentTotalDue = arAgingRecords.Sum(x =>
+                (x.aas_not_due_inv ?? 0) + (x.aas_1_period_inv ?? 0) +
+                (x.aas_2_period_inv ?? 0) + (x.aas_3_period_inv ?? 0) +
+                (x.aas_3plus_period_inv ?? 0));
+
+            if (currentYear.HasValue && currentWeek.HasValue)
+            {
+                // 查询上一期数据
+                int prevYear = currentYear.Value;
+                int prevWeek = currentWeek.Value - 1;
+                if (prevWeek < 1)
+                {
+                    prevYear--;
+                    prevWeek = 52; // 简化处理，ISO 周最大 52 或 53
+                }
+
+                var prevStart = ISOWeek.ToDateTime(prevYear, prevWeek, DayOfWeek.Monday);
+                var prevEnd = prevStart.AddDays(7);
+
+                var prevQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
+                if (!string.IsNullOrEmpty(orgHeaderPk))
+                    prevQuery = prevQuery.Where(x => x.org_detail == orgHeaderPk);
+                prevQuery = prevQuery.Where(
+                    x => x.CreationTime >= prevStart && x.CreationTime < prevEnd);
+                if (branchOrgDetailPks != null)
+                    prevQuery = prevQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
+                if (!string.IsNullOrWhiteSpace(input.currency))
+                    prevQuery = prevQuery.Where(x => x.aas_invoice_currency == input.currency);
+                if (!string.IsNullOrWhiteSpace(input.aging_method))
+                    prevQuery = prevQuery.Where(x => x.aas_aging_method == input.aging_method);
+
+                var prevRecords = await prevQuery.ToListAsync();
+                decimal prevTotalDue = prevRecords.Sum(x =>
+                    (x.aas_not_due_inv ?? 0) + (x.aas_1_period_inv ?? 0) +
+                    (x.aas_2_period_inv ?? 0) + (x.aas_3_period_inv ?? 0) +
+                    (x.aas_3plus_period_inv ?? 0));
+
+                if (prevTotalDue > 0)
+                {
+                    output.meta.momChangePct = Math.Round(
+                        (currentTotalDue - prevTotalDue) / prevTotalDue * 100, 1);
+                    output.meta.momDirection = output.meta.momChangePct >= 0 ? "up" : "down";
+                }
+            }
+
+            // ===== 2. summary =====
+            // 账龄分桶映射：
+            //   current  = aas_not_due_inv（未到期/0天）
+            //   period1  = aas_1_period_inv（1-30天）
+            //   period2  = aas_2_period_inv（31-60天）
+            //   period3  = aas_3_period_inv + aas_3plus_period_inv（61+天）
+            decimal currentAmt = arAgingRecords.Sum(x => x.aas_not_due_inv ?? 0);
+            decimal period1Amt = arAgingRecords.Sum(x => x.aas_1_period_inv ?? 0);
+            decimal period2Amt = arAgingRecords.Sum(x => x.aas_2_period_inv ?? 0);
+            decimal period3Amt = arAgingRecords.Sum(x =>
+                (x.aas_3_period_inv ?? 0) + (x.aas_3plus_period_inv ?? 0));
+            decimal totalDue = currentAmt + period1Amt + period2Amt + period3Amt;
+
+            // 本地等值（CNY）
+            decimal currentLocal = arAgingRecords.Sum(x => x.aas_not_due_local ?? 0);
+            decimal period1Local = arAgingRecords.Sum(x => x.aas_1_period_local ?? 0);
+            decimal period2Local = arAgingRecords.Sum(x => x.aas_2_period_local ?? 0);
+            decimal period3Local = arAgingRecords.Sum(x =>
+                (x.aas_3_period_local ?? 0) + (x.aas_3plus_period_local ?? 0));
+            decimal localCnyEquivalent = currentLocal + period1Local + period2Local + period3Local;
+
+            output.summary = new ArReportStatisticsSummary
+            {
+                totalDue = totalDue,
+                localCnyEquivalent = localCnyEquivalent,
+                buckets = new List<ArReportSummaryBucket>
+                {
+                    new ArReportSummaryBucket
+                    {
+                        key = "current",
+                        label = "Current (Not Due)",
+                        days = "0",
+                        amount = currentAmt,
+                        ratioPct = totalDue > 0 ? Math.Round(currentAmt / totalDue * 100, 1) : 0,
+                    },
+                    new ArReportSummaryBucket
+                    {
+                        key = "period1",
+                        label = "1 Period (1-30 Days)",
+                        days = "1-30",
+                        amount = period1Amt,
+                        ratioPct = totalDue > 0 ? Math.Round(period1Amt / totalDue * 100, 1) : 0,
+                    },
+                    new ArReportSummaryBucket
+                    {
+                        key = "period2",
+                        label = "2 Period (31-60 Days)",
+                        days = "31-60",
+                        amount = period2Amt,
+                        ratioPct = totalDue > 0 ? Math.Round(period2Amt / totalDue * 100, 1) : 0,
+                    },
+                    new ArReportSummaryBucket
+                    {
+                        key = "period3",
+                        label = "3+ Period (61+ Days)",
+                        days = "61+",
+                        amount = period3Amt,
+                        ratioPct = totalDue > 0 ? Math.Round(period3Amt / totalDue * 100, 1) : 0,
+                    },
+                },
+            };
+
+            // ===== 3. agentRanking =====
+            // 按账户代码分组，取 Top 12，计算覆盖率
+            var agentGroups = arAgingRecords
                 .Where(x => !string.IsNullOrWhiteSpace(x.aas_account_code))
-                .GroupBy(x => new { x.aas_account_code, x.aas_invoice_currency })
-                .Select(g => new ArReportOutstandingByAgentItem
+                .GroupBy(x => x.aas_account_code)
+                .Select(g => new
                 {
-                    account_code = g.Key.aas_account_code,
-                    currency = g.Key.aas_invoice_currency,
-                    outstanding_inv = g.Sum(x => x.aas_overdue_inv),
-                    outstanding_local = g.Sum(x => x.aas_overdue_local),
+                    code = g.Key,
+                    current = g.Sum(x => x.aas_not_due_inv ?? 0),
+                    period1 = g.Sum(x => x.aas_1_period_inv ?? 0),
+                    period2 = g.Sum(x => x.aas_2_period_inv ?? 0),
+                    period3 = g.Sum(x =>
+                        (x.aas_3_period_inv ?? 0) + (x.aas_3plus_period_inv ?? 0)),
                 })
-                .OrderByDescending(x => x.outstanding_inv ?? 0)
-                .Take(12)
+                .Select(a => new
+                {
+                    a.code,
+                    a.current,
+                    a.period1,
+                    a.period2,
+                    a.period3,
+                    total = a.current + a.period1 + a.period2 + a.period3,
+                    overdueTotal = a.period1 + a.period2 + a.period3,
+                })
+                .OrderByDescending(a => a.total)
                 .ToList();
 
-            // ===== 5. Aging Buckets by Currency =====
-            output.aging_buckets_by_currency = arAgingRecords
-                .Where(x => !string.IsNullOrWhiteSpace(x.aas_invoice_currency))
-                .GroupBy(x => new { x.aas_invoice_currency, x.aas_local_currency })
-                .Select(g => new ArReportAgingBucketsByCurrencyItem
+            int topN = 12;
+            var topAgents = agentGroups.Take(topN).ToList();
+
+            // 覆盖率：Top N 的逾期金额占全部逾期金额的百分比
+            decimal allOverdue = agentGroups.Sum(a => a.overdueTotal);
+            decimal topOverdue = topAgents.Sum(a => a.overdueTotal);
+            decimal coveragePct = allOverdue > 0
+                ? Math.Round(topOverdue / allOverdue * 100, 1)
+                : 0;
+
+            // 查询账户名称（从 AR_PROFILE 关联）
+            var accountCodes = topAgents.Select(a => a.code).Distinct().ToList();
+            var accountNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (accountCodes.Count > 0)
+            {
+                var profileQuery = _repositoryService.ArProfileRepository.GetAllReadonly();
+                if (!string.IsNullOrEmpty(orgHeaderPk))
+                    profileQuery = profileQuery.Where(x => x.org_header == orgHeaderPk);
+                var profiles = await profileQuery
+                    .Where(x => accountCodes.Contains(x.org_detail))
+                    .Select(x => new { x.org_detail, x.arp_account_group })
+                    .ToListAsync();
+                foreach (var p in profiles)
                 {
-                    currency = g.Key.aas_invoice_currency,
-                    local_currency = g.Key.aas_local_currency,
-                    current_inv = g.Sum(x => x.aas_current_inv),
-                    period_1_inv = g.Sum(x => x.aas_1_period_inv),
-                    period_2_inv = g.Sum(x => x.aas_2_period_inv),
-                    period_3_inv = g.Sum(x => x.aas_3_period_inv),
-                    period_3plus_inv = g.Sum(x => x.aas_3plus_period_inv),
-                    not_due_inv = g.Sum(x => x.aas_not_due_inv),
-                    current_local = g.Sum(x => x.aas_current_local),
-                    period_1_local = g.Sum(x => x.aas_1_period_local),
-                    period_2_local = g.Sum(x => x.aas_2_period_local),
-                    period_3_local = g.Sum(x => x.aas_3_period_local),
-                    period_3plus_local = g.Sum(x => x.aas_3plus_period_local),
-                    not_due_local = g.Sum(x => x.aas_not_due_local),
-                })
-                .OrderBy(x => x.currency)
-                .ToList();
+                    accountNames[p.org_detail] = p.arp_account_group ?? p.org_detail;
+                }
+            }
+
+            output.agentRanking = new ArReportAgentRanking
+            {
+                topN = topN,
+                coveragePctOfOverdueAR = coveragePct,
+                items = topAgents.Select(a => new ArReportAgentRankingItem
+                {
+                    code = a.code,
+                    name = accountNames.TryGetValue(a.code, out var name) ? name : a.code,
+                    current = a.current,
+                    period1 = a.period1,
+                    period2 = a.period2,
+                    period3 = a.period3,
+                    total = a.total,
+                }).ToList(),
+            };
+
+            // ===== 4. agingByCurrency =====
+            // 按账龄区间汇总，区分 CNY 本地金额和 USD 等值金额（invoice 维度）
+            output.agingByCurrency = new List<ArReportAgingByCurrencyItem>
+            {
+                new ArReportAgingByCurrencyItem
+                {
+                    key = "current",
+                    label = "Current",
+                    cnyLocal = currentLocal,
+                    usdEquivalent = currentAmt,
+                },
+                new ArReportAgingByCurrencyItem
+                {
+                    key = "period1",
+                    label = "1 Period",
+                    cnyLocal = period1Local,
+                    usdEquivalent = period1Amt,
+                },
+                new ArReportAgingByCurrencyItem
+                {
+                    key = "period2",
+                    label = "2 Period",
+                    cnyLocal = period2Local,
+                    usdEquivalent = period2Amt,
+                },
+                new ArReportAgingByCurrencyItem
+                {
+                    key = "period3",
+                    label = "3+ Period",
+                    cnyLocal = period3Local,
+                    usdEquivalent = period3Amt,
+                },
+            };
 
             return output;
         }
