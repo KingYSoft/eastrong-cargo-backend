@@ -469,29 +469,29 @@ namespace SjcEBooking.Application.ArReport.Dto
         public int? import_week { get; set; }
 
         /// <summary>
-        /// 时间段筛选：lastMonth, last3Months, thisYear, lastYear, all
-        /// 与 import_year/import_week 叠加生效
+        /// 月份筛选，格式 YYYY-MM（如 "2026-10"）
+        /// 对应该月的数据范围，与 import_year/import_week 叠加生效
         /// </summary>
         public string period { get; set; }
 
         /// <summary>
-        /// 币种筛选（如 USD, CNY 等）
+        /// 币种多选筛选（如 ["CNY", "USD", "EUR", "HKD"]）
         /// 筛选 SOA_RECORD.soa_currency / AR_AGING_SUMMARY.aas_invoice_currency / NET_AR_AP_MATCHING.nam_currency
         /// </summary>
-        public string currency { get; set; }
+        public List<string> currencies { get; set; }
 
         /// <summary>
-        /// 分支筛选（通过 ORG_DETAIL.controlling_branch 关联）
+        /// 分支筛选（"ALL" 或具体分支代码如 "SHA"，通过 ORG_DETAIL.controlling_branch 关联）
         /// </summary>
         public string branch { get; set; }
 
         /// <summary>
-        /// 账龄分析方法筛选（筛选 AR_AGING_SUMMARY.aas_aging_method）
+        /// 账龄分析方法筛选（如 "INVOICE_DATE"，筛选 AR_AGING_SUMMARY.aas_aging_method）
         /// </summary>
         public string aging_method { get; set; }
 
         /// <summary>
-        /// 分组方式：week（默认）, currency, branch, aging_method
+        /// 分组方式：AGENT（默认）, currency, branch, aging_method
         /// </summary>
         public string group_by { get; set; }
 

@@ -171,7 +171,7 @@ namespace SjcEBooking.Web.Host.Controllers
 
         /// <summary>
         /// 首页统计面板：meta + summary + agentRanking + agingByCurrency
-        /// 可选按 import_year/import_week 筛选
+        /// 支持 period(YYYY-MM)、currencies(多选)、branch、aging_method、group_by 筛选参数
         /// </summary>
         [HttpGet]
         [Route("statistics")]

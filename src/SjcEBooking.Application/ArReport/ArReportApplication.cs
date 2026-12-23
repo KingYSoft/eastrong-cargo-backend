@@ -2423,6 +2423,7 @@ namespace SjcEBooking.Application.ArReport
 
         /// <summary>
         /// 首页统计面板：meta + summary + agentRanking + agingByCurrency
+        /// 支持 period(YYYY-MM)、currencies(多选)、branch、aging_method、group_by 筛选参数
         /// </summary>
         public async Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input)
         {
@@ -2449,32 +2450,20 @@ namespace SjcEBooking.Application.ArReport
             }
             else if (!string.IsNullOrWhiteSpace(input.period))
             {
-                var today = DateTime.Today;
-                if (string.Equals(input.period, "lastMonth", StringComparison.OrdinalIgnoreCase))
+                // period 格式 YYYY-MM（如 "2026-10"），解析为该月日期范围
+                var parts = input.period.Split('-');
+                if (parts.Length == 2 && int.TryParse(parts[0], out int year) && int.TryParse(parts[1], out int month))
                 {
-                    filterStart = today.AddDays(-29);
-                    filterEnd = today.AddDays(1);
-                }
-                else if (string.Equals(input.period, "last3Months", StringComparison.OrdinalIgnoreCase))
-                {
-                    filterStart = today.AddDays(-89);
-                    filterEnd = today.AddDays(1);
-                }
-                else if (string.Equals(input.period, "thisYear", StringComparison.OrdinalIgnoreCase))
-                {
-                    filterStart = new DateTime(today.Year, 1, 1);
-                    filterEnd = today.AddDays(1);
-                }
-                else if (string.Equals(input.period, "lastYear", StringComparison.OrdinalIgnoreCase))
-                {
-                    filterStart = new DateTime(today.Year - 1, 1, 1);
-                    filterEnd = new DateTime(today.Year, 1, 1);
+                    filterStart = new DateTime(year, month, 1);
+                    filterEnd = filterStart.Value.AddMonths(1);
                 }
             }
 
             // ===== 分支筛选：通过 ORG_DETAIL.controlling_branch 关联 =====
+            // "ALL" 或空值不筛选，具体分支代码则关联查询
             List<string> branchOrgDetailPks = null;
-            if (!string.IsNullOrWhiteSpace(input.branch))
+            if (!string.IsNullOrWhiteSpace(input.branch) &&
+                !string.Equals(input.branch, "ALL", StringComparison.OrdinalIgnoreCase))
             {
                 branchOrgDetailPks = await _repositoryService.OrgDetailRepository.GetAllReadonly()
                     .Where(x => x.controlling_branch == input.branch
@@ -2482,6 +2471,10 @@ namespace SjcEBooking.Application.ArReport
                     .Select(x => x.pk)
                     .ToListAsync();
             }
+
+            // ===== 币种多选筛选 =====
+            var currencyList = input.currencies ?? new List<string>();
+            currencyList = currencyList.Where(c => !string.IsNullOrWhiteSpace(c)).Distinct().ToList();
 
             // ===== 查询 AR_AGING_SUMMARY 数据（核心数据源） =====
             var arAgingQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
@@ -2492,8 +2485,8 @@ namespace SjcEBooking.Application.ArReport
                     x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
             if (branchOrgDetailPks != null)
                 arAgingQuery = arAgingQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
-            if (!string.IsNullOrWhiteSpace(input.currency))
-                arAgingQuery = arAgingQuery.Where(x => x.aas_invoice_currency == input.currency);
+            if (currencyList.Count > 0)
+                arAgingQuery = arAgingQuery.Where(x => currencyList.Contains(x.aas_invoice_currency));
             if (!string.IsNullOrWhiteSpace(input.aging_method))
                 arAgingQuery = arAgingQuery.Where(x => x.aas_aging_method == input.aging_method);
 
@@ -2502,6 +2495,7 @@ namespace SjcEBooking.Application.ArReport
             // ===== 1. meta =====
             // period 格式：有 import_year/import_week 时用 YYYYWW，否则用当前 YYYYMM
             string periodStr;
+
             if (currentYear.HasValue && currentWeek.HasValue)
             {
                 periodStr = $"{currentYear.Value}{currentWeek.Value:D2}";
@@ -2546,8 +2540,8 @@ namespace SjcEBooking.Application.ArReport
                     x => x.CreationTime >= prevStart && x.CreationTime < prevEnd);
                 if (branchOrgDetailPks != null)
                     prevQuery = prevQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
-                if (!string.IsNullOrWhiteSpace(input.currency))
-                    prevQuery = prevQuery.Where(x => x.aas_invoice_currency == input.currency);
+                if (currencyList.Count > 0)
+                    prevQuery = prevQuery.Where(x => currencyList.Contains(x.aas_invoice_currency));
                 if (!string.IsNullOrWhiteSpace(input.aging_method))
                     prevQuery = prevQuery.Where(x => x.aas_aging_method == input.aging_method);
 

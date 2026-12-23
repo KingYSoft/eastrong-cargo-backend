@@ -1197,6 +1197,107 @@ namespace SjcEBooking.Tests.ArReport
             result.agingByCurrency.Count.ShouldBe(4);
         }
 
+        [Fact]
+        public async Task GetStatistics_Should_Filter_By_Period_Month()
+        {
+            // period = "2025-12" 应筛选 2025-12-01 ~ 2025-12-31 的数据
+            var arAgingRecords = new List<AR_AGING_SUMMARY>
+            {
+                new AR_AGING_SUMMARY
+                {
+                    Id = 1, aas_not_due_inv = 1000m, org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 15),
+                },
+                new AR_AGING_SUMMARY
+                {
+                    Id = 2, aas_not_due_inv = 500m, org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 11, 15),
+                }
+            };
+
+            SetupStatisticsRepos(arAgingRecords);
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput { period = "2025-12" });
+
+            // 只应包含 2025-12 的数据
+            result.summary.totalDue.ShouldBe(1000m);
+        }
+
+        [Fact]
+        public async Task GetStatistics_Should_Filter_By_Currencies_Multi()
+        {
+            // currencies 多选：筛选 CNY 和 USD，排除 EUR
+            var arAgingRecords = new List<AR_AGING_SUMMARY>
+            {
+                new AR_AGING_SUMMARY
+                {
+                    Id = 1, aas_not_due_inv = 1000m, aas_invoice_currency = "CNY",
+                    org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 30),
+                },
+                new AR_AGING_SUMMARY
+                {
+                    Id = 2, aas_not_due_inv = 500m, aas_invoice_currency = "USD",
+                    org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 30),
+                },
+                new AR_AGING_SUMMARY
+                {
+                    Id = 3, aas_not_due_inv = 200m, aas_invoice_currency = "EUR",
+                    org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 30),
+                }
+            };
+
+            SetupStatisticsRepos(arAgingRecords);
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput
+                {
+                    import_year = 2026, import_week = 1,
+                    currencies = new List<string> { "CNY", "USD" }
+                });
+
+            // 应包含 CNY + USD = 1500，排除 EUR
+            result.summary.totalDue.ShouldBe(1500m);
+        }
+
+        [Fact]
+        public async Task GetStatistics_Should_Not_Filter_When_Branch_Is_ALL()
+        {
+            // branch = "ALL" 时不应筛选分支
+            // 两条记录都设置 org_detail = "org-pk-001" 以通过组织隔离
+            var arAgingRecords = new List<AR_AGING_SUMMARY>
+            {
+                new AR_AGING_SUMMARY
+                {
+                    Id = 1, aas_not_due_inv = 1000m, org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 30),
+                },
+                new AR_AGING_SUMMARY
+                {
+                    Id = 2, aas_not_due_inv = 500m, org_detail = "org-pk-001",
+                    CreationTime = new DateTime(2025, 12, 30),
+                }
+            };
+
+            SetupStatisticsRepos(arAgingRecords);
+
+            var app = CreateApplication();
+            var result = await app.GetStatistics(
+                new ArReportStatisticsInput
+                {
+                    import_year = 2026, import_week = 1,
+                    branch = "ALL"
+                });
+
+            // ALL 不筛选分支，两条记录都应包含（组织隔离都通过）
+            result.summary.totalDue.ShouldBe(1500m);
+        }
+
         // ========== 13. 边界情况测试 ==========
 
         [Fact]
@@ -1342,11 +1443,12 @@ namespace SjcEBooking.Tests.ArReport
         // ========== 16. 辅助方法 ==========
 
         /// <summary>
-        /// 设置统计面板测试所需的 mock 仓库（AR_AGING_SUMMARY + AR_PROFILE + 其他空仓库）
+        /// 设置统计面板测试所需的 mock 仓库（AR_AGING_SUMMARY + AR_PROFILE + ORG_DETAIL + 其他空仓库）
         /// </summary>
         private void SetupStatisticsRepos(
             List<AR_AGING_SUMMARY> arAgingRecords,
-            List<AR_PROFILE> profiles = null)
+            List<AR_PROFILE> profiles = null,
+            List<ORG_DETAIL> orgDetails = null)
         {
             var mockAgingRepo = new Mock<IArAgingSummaryRepository>();
             mockAgingRepo.Setup(x => x.GetAllReadonly()).Returns(arAgingRecords.BuildMock());
@@ -1356,6 +1458,11 @@ namespace SjcEBooking.Tests.ArReport
             mockProfileRepo.Setup(x => x.GetAllReadonly())
                 .Returns((profiles ?? new List<AR_PROFILE>()).BuildMock());
             _mockRepoService.SetupGet(x => x.ArProfileRepository).Returns(mockProfileRepo.Object);
+
+            var mockOrgDetailRepo = new Mock<IOrgDetailRepository>();
+            mockOrgDetailRepo.Setup(x => x.GetAllReadonly())
+                .Returns((orgDetails ?? new List<ORG_DETAIL>()).BuildMock());
+            _mockRepoService.SetupGet(x => x.OrgDetailRepository).Returns(mockOrgDetailRepo.Object);
 
             var mockSoaRepo = new Mock<ISoaRecordRepository>();
             mockSoaRepo.Setup(x => x.GetAllReadonly()).Returns(new List<SOA_RECORD>().BuildMock());
