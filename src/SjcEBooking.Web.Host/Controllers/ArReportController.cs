@@ -186,6 +186,22 @@ namespace SjcEBooking.Web.Host.Controllers
         }
 
         /// <summary>
+        /// Net AR&AP 匹配统计：按币种、匹配状态、AR账户分组统计
+        /// 可选按 import_year/import_week 筛选
+        /// </summary>
+        [HttpGet]
+        [Route("net-ar-ap-matching/statistics")]
+        public async Task<JsonResponse<NetArApMatchingStatisticsOutput>> GetNetArApMatchingStatistics(
+            [FromQuery] NetArApMatchingStatisticsInput input)
+        {
+            var result = await _arReportApplication.GetNetArApMatchingStatistics(input);
+            return new JsonResponse<NetArApMatchingStatisticsOutput>
+            {
+                Data = result
+            };
+        }
+
+        /// <summary>
         /// 导出上传历史记录为Excel
         /// </summary>
         [HttpGet]
