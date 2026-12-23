@@ -734,18 +734,22 @@ namespace SjcEBooking.Application.ArReport.Dto
     public class NetArApMatchingStatisticsOutput
     {
         /// <summary>
+        /// 统计基准币种
+        /// </summary>
+        public string base_currency { get; set; }
 
+        /// <summary>
         /// 运单数（总记录数）
         /// </summary>
         public int shipments_count { get; set; }
 
         /// <summary>
-        /// AR总额
+        /// AR总额（已转换为基准币种）
         /// </summary>
         public decimal? total_ar { get; set; }
 
         /// <summary>
-        /// AP总额
+        /// AP总额（已转换为基准币种）
         /// </summary>
         public decimal? total_ap { get; set; }
 
@@ -753,6 +757,11 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// 净额（total_ar - total_ap）
         /// </summary>
         public decimal? net { get; set; }
+
+        /// <summary>
+        /// 涉及的币种列表
+        /// </summary>
+        public List<string> currencies { get; set; } = new List<string>();
     }
 
     /// <summary>

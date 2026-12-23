@@ -2763,17 +2763,24 @@ namespace SjcEBooking.Application.ArReport
 
             var records = await query.ToListAsync();
 
-            var totalAr = records.Sum(x => x.nam_ar_invoice_amount) ?? 0;
-            var totalAp = records.Sum(x => x.nam_ap_invoice_amount) ?? 0;
+            // 使用 local_amount（已按汇率转换为本地币种）汇总，避免不同币种金额直接相加
+            var totalAr = records.Sum(x => x.nam_ar_local_amount) ?? 0;
+            var totalAp = records.Sum(x => x.nam_ap_local_amount) ?? 0;
 
             var output = new NetArApMatchingStatisticsOutput
             {
+                base_currency = "CNY",
                 shipments_count = records.Count,
                 total_ar = totalAr,
                 total_ap = totalAp,
                 net = totalAr - totalAp,
+                currencies = records
+                    .Where(x => !string.IsNullOrWhiteSpace(x.nam_currency))
+                    .Select(x => x.nam_currency)
+                    .Distinct()
+                    .OrderBy(x => x)
+                    .ToList(),
             };
-
 
             return output;
         }
