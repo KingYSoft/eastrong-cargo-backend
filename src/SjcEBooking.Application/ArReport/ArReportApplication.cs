@@ -2744,15 +2744,40 @@ namespace SjcEBooking.Application.ArReport
             if (!string.IsNullOrEmpty(orgHeaderPk))
                 query = query.Where(x => x.sys_company == orgHeaderPk);
 
-            // 三个筛选条件
-            if (!string.IsNullOrWhiteSpace(input.nam_currency))
-                query = query.Where(x => x.nam_currency == input.nam_currency);
+            // search_keyword: 模糊匹配 Account、Job Number、Vessel
+            if (!string.IsNullOrWhiteSpace(input.search_keyword))
+            {
+                var keyword = input.search_keyword.Trim();
+                query = query.Where(x =>
+                    (x.nam_ar_account != null && x.nam_ar_account.Contains(keyword)) ||
+                    (x.nam_ap_account != null && x.nam_ap_account.Contains(keyword)) ||
+                    (x.nam_job_number != null && x.nam_job_number.Contains(keyword)) ||
+                    (x.nam_flight_vessel_voyage != null && x.nam_flight_vessel_voyage.Contains(keyword)));
+            }
 
-            if (!string.IsNullOrWhiteSpace(input.nam_match_status))
-                query = query.Where(x => x.nam_match_status == input.nam_match_status);
+            // ar_ap_type: AR/AP类型筛选
+            if (!string.IsNullOrWhiteSpace(input.ar_ap_type) &&
+                !string.Equals(input.ar_ap_type, "ALL", StringComparison.OrdinalIgnoreCase))
+            {
+                if (string.Equals(input.ar_ap_type, "AR", StringComparison.OrdinalIgnoreCase))
+                    query = query.Where(x => x.nam_ar_account != null);
+                else if (string.Equals(input.ar_ap_type, "AP", StringComparison.OrdinalIgnoreCase))
+                    query = query.Where(x => x.nam_ap_account != null);
+            }
 
-            if (!string.IsNullOrWhiteSpace(input.nam_ar_account))
-                query = query.Where(x => x.nam_ar_account != null && x.nam_ar_account.Contains(input.nam_ar_account));
+            // transport_mode: 运输方式筛选
+            if (!string.IsNullOrWhiteSpace(input.transport_mode) &&
+                !string.Equals(input.transport_mode, "ALL", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(x => x.nam_transport_mode == input.transport_mode);
+            }
+
+            // currency: 币种筛选
+            if (!string.IsNullOrWhiteSpace(input.currency) &&
+                !string.Equals(input.currency, "ALL", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(x => x.nam_currency == input.currency);
+            }
 
             // 按年份/周筛选（通过 CreationTime 范围）
             if (input.import_year.HasValue && input.import_week.HasValue)
