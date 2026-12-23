@@ -2430,6 +2430,54 @@ namespace SjcEBooking.Application.ArReport
 
             var output = new ArReportStatisticsOutput();
 
+            // 组织隔离
+            var session = await _sessionManager.UserSession();
+            var orgHeaderPk = session?.org_header_pk ?? "";
+
+            // ===== 时间范围筛选 =====
+            DateTime? filterStart = null;
+            DateTime? filterEnd = null;
+            if (input.import_year.HasValue && input.import_week.HasValue)
+            {
+                filterStart = ISOWeek.ToDateTime(input.import_year.Value, input.import_week.Value, DayOfWeek.Monday);
+                filterEnd = filterStart.Value.AddDays(7);
+            }
+            else if (!string.IsNullOrWhiteSpace(input.period))
+            {
+                var today = DateTime.Today;
+                if (string.Equals(input.period, "lastMonth", StringComparison.OrdinalIgnoreCase))
+                {
+                    filterStart = today.AddDays(-29);
+                    filterEnd = today.AddDays(1);
+                }
+                else if (string.Equals(input.period, "last3Months", StringComparison.OrdinalIgnoreCase))
+                {
+                    filterStart = today.AddDays(-89);
+                    filterEnd = today.AddDays(1);
+                }
+                else if (string.Equals(input.period, "thisYear", StringComparison.OrdinalIgnoreCase))
+                {
+                    filterStart = new DateTime(today.Year, 1, 1);
+                    filterEnd = today.AddDays(1);
+                }
+                else if (string.Equals(input.period, "lastYear", StringComparison.OrdinalIgnoreCase))
+                {
+                    filterStart = new DateTime(today.Year - 1, 1, 1);
+                    filterEnd = new DateTime(today.Year, 1, 1);
+                }
+            }
+
+            // ===== 分支筛选：通过 ORG_DETAIL.controlling_branch 关联 =====
+            List<string> branchOrgDetailPks = null;
+            if (!string.IsNullOrWhiteSpace(input.branch))
+            {
+                branchOrgDetailPks = await _repositoryService.OrgDetailRepository.GetAllReadonly()
+                    .Where(x => x.controlling_branch == input.branch
+                        && (string.IsNullOrEmpty(orgHeaderPk) || x.org_header == orgHeaderPk))
+                    .Select(x => x.pk)
+                    .ToListAsync();
+            }
+
             // ===== 1. 导入汇总 =====
             var importLogQuery = _repositoryService.ArImportLogRepository.GetAllReadonly();
             importLogQuery = importLogQuery.Where(x => x.is_active == 1);
@@ -2456,19 +2504,7 @@ namespace SjcEBooking.Application.ArReport
                     .FirstOrDefault()?.upload_date,
             };
 
-            // 各数据表记录总数（受年份/周筛选影响，通过 CreationTime 时间范围筛选）
-            DateTime? filterStart = null;
-            DateTime? filterEnd = null;
-            if (input.import_year.HasValue && input.import_week.HasValue)
-            {
-                filterStart = ISOWeek.ToDateTime(input.import_year.Value, input.import_week.Value, DayOfWeek.Monday);
-                filterEnd = filterStart.Value.AddDays(7);
-            }
-
-            // 组织隔离
-            var session = await _sessionManager.UserSession();
-            var orgHeaderPk = session?.org_header_pk ?? "";
-
+            // 各数据表记录总数
             var arProfileCountQuery = _repositoryService.ArProfileRepository.GetAllReadonly();
             var soaRecordCountQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
             var arAgingCountQuery = _repositoryService.ArAgingSummaryRepository.GetAllReadonly();
@@ -2489,6 +2525,29 @@ namespace SjcEBooking.Application.ArReport
                 arAgingCountQuery = arAgingCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
                 netArApCountQuery = netArApCountQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
             }
+
+            // 分支筛选
+            if (branchOrgDetailPks != null)
+            {
+                arProfileCountQuery = arProfileCountQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
+                soaRecordCountQuery = soaRecordCountQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
+                arAgingCountQuery = arAgingCountQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
+            }
+
+            // 币种筛选
+            if (!string.IsNullOrWhiteSpace(input.currency))
+            {
+                soaRecordCountQuery = soaRecordCountQuery.Where(x => x.soa_currency == input.currency);
+                arAgingCountQuery = arAgingCountQuery.Where(x => x.aas_invoice_currency == input.currency);
+                netArApCountQuery = netArApCountQuery.Where(x => x.nam_currency == input.currency);
+            }
+
+            // 账龄分析方法筛选
+            if (!string.IsNullOrWhiteSpace(input.aging_method))
+            {
+                arAgingCountQuery = arAgingCountQuery.Where(x => x.aas_aging_method == input.aging_method);
+            }
+
             output.import_summary.ar_profile_count = await arProfileCountQuery.CountAsync();
             output.import_summary.soa_record_count = await soaRecordCountQuery.CountAsync();
             output.import_summary.ar_aging_summary_count = await arAgingCountQuery.CountAsync();
@@ -2517,12 +2576,16 @@ namespace SjcEBooking.Application.ArReport
                 });
             }
 
-            // ===== 3. 金额汇总（通过 CreationTime 时间范围筛选对应周的数据） =====
+            // ===== 3. 金额汇总 =====
             var soaQuery = _repositoryService.SoaRecordRepository.GetAllReadonly();
             if (!string.IsNullOrEmpty(orgHeaderPk))
                 soaQuery = soaQuery.Where(x => x.org_header == orgHeaderPk);
             if (filterStart.HasValue)
                 soaQuery = soaQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+            if (branchOrgDetailPks != null)
+                soaQuery = soaQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
+            if (!string.IsNullOrWhiteSpace(input.currency))
+                soaQuery = soaQuery.Where(x => x.soa_currency == input.currency);
 
             var soaRecords = await soaQuery.ToListAsync();
             output.amount_summary.total_soa_balance = soaRecords.Sum(x => x.soa_total_balance);
@@ -2534,6 +2597,12 @@ namespace SjcEBooking.Application.ArReport
                 arAgingQuery = arAgingQuery.Where(x => x.org_detail == orgHeaderPk);
             if (filterStart.HasValue)
                 arAgingQuery = arAgingQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+            if (branchOrgDetailPks != null)
+                arAgingQuery = arAgingQuery.Where(x => branchOrgDetailPks.Contains(x.org_detail));
+            if (!string.IsNullOrWhiteSpace(input.currency))
+                arAgingQuery = arAgingQuery.Where(x => x.aas_invoice_currency == input.currency);
+            if (!string.IsNullOrWhiteSpace(input.aging_method))
+                arAgingQuery = arAgingQuery.Where(x => x.aas_aging_method == input.aging_method);
 
             var arAgingRecords = await arAgingQuery.ToListAsync();
             output.amount_summary.total_ar_invoice_amount = arAgingRecords.Sum(x => x.aas_invoice_amount);
@@ -2546,6 +2615,8 @@ namespace SjcEBooking.Application.ArReport
                 netArApQuery = netArApQuery.Where(x => x.sys_company == orgHeaderPk);
             if (filterStart.HasValue)
                 netArApQuery = netArApQuery.Where(x => x.CreationTime >= filterStart.Value && x.CreationTime < filterEnd.Value);
+            if (!string.IsNullOrWhiteSpace(input.currency))
+                netArApQuery = netArApQuery.Where(x => x.nam_currency == input.currency);
 
             var netArApRecords = await netArApQuery.ToListAsync();
             output.amount_summary.total_net_ar_invoice_amount = netArApRecords.Sum(x => x.nam_ar_invoice_amount);
@@ -2554,6 +2625,45 @@ namespace SjcEBooking.Application.ArReport
             output.amount_summary.total_net_ar_local_amount = netArApRecords.Sum(x => x.nam_ar_local_amount);
             output.amount_summary.total_net_ap_local_amount = netArApRecords.Sum(x => x.nam_ap_local_amount);
             output.amount_summary.total_net_local_amount = netArApRecords.Sum(x => x.nam_net_local_amount);
+
+            // ===== 4. Outstanding by Agent (Top 12) =====
+            output.outstanding_by_agent = arAgingRecords
+                .Where(x => !string.IsNullOrWhiteSpace(x.aas_account_code))
+                .GroupBy(x => new { x.aas_account_code, x.aas_invoice_currency })
+                .Select(g => new ArReportOutstandingByAgentItem
+                {
+                    account_code = g.Key.aas_account_code,
+                    currency = g.Key.aas_invoice_currency,
+                    outstanding_inv = g.Sum(x => x.aas_overdue_inv),
+                    outstanding_local = g.Sum(x => x.aas_overdue_local),
+                })
+                .OrderByDescending(x => x.outstanding_inv ?? 0)
+                .Take(12)
+                .ToList();
+
+            // ===== 5. Aging Buckets by Currency =====
+            output.aging_buckets_by_currency = arAgingRecords
+                .Where(x => !string.IsNullOrWhiteSpace(x.aas_invoice_currency))
+                .GroupBy(x => new { x.aas_invoice_currency, x.aas_local_currency })
+                .Select(g => new ArReportAgingBucketsByCurrencyItem
+                {
+                    currency = g.Key.aas_invoice_currency,
+                    local_currency = g.Key.aas_local_currency,
+                    current_inv = g.Sum(x => x.aas_current_inv),
+                    period_1_inv = g.Sum(x => x.aas_1_period_inv),
+                    period_2_inv = g.Sum(x => x.aas_2_period_inv),
+                    period_3_inv = g.Sum(x => x.aas_3_period_inv),
+                    period_3plus_inv = g.Sum(x => x.aas_3plus_period_inv),
+                    not_due_inv = g.Sum(x => x.aas_not_due_inv),
+                    current_local = g.Sum(x => x.aas_current_local),
+                    period_1_local = g.Sum(x => x.aas_1_period_local),
+                    period_2_local = g.Sum(x => x.aas_2_period_local),
+                    period_3_local = g.Sum(x => x.aas_3_period_local),
+                    period_3plus_local = g.Sum(x => x.aas_3plus_period_local),
+                    not_due_local = g.Sum(x => x.aas_not_due_local),
+                })
+                .OrderBy(x => x.currency)
+                .ToList();
 
             return output;
         }

@@ -495,32 +495,6 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// </summary>
         public string group_by { get; set; }
 
-        /// <summary>
-        /// 时间段筛选：lastMonth, last3Months, thisYear, lastYear, all
-        /// 与 import_year/import_week 叠加生效
-        /// </summary>
-        public string period { get; set; }
-
-        /// <summary>
-        /// 币种筛选（如 USD, CNY 等）
-        /// 筛选 SOA_RECORD.soa_currency / AR_AGING_SUMMARY.aas_invoice_currency / NET_AR_AP_MATCHING.nam_currency
-        /// </summary>
-        public string currency { get; set; }
-
-        /// <summary>
-        /// 分支筛选（通过 ORG_DETAIL.controlling_branch 关联）
-        /// </summary>
-        public string branch { get; set; }
-
-        /// <summary>
-        /// 账龄分析方法筛选（筛选 AR_AGING_SUMMARY.aas_aging_method）
-        /// </summary>
-        public string aging_method { get; set; }
-
-        /// <summary>
-        /// 分组方式：week（默认）, currency, branch, aging_method
-        /// </summary>
-        public string group_by { get; set; }
     }
 
     /// <summary>
@@ -542,6 +516,16 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// 金额汇总
         /// </summary>
         public ArReportAmountSummary amount_summary { get; set; } = new ArReportAmountSummary();
+
+        /// <summary>
+        /// Outstanding by Agent (Top 12) — 按客户排名的未结账款
+        /// </summary>
+        public List<ArReportOutstandingByAgentItem> outstanding_by_agent { get; set; } = new();
+
+        /// <summary>
+        /// Aging Buckets by Currency — 按币种分组的账龄区间
+        /// </summary>
+        public List<ArReportAgingBucketsByCurrencyItem> aging_buckets_by_currency { get; set; } = new();
     }
 
     /// <summary>
@@ -851,6 +835,112 @@ namespace SjcEBooking.Application.ArReport.Dto
         /// AR/AP - 净额本地合计
         /// </summary>
         public decimal? total_net_local_amount { get; set; }
+    }
+
+    /// <summary>
+    /// Outstanding by Agent 单项 — 按客户排名的未结账款
+    /// </summary>
+    public class ArReportOutstandingByAgentItem
+    {
+        /// <summary>
+        /// 客户/代理代码
+        /// </summary>
+        public string account_code { get; set; }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        public string currency { get; set; }
+
+        /// <summary>
+        /// 未结发票金额
+        /// </summary>
+        public decimal? outstanding_inv { get; set; }
+
+        /// <summary>
+        /// 未结本地等值金额
+        /// </summary>
+        public decimal? outstanding_local { get; set; }
+    }
+
+    /// <summary>
+    /// Aging Buckets by Currency 单项 — 按币种分组的账龄区间
+    /// </summary>
+    public class ArReportAgingBucketsByCurrencyItem
+    {
+        /// <summary>
+        /// 发票币种
+        /// </summary>
+        public string currency { get; set; }
+
+        /// <summary>
+        /// 本地币种
+        /// </summary>
+        public string local_currency { get; set; }
+
+        // ===== Invoice 维度 =====
+
+        /// <summary>
+        /// Current — 当期发票金额
+        /// </summary>
+        public decimal? current_inv { get; set; }
+
+        /// <summary>
+        /// 1 Period — 1期发票金额
+        /// </summary>
+        public decimal? period_1_inv { get; set; }
+
+        /// <summary>
+        /// 2 Periods — 2期发票金额
+        /// </summary>
+        public decimal? period_2_inv { get; set; }
+
+        /// <summary>
+        /// 3 Periods — 3期发票金额
+        /// </summary>
+        public decimal? period_3_inv { get; set; }
+
+        /// <summary>
+        /// 3+ Periods — 3期以上发票金额
+        /// </summary>
+        public decimal? period_3plus_inv { get; set; }
+
+        /// <summary>
+        /// Not Due — 未到期发票金额
+        /// </summary>
+        public decimal? not_due_inv { get; set; }
+
+        // ===== Local 维度 =====
+
+        /// <summary>
+        /// Current — 当期本地金额
+        /// </summary>
+        public decimal? current_local { get; set; }
+
+        /// <summary>
+        /// 1 Period — 1期本地金额
+        /// </summary>
+        public decimal? period_1_local { get; set; }
+
+        /// <summary>
+        /// 2 Periods — 2期本地金额
+        /// </summary>
+        public decimal? period_2_local { get; set; }
+
+        /// <summary>
+        /// 3 Periods — 3期本地金额
+        /// </summary>
+        public decimal? period_3_local { get; set; }
+
+        /// <summary>
+        /// 3+ Periods — 3期以上本地金额
+        /// </summary>
+        public decimal? period_3plus_local { get; set; }
+
+        /// <summary>
+        /// Not Due — 未到期本地金额
+        /// </summary>
+        public decimal? not_due_local { get; set; }
     }
 
 }
