@@ -7,7 +7,7 @@ namespace SjcEBooking.Application.ArReport
 {
     /// <summary>
     /// AR报表文件上传与识别接口
-    /// 支持上传4种Excel文件：Main Details, Statement of Account, Outstanding AR, Net AR&AP
+    /// 支持上传4种Excel文件：Main Details, Statement of Account, Outstanding AR, Net AR&amp;AP
     /// </summary>
     public interface IArReportApplication : ISjcEBookingApplicationBase
     {
@@ -80,7 +80,7 @@ namespace SjcEBooking.Application.ArReport
         Task<ArReportStatisticsOutput> GetStatistics(ArReportStatisticsInput input);
 
         /// <summary>
-        /// Net AR&AP 匹配统计：按币种、匹配状态、AR账户分组统计
+        /// Net AR&amp;AP 匹配统计：按币种、匹配状态、AR账户分组统计
         /// 可选按 import_year/import_week 筛选
         /// </summary>
         Task<NetArApMatchingStatisticsOutput> GetNetArApMatchingStatistics(NetArApMatchingStatisticsInput input);

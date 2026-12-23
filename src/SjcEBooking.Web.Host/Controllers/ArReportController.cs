@@ -34,7 +34,7 @@ namespace SjcEBooking.Web.Host.Controllers
         ///   - Main Details.xlsx → ar_profile
         ///   - Statement of Account.xlsx → soa_record
         ///   - Outstanding AR in Invoice Currency.xlsx → ar_aging_summary
-        ///   - Net AR&AP Outstanding Transactions.xlsx → net_ar_ap_matching
+        ///   - Net AR&amp;AP Outstanding Transactions.xlsx → net_ar_ap_matching
         /// 周期参数优先级: week字符串 > import_year/import_week > 自动计算当前ISO周
         /// week 参数格式: "Week 51 (Dec 14 – Dec 20)"
         /// </summary>
@@ -186,7 +186,7 @@ namespace SjcEBooking.Web.Host.Controllers
         }
 
         /// <summary>
-        /// Net AR&AP 匹配统计：按币种、匹配状态、AR账户分组统计
+        /// Net AR&amp;AP 匹配统计：按币种、匹配状态、AR账户分组统计
         /// 可选按 import_year/import_week 筛选
         /// </summary>
         [HttpGet]
