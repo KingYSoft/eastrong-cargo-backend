@@ -1868,7 +1868,8 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// 构建列名→列号的查找字典（case-insensitive），用于快速按名称定位列号
+        /// 构建列名→列号的查找字典（case-insensitive），用于快速按名称定位列号。
+        /// 同名列只保留第一个出现的列号，与 FindCol 的 FirstOrDefault 语义一致。
         /// </summary>
         private static Dictionary<string, int> BuildColumnIndex(ArReportSheetOutput sheet)
         {
@@ -1876,7 +1877,11 @@ namespace SjcEBooking.Application.ArReport
             foreach (var h in sheet.column_headers)
             {
                 if (h.Key > 0 && !string.IsNullOrWhiteSpace(h.Value))
-                    map[h.Value.Trim()] = h.Key;
+                {
+                    var name = h.Value.Trim();
+                    if (!map.ContainsKey(name))
+                        map[name] = h.Key;
+                }
             }
             return map;
         }
