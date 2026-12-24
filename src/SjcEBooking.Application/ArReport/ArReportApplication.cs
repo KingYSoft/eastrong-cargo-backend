@@ -102,12 +102,9 @@ namespace SjcEBooking.Application.ArReport
                 week_end_date = weekEndDate
             };
 
-            var recognizedResults = new List<ArReportFileRecognizeOutput>();
-            foreach (var file in files)
-            {
-                var result = await RecognizeSingleFile(file);
-                recognizedResults.Add(result);
-            }
+            // 并行处理文件识别（CPU密集型，互不依赖）
+            var recognizeTasks = files.Select(f => Task.Run(() => RecognizeSingleFile(f))).ToArray();
+            var recognizedResults = (await Task.WhenAll(recognizeTasks)).ToList();
 
             var typeGroups = recognizedResults
                 .Where(r => r.is_recognized && r.report_type != "unknown")
@@ -1339,62 +1336,40 @@ namespace SjcEBooking.Application.ArReport
                 var (oldWeekStart, oldWeekEnd) = GetWeekDateRange(
                     output.import_year.Value, output.import_week.Value);
 
-                // 清理 AR_PROFILE（设为 inactive）
-                var oldProfiles = await _repositoryService.ArProfileRepository
-                    .GetAll()
+                // 清理 AR_PROFILE（批量设为 inactive，直接执行SQL不经过ChangeTracker）
+                await _repositoryService.ArProfileRepository.GetAll()
                     .Where(x => x.org_header == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
-                    .ToListAsync();
-                foreach (var old in oldProfiles)
-                {
-                    old.is_active = 0;
-                    await _repositoryService.ArProfileRepository.UpdateAsync(old);
-                }
+                    .ExecuteUpdateAsync(s => s.SetProperty(x => x.is_active, 0));
 
-                // 清理 SOA_RECORD（设为 archived）
-                var oldSoaRecords = await _repositoryService.SoaRecordRepository
-                    .GetAll()
+                // 清理 SOA_RECORD（批量设为 archived）
+                await _repositoryService.SoaRecordRepository.GetAll()
                     .Where(x => x.org_header == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
-                    .ToListAsync();
-                foreach (var old in oldSoaRecords)
-                {
-                    old.soa_status = "archived";
-                    await _repositoryService.SoaRecordRepository.UpdateAsync(old);
-                }
+                    .ExecuteUpdateAsync(s => s.SetProperty(x => x.soa_status, "archived"));
 
-                // 清理 AR_AGING_SUMMARY（直接删除）
-                var oldAgingSummaries = await _repositoryService.ArAgingSummaryRepository
-                    .GetAll()
+                // 清理 AR_AGING_SUMMARY（批量删除）
+                await _repositoryService.ArAgingSummaryRepository.GetAll()
                     .Where(x => x.org_detail == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
-                    .ToListAsync();
-                foreach (var old in oldAgingSummaries)
-                {
-                    await _repositoryService.ArAgingSummaryRepository.DeleteAsync(old);
-                }
+                    .ExecuteDeleteAsync();
 
-                // 清理 NET_AR_AP_MATCHING（直接删除）
-                var oldNetArAp = await _repositoryService.NetArApMatchingRepository
-                    .GetAll()
+                // 清理 NET_AR_AP_MATCHING（批量删除）
+                await _repositoryService.NetArApMatchingRepository.GetAll()
                     .Where(x => x.sys_company == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
-                    .ToListAsync();
-                foreach (var old in oldNetArAp)
-                {
-                    await _repositoryService.NetArApMatchingRepository.DeleteAsync(old);
-                }
+                    .ExecuteDeleteAsync();
 
                 // 标记旧 LOG 为 inactive
-                foreach (var oldLog in existingLogs)
-                {
-                    oldLog.is_active = 0;
-                    await _repositoryService.ArImportLogRepository.UpdateAsync(oldLog);
-                }
+                await _repositoryService.ArImportLogRepository.GetAll()
+                    .Where(x => x.import_year == output.import_year &&
+                                x.import_week == output.import_week &&
+                                x.is_active == 1)
+                    .ExecuteUpdateAsync(s => s.SetProperty(x => x.is_active, 0));
             }
 
 
@@ -1461,37 +1436,39 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
-            // 定位各列
-            var orgCol = FindCol(dataSheet, "Organization");
-            var unlocoCol = FindCol(dataSheet, "UNLOCO");
-            var acctGrpCol = FindCol(dataSheet, "Acct. Grp.");
-            var acctRelCol = FindCol(dataSheet, "Acct. Rel.");
-            var catCol = FindCol(dataSheet, "Cat.");
-            var payToOverrideCol = FindCol(dataSheet, "Pay To Override");
-            var taxCol = FindCol(dataSheet, "Tax");
-            var multiCurPayCol = FindCol(dataSheet, "Multi Cur. Pay");
-            var adjustedCreditLimitCol = FindCol(dataSheet, "Adjusted Credit Limit");
-            var settlementGrpLimitCol = FindCol(dataSheet, "Settlement Grp. Limit");
-            var creditApproveCol = FindCol(dataSheet, "Credit Approve");
-            var creditOnHoldCol = FindCol(dataSheet, "Credit on Hold");
-            var reviewDueCol = FindCol(dataSheet, "Review Due");
-            var settlementGroupCol = FindCol(dataSheet, "Settlement Group");
-            var stdTermsCol = FindCol(dataSheet, "Std. Terms");
-            var dsbAsStdUnderCol = FindCol(dataSheet, "DSB as STD Under");
-            var dsbTermCol = FindCol(dataSheet, "DSB Term");
-            var statementPackCol = FindCol(dataSheet, "Statement Pack");
-            var whsInwardsCol = FindCol(dataSheet, "WHS Inwards");
-            var whsOutCol = FindCol(dataSheet, "WHS Out");
-            var whsCalcMethodCol = FindCol(dataSheet, "WHS Calc. Method");
-            var agreedPaymentMethodCol = FindCol(dataSheet, "Agreed Payment Method");
+            // 构建列名查找字典，一次性完成所有列定位
+            var colMap = BuildColumnIndex(dataSheet);
+            var orgCol = LookupColumn(colMap, dataSheet, "Organization");
+            var unlocoCol = LookupColumn(colMap, dataSheet, "UNLOCO");
+            var acctGrpCol = LookupColumn(colMap, dataSheet, "Acct. Grp.");
+            var acctRelCol = LookupColumn(colMap, dataSheet, "Acct. Rel.");
+            var catCol = LookupColumn(colMap, dataSheet, "Cat.");
+            var payToOverrideCol = LookupColumn(colMap, dataSheet, "Pay To Override");
+            var taxCol = LookupColumn(colMap, dataSheet, "Tax");
+            var multiCurPayCol = LookupColumn(colMap, dataSheet, "Multi Cur. Pay");
+            var adjustedCreditLimitCol = LookupColumn(colMap, dataSheet, "Adjusted Credit Limit");
+            var settlementGrpLimitCol = LookupColumn(colMap, dataSheet, "Settlement Grp. Limit");
+            var creditApproveCol = LookupColumn(colMap, dataSheet, "Credit Approve");
+            var creditOnHoldCol = LookupColumn(colMap, dataSheet, "Credit on Hold");
+            var reviewDueCol = LookupColumn(colMap, dataSheet, "Review Due");
+            var settlementGroupCol = LookupColumn(colMap, dataSheet, "Settlement Group");
+            var stdTermsCol = LookupColumn(colMap, dataSheet, "Std. Terms");
+            var dsbAsStdUnderCol = LookupColumn(colMap, dataSheet, "DSB as STD Under");
+            var dsbTermCol = LookupColumn(colMap, dataSheet, "DSB Term");
+            var statementPackCol = LookupColumn(colMap, dataSheet, "Statement Pack");
+            var whsInwardsCol = LookupColumn(colMap, dataSheet, "WHS Inwards");
+            var whsOutCol = LookupColumn(colMap, dataSheet, "WHS Out");
+            var whsCalcMethodCol = LookupColumn(colMap, dataSheet, "WHS Calc. Method");
+            var agreedPaymentMethodCol = LookupColumn(colMap, dataSheet, "Agreed Payment Method");
 
+            var entities = new List<AR_PROFILE>();
             foreach (var row in dataSheet.full_data)
             {
                 // 跳过 AUTOHEIGHTMODE 等非数据行
                 if (IsNonDataRow(row))
                     continue;
 
-                var entity = new AR_PROFILE
+                entities.Add(new AR_PROFILE
                 {
                     pk = Guid.NewGuid().ToString(),
                     org_header = orgHeaderPk,
@@ -1519,11 +1496,15 @@ namespace SjcEBooking.Application.ArReport
                     arp_agreed_payment_method = GetColValue(row, agreedPaymentMethodCol),
                     is_active = 1,
                     create_user = operatorName,
-                };
-
-
-                await _repositoryService.ArProfileRepository.InsertAsync(entity);
+                });
             }
+
+            if (entities.Count > 0)
+            {
+                foreach (var entity in entities)
+                    await _repositoryService.ArProfileRepository.InsertAsync(entity);
+            }
+
         }
 
         /// <summary>
@@ -1541,12 +1522,13 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
-            // 从列头定位日期和金额列
-            var dateCol = FindCol(dataSheet, "DATE");
-            var dueDateCol = FindCol(dataSheet, "DUE DATE");
-            var invAmtCol = FindCol(dataSheet, "INV. AMT");
-            var balanceCol = FindCol(dataSheet, "BALANCE");
-            var totalCol = FindCol(dataSheet, "TOTAL");
+            // 构建列名查找字典，一次性完成所有列定位
+            var colMap = BuildColumnIndex(dataSheet);
+            var dateCol = LookupColumn(colMap, dataSheet, "DATE");
+            var dueDateCol = LookupColumn(colMap, dataSheet, "DUE DATE");
+            var invAmtCol = LookupColumn(colMap, dataSheet, "INV. AMT");
+            var balanceCol = LookupColumn(colMap, dataSheet, "BALANCE");
+            var totalCol = LookupColumn(colMap, dataSheet, "TOTAL");
 
             // 从数据行提取 soa_date（第一条数据行的 DATE 列）
             string soaDate = null;
@@ -1628,19 +1610,21 @@ namespace SjcEBooking.Application.ArReport
             var agingMethod = ExtractFilterValue(filterSheet, "Aging Method");
             var period = ExtractFilterValue(filterSheet, "Period");
 
-            // 定位各列
-            var accountCol = FindCol(dataSheet, "Account");
-            var dateCol = FindCol(dataSheet, "Date");
-            var currencyCol = FindCol(dataSheet, "Cur");
-            var exchangeCol = FindCol(dataSheet, "Exchange");
-            var invoicedCol = FindCol(dataSheet, "Invoiced");
-            var currentCol = FindCol(dataSheet, "Current");
-            var period1Col = FindCol(dataSheet, "1 Period");
-            var period2Col = FindCol(dataSheet, "2 Period");
-            var period3Col = FindCol(dataSheet, "3 Period");
-            var period3plusCol = FindCol(dataSheet, "3+ Period");
-            var equivalentCol = FindCol(dataSheet, "Equivalent");
+            // 构建列名查找字典，一次性完成所有列定位
+            var colMap = BuildColumnIndex(dataSheet);
+            var accountCol = LookupColumn(colMap, dataSheet, "Account");
+            var dateCol = LookupColumn(colMap, dataSheet, "Date");
+            var currencyCol = LookupColumn(colMap, dataSheet, "Cur");
+            var exchangeCol = LookupColumn(colMap, dataSheet, "Exchange");
+            var invoicedCol = LookupColumn(colMap, dataSheet, "Invoiced");
+            var currentCol = LookupColumn(colMap, dataSheet, "Current");
+            var period1Col = LookupColumn(colMap, dataSheet, "1 Period");
+            var period2Col = LookupColumn(colMap, dataSheet, "2 Period");
+            var period3Col = LookupColumn(colMap, dataSheet, "3 Period");
+            var period3plusCol = LookupColumn(colMap, dataSheet, "3+ Period");
+            var equivalentCol = LookupColumn(colMap, dataSheet, "Equivalent");
 
+            var entities = new List<AR_AGING_SUMMARY>();
             foreach (var row in dataSheet.full_data)
             {
                 // 过滤汇总行和配置行
@@ -1686,7 +1670,7 @@ namespace SjcEBooking.Application.ArReport
                     notDueLocal = notDueInv * exchangeRate;
                 }
 
-                var entity = new AR_AGING_SUMMARY
+                entities.Add(new AR_AGING_SUMMARY
                 {
                     pk = Guid.NewGuid().ToString(),
                     tth_pk = orgHeaderPk,
@@ -1714,9 +1698,13 @@ namespace SjcEBooking.Application.ArReport
                     aas_not_due_local = notDueLocal,
                     aas_overdue_local = overdueLocal,
                     create_user = operatorName,
-                };
+                });
+            }
 
-                await _repositoryService.ArAgingSummaryRepository.InsertAsync(entity);
+            if (entities.Count > 0)
+            {
+                foreach (var entity in entities)
+                    await _repositoryService.ArAgingSummaryRepository.InsertAsync(entity);
             }
         }
 
@@ -1737,19 +1725,21 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
-            // 定位各列
-            var ledgerCol = FindCol(dataSheet, "Lgr");
-            var accountCol = FindCol(dataSheet, "Account");
-            var currencyCol = FindCol(dataSheet, "Cur");
-            var invoiceTotalCol = FindCol(dataSheet, "Invoice Total");
-            var exchangeCol = FindCol(dataSheet, "Exchange");
-            var localTotalCol = FindCol(dataSheet, "Local Total");
-            var jobCol = FindCol(dataSheet, "Job Number");
-            var houseCol = FindCol(dataSheet, "House");
-            var masterCol = FindCol(dataSheet, "Master");
-            var transportModeCol = FindCol(dataSheet, "Transport Mode");
-            var flightVesselCol = FindCol(dataSheet, "Flight/Vessel/Voyage");
+            // 构建列名查找字典，一次性完成所有列定位
+            var colMap = BuildColumnIndex(dataSheet);
+            var ledgerCol = LookupColumn(colMap, dataSheet, "Lgr");
+            var accountCol = LookupColumn(colMap, dataSheet, "Account");
+            var currencyCol = LookupColumn(colMap, dataSheet, "Cur");
+            var invoiceTotalCol = LookupColumn(colMap, dataSheet, "Invoice Total");
+            var exchangeCol = LookupColumn(colMap, dataSheet, "Exchange");
+            var localTotalCol = LookupColumn(colMap, dataSheet, "Local Total");
+            var jobCol = LookupColumn(colMap, dataSheet, "Job Number");
+            var houseCol = LookupColumn(colMap, dataSheet, "House");
+            var masterCol = LookupColumn(colMap, dataSheet, "Master");
+            var transportModeCol = LookupColumn(colMap, dataSheet, "Transport Mode");
+            var flightVesselCol = LookupColumn(colMap, dataSheet, "Flight/Vessel/Voyage");
 
+            var entities = new List<NET_AR_AP_MATCHING>();
             foreach (var row in dataSheet.full_data)
             {
                 if (IsTotalRow(row))
@@ -1769,35 +1759,22 @@ namespace SjcEBooking.Application.ArReport
                 var exchangeRate = ParseDecimal(GetColValue(row, exchangeCol));
                 var localTotal = ParseDecimal(GetColValue(row, localTotalCol));
 
-                var entity = new NET_AR_AP_MATCHING
+                var isAR = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase);
+                var isAP = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase);
+
+                entities.Add(new NET_AR_AP_MATCHING
                 {
                     pk = Guid.NewGuid().ToString(),
-                    nam_ar_account = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
-                        ? accountValue
-                        : null,
-                    nam_ap_account = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
-                        ? accountValue
-                        : null,
+                    nam_ar_account = isAR ? accountValue : null,
+                    nam_ap_account = isAP ? accountValue : null,
                     nam_currency = GetColValue(row, currencyCol) ?? summary?.local_currency,
-                    nam_ar_invoice_amount = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
-                        ? invoiceAmount
-                        : null,
-                    nam_ap_invoice_amount = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
-                        ? invoiceAmount
-                        : null,
+                    nam_ar_invoice_amount = isAR ? invoiceAmount : null,
+                    nam_ap_invoice_amount = isAP ? invoiceAmount : null,
                     nam_net_amount = invoiceAmount,
-                    nam_ar_exchange_rate = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
-                        ? exchangeRate
-                        : null,
-                    nam_ap_exchange_rate = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
-                        ? exchangeRate
-                        : null,
-                    nam_ar_local_amount = ledgerValue != null && ledgerValue.Equals("AR", StringComparison.OrdinalIgnoreCase)
-                        ? localTotal
-                        : null,
-                    nam_ap_local_amount = ledgerValue != null && ledgerValue.Equals("AP", StringComparison.OrdinalIgnoreCase)
-                        ? localTotal
-                        : null,
+                    nam_ar_exchange_rate = isAR ? exchangeRate : null,
+                    nam_ap_exchange_rate = isAP ? exchangeRate : null,
+                    nam_ar_local_amount = isAR ? localTotal : null,
+                    nam_ap_local_amount = isAP ? localTotal : null,
                     nam_net_local_amount = localTotal,
                     nam_job_number = GetColValue(row, jobCol),
                     nam_house = GetColValue(row, houseCol),
@@ -1808,9 +1785,13 @@ namespace SjcEBooking.Application.ArReport
                     nam_match_date = DateTime.UtcNow.ToString("yyyy-MM-dd"),
                     sys_company = orgHeaderPk,
                     create_user = operatorName,
-                };
+                });
+            }
 
-                await _repositoryService.NetArApMatchingRepository.InsertAsync(entity);
+            if (entities.Count > 0)
+            {
+                foreach (var entity in entities)
+                    await _repositoryService.NetArApMatchingRepository.InsertAsync(entity);
             }
         }
 
@@ -1887,6 +1868,40 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
+        /// 构建列名→列号的查找字典（case-insensitive），用于快速按名称定位列号
+        /// </summary>
+        private static Dictionary<string, int> BuildColumnIndex(ArReportSheetOutput sheet)
+        {
+            var map = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (var h in sheet.column_headers)
+            {
+                if (h.Key > 0 && !string.IsNullOrWhiteSpace(h.Value))
+                    map[h.Value.Trim()] = h.Key;
+            }
+            return map;
+        }
+
+        /// <summary>
+        /// 先查字典精确匹配，找不到再 fallback 到 FindCol 的前缀/包含匹配
+        /// </summary>
+        private static int LookupColumn(Dictionary<string, int> colMap, ArReportSheetOutput sheet, string keyword)
+        {
+            if (colMap.TryGetValue(keyword, out var idx))
+                return idx;
+            return FindCol(sheet, keyword).Key;
+        }
+
+        /// <summary>
+        /// 从数据行中提取指定列号的值
+        /// </summary>
+        private static string GetColValue(Dictionary<string, object> row, int colIndex)
+        {
+            return colIndex > 0
+                ? row.GetValueOrDefault($"col_{colIndex}")?.ToString()?.Trim()
+                : null;
+        }
+
+        /// <summary>
         /// 在 column_headers 中查找第 n 个包含指定关键词的列（n 从 1 开始）
         /// </summary>
         private static KeyValuePair<int, string> FindNthCol(ArReportSheetOutput sheet, string keyword, int nth)
@@ -1929,10 +1944,17 @@ namespace SjcEBooking.Application.ArReport
         /// </summary>
         private static bool IsNonDataRow(Dictionary<string, object> row)
         {
-            var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
-            return allValues.IndexOf("AUTOHEIGHTMODE", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                   allValues.IndexOf("PageStyle", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                   allValues.IndexOf("DataContext", StringComparison.OrdinalIgnoreCase) >= 0;
+            foreach (var val in row.Values)
+            {
+                var text = val?.ToString();
+                if (text == null)
+                    continue;
+                if (text.IndexOf("AUTOHEIGHTMODE", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    text.IndexOf("PageStyle", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    text.IndexOf("DataContext", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+            return false;
         }
 
         /// <summary>
