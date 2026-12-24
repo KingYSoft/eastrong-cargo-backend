@@ -406,12 +406,34 @@ namespace SjcEBooking.Application.ArReport.Dto
 
     public class NetArApMatchingQueryInput : QueryPageInput
     {
-        public string nam_ar_account { get; set; }
-        public string nam_ap_account { get; set; }
-        public string nam_currency { get; set; }
-        public string nam_match_status { get; set; }
-        public string nam_job_number { get; set; }
+        /// <summary>
+        /// 搜索关键词，支持按客户名称(Account)、业务单号(Job Number)、船名(Vessel)模糊搜索
+        /// </summary>
+        public string search_keyword { get; set; }
+
+        /// <summary>
+        /// AR/AP类型筛选："ALL"、"AR"、"AP"
+        /// </summary>
+        public string ar_ap_type { get; set; }
+
+        /// <summary>
+        /// 运输方式筛选："ALL"、"OCEAN"、"AIR"等
+        /// </summary>
+        public string transport_mode { get; set; }
+
+        /// <summary>
+        /// 币种筛选："ALL"、"CNY"、"USD"等
+        /// </summary>
+        public string currency { get; set; }
+
+        /// <summary>
+        /// 年份筛选
+        /// </summary>
         public int? import_year { get; set; }
+
+        /// <summary>
+        /// ISO周数筛选
+        /// </summary>
         public int? import_week { get; set; }
     }
 
