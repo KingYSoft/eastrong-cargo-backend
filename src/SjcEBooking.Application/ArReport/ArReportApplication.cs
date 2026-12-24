@@ -148,79 +148,100 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// 解析 week 字符串，格式: "Week 51 (Dec 14 – Dec 20)"
+        /// 解析 week 字符串，支持以下格式:
+        /// 1. "Week 51 (Dec 14 – Dec 20)" — 完整格式，含日期范围
+        /// 2. "1" / "51" — 纯数字周数，使用当前ISO年推断
+        /// 3. "Week 1" / "Week 51" — 周数前缀格式，使用当前ISO年推断
         /// 返回: (year, weekNumber, weekStartDate, weekEndDate)
         /// </summary>
         private (int year, int weekNum, DateTime weekStart, DateTime weekEnd) ParseWeekString(string weekStr)
         {
+            var now = DateTime.UtcNow;
+
             // 正则匹配: Week 51 (Dec 14 – Dec 20) 或 Week 51 (Dec 14 - Dec 20)
-            var match = System.Text.RegularExpressions.Regex.Match(
+            var fullMatch = System.Text.RegularExpressions.Regex.Match(
                 weekStr,
                 @"Week\s+(\d+)\s*\(\s*(.+?)\s*[–\-]\s*(.+?)\s*\)",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
-            if (!match.Success)
+            if (fullMatch.Success)
             {
-                throw new ArgumentException(
-                    $"Invalid week format: '{weekStr}'. Expected format: 'Week 51 (Dec 14 – Dec 20)'");
-            }
+                int weekNum = int.Parse(fullMatch.Groups[1].Value);
+                string startDateStr = fullMatch.Groups[2].Value.Trim();
+                string endDateStr = fullMatch.Groups[3].Value.Trim();
+                int currentYear = now.Year;
 
-            int weekNum = int.Parse(match.Groups[1].Value);
-            string startDateStr = match.Groups[2].Value.Trim();
-            string endDateStr = match.Groups[3].Value.Trim();
-
-            // 解析 "Dec 14" 和 "Dec 20" 格式的日期
-            var now = DateTime.UtcNow;
-            int currentYear = now.Year;
-
-            // 尝试解析开始日期
-            if (!DateTime.TryParseExact(
-                startDateStr + " " + currentYear,
-                "MMM d yyyy",
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None,
-                out DateTime weekStart))
-            {
-                // 尝试其他格式
-                weekStart = DateTime.ParseExact(
+                // 尝试解析开始日期
+                if (!DateTime.TryParseExact(
                     startDateStr + " " + currentYear,
-                    "MMM dd yyyy",
-                    System.Globalization.CultureInfo.InvariantCulture);
-            }
+                    "MMM d yyyy",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None,
+                    out DateTime weekStart))
+                {
+                    weekStart = DateTime.ParseExact(
+                        startDateStr + " " + currentYear,
+                        "MMM dd yyyy",
+                        System.Globalization.CultureInfo.InvariantCulture);
+                }
 
-            // 尝试解析结束日期
-            if (!DateTime.TryParseExact(
-                endDateStr + " " + currentYear,
-                "MMM d yyyy",
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None,
-                out DateTime weekEnd))
-            {
-                weekEnd = DateTime.ParseExact(
+                // 尝试解析结束日期
+                if (!DateTime.TryParseExact(
                     endDateStr + " " + currentYear,
-                    "MMM dd yyyy",
-                    System.Globalization.CultureInfo.InvariantCulture);
+                    "MMM d yyyy",
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None,
+                    out DateTime weekEnd))
+                {
+                    weekEnd = DateTime.ParseExact(
+                        endDateStr + " " + currentYear,
+                        "MMM dd yyyy",
+                        System.Globalization.CultureInfo.InvariantCulture);
+                }
+
+                // 跨年处理: 通过 weekEnd 月份 < weekStart 月份判断是否跨年
+                if (weekEnd.Month < weekStart.Month)
+                {
+                    weekEnd = weekEnd.AddYears(1);
+                }
+                // 如果 weekStart 在未来（比当前日期晚超过30天），说明年份推断错误，应减一年
+                if (weekStart > now.AddDays(30))
+                {
+                    weekStart = weekStart.AddYears(-1);
+                    if (weekEnd.Year > weekStart.Year + 1)
+                        weekEnd = weekEnd.AddYears(-1);
+                }
+
+                int year = ISOWeek.GetYear(weekStart);
+                return (year, weekNum, weekStart, weekEnd);
             }
 
-            // 跨年处理: 通过 weekEnd 月份 < weekStart 月份判断是否跨年
-            // 例如 "Week 1 (Dec 28 – Jan 3)" → weekStart=Dec 28, weekEnd=Jan 3
-            // weekEnd.Month(1) < weekStart.Month(12) → 跨年，weekEnd需加一年
-            if (weekEnd.Month < weekStart.Month)
+            // 尝试匹配 "Week 1" / "Week 51" 格式（无日期范围）
+            var prefixMatch = System.Text.RegularExpressions.Regex.Match(
+                weekStr,
+                @"Week\s+(\d+)",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+            if (prefixMatch.Success)
             {
-                weekEnd = weekEnd.AddYears(1);
+                int weekNum = int.Parse(prefixMatch.Groups[1].Value);
+                int year = ISOWeek.GetYear(now);
+                var weekStart = ISOWeek.ToDateTime(year, weekNum, DayOfWeek.Monday);
+                var weekEnd = weekStart.AddDays(6);
+                return (year, weekNum, weekStart, weekEnd);
             }
-            // 如果 weekStart 在未来（比当前日期晚超过30天），说明年份推断错误，应减一年
-            if (weekStart > now.AddDays(30))
+
+            // 尝试解析纯数字周数（如 "1", "51"）
+            if (int.TryParse(weekStr.Trim(), out int pureWeekNum) && pureWeekNum >= 1 && pureWeekNum <= 53)
             {
-                weekStart = weekStart.AddYears(-1);
-                if (weekEnd.Year > weekStart.Year + 1)
-                    weekEnd = weekEnd.AddYears(-1);
+                int year = ISOWeek.GetYear(now);
+                var weekStart = ISOWeek.ToDateTime(year, pureWeekNum, DayOfWeek.Monday);
+                var weekEnd = weekStart.AddDays(6);
+                return (year, pureWeekNum, weekStart, weekEnd);
             }
 
-            // 从 weekStart 推断 ISO year（ISO周可能跨年）
-            int year = ISOWeek.GetYear(weekStart);
-
-            return (year, weekNum, weekStart, weekEnd);
+            throw new ArgumentException(
+                $"Invalid week format: '{weekStr}'. Supported formats: 'Week 51 (Dec 14 – Dec 20)', 'Week 51', or '51'");
         }
 
         /// <summary>

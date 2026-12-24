@@ -33,7 +33,7 @@ namespace SjcEBooking.DomainService.Share.Po
         [Precision(18, 5)]
         public decimal? aas_exchange_rate { get; set; }
 
-        [MaxLength(10)]
+        [MaxLength(30)]
         public string aas_aging_method { get; set; }
 
         [MaxLength(20)]

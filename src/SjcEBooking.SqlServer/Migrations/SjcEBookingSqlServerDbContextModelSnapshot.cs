@@ -516,8 +516,8 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("aas_aging_method")
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.Property<decimal?>("aas_current_inv")
                         .HasPrecision(18, 5)
