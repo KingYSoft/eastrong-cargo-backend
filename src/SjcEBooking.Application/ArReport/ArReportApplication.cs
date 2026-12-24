@@ -1318,9 +1318,9 @@ namespace SjcEBooking.Application.ArReport
                 var (oldWeekStart, oldWeekEnd) = GetWeekDateRange(
                     output.import_year.Value, output.import_week.Value);
 
-                // 清理 AR_PROFILE
+                // 清理 AR_PROFILE（设为 inactive）
                 var oldProfiles = await _repositoryService.ArProfileRepository
-                    .GetAllReadonly()
+                    .GetAll()
                     .Where(x => x.org_header == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
@@ -1331,9 +1331,9 @@ namespace SjcEBooking.Application.ArReport
                     await _repositoryService.ArProfileRepository.UpdateAsync(old);
                 }
 
-                // 清理 SOA_RECORD
+                // 清理 SOA_RECORD（设为 archived）
                 var oldSoaRecords = await _repositoryService.SoaRecordRepository
-                    .GetAllReadonly()
+                    .GetAll()
                     .Where(x => x.org_header == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
@@ -1344,9 +1344,9 @@ namespace SjcEBooking.Application.ArReport
                     await _repositoryService.SoaRecordRepository.UpdateAsync(old);
                 }
 
-                // 清理 AR_AGING_SUMMARY
+                // 清理 AR_AGING_SUMMARY（直接删除）
                 var oldAgingSummaries = await _repositoryService.ArAgingSummaryRepository
-                    .GetAllReadonly()
+                    .GetAll()
                     .Where(x => x.org_detail == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
@@ -1356,9 +1356,9 @@ namespace SjcEBooking.Application.ArReport
                     await _repositoryService.ArAgingSummaryRepository.DeleteAsync(old);
                 }
 
-                // 清理 NET_AR_AP_MATCHING
+                // 清理 NET_AR_AP_MATCHING（直接删除）
                 var oldNetArAp = await _repositoryService.NetArApMatchingRepository
-                    .GetAllReadonly()
+                    .GetAll()
                     .Where(x => x.sys_company == orgHeaderPk &&
                                 x.CreationTime >= oldWeekStart &&
                                 x.CreationTime < oldWeekEnd)
@@ -1375,6 +1375,7 @@ namespace SjcEBooking.Application.ArReport
                     await _repositoryService.ArImportLogRepository.UpdateAsync(oldLog);
                 }
             }
+
 
             // 1. 按报表类型保存数据到对应目标表
             foreach (var result in recognizedResults)
@@ -2242,8 +2243,7 @@ namespace SjcEBooking.Application.ArReport
                     var text = val?.ToString() ?? "";
                     if (string.IsNullOrEmpty(summary.account_code) &&
                         text.Length >= 5 && text.Length <= 20 &&
-                        text.All(c => char.IsUpper(c) || char.IsDigit(c)) &&
-                        text.Any(char.IsDigit))
+                        text.All(c => char.IsUpper(c) || char.IsDigit(c)))
                     {
                         summary.account_code = text;
                     }
@@ -2311,8 +2311,7 @@ namespace SjcEBooking.Application.ArReport
                     var text = val?.ToString() ?? "";
                     if (string.IsNullOrEmpty(summary.account_code) &&
                         text.Length >= 5 && text.Length <= 20 &&
-                        text.All(c => char.IsUpper(c) || char.IsDigit(c)) &&
-                        text.Any(char.IsDigit))
+                        text.All(c => char.IsUpper(c) || char.IsDigit(c)))
                     {
                         summary.account_code = text;
                     }

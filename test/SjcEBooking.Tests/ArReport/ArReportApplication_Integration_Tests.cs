@@ -49,26 +49,38 @@ namespace SjcEBooking.Tests.ArReport
             var mockArImportLogRepo = new Mock<IArImportLogRepository>();
             mockArImportLogRepo.Setup(x => x.InsertAsync(It.IsAny<AR_IMPORT_LOG>()))
                 .ReturnsAsync(new AR_IMPORT_LOG());
+            mockArImportLogRepo.Setup(x => x.GetAllReadonly())
+                .Returns(new List<AR_IMPORT_LOG>().BuildMock());
+            mockArImportLogRepo.Setup(x => x.GetAll())
+                .Returns(new List<AR_IMPORT_LOG>().BuildMock());
             _mockRepoService.SetupGet(x => x.ArImportLogRepository).Returns(mockArImportLogRepo.Object);
 
             var mockArProfileRepo = new Mock<IArProfileRepository>();
             mockArProfileRepo.Setup(x => x.InsertAsync(It.IsAny<AR_PROFILE>()))
                 .ReturnsAsync(new AR_PROFILE());
+            mockArProfileRepo.Setup(x => x.GetAll())
+                .Returns(new List<AR_PROFILE>().BuildMock());
             _mockRepoService.SetupGet(x => x.ArProfileRepository).Returns(mockArProfileRepo.Object);
 
             var mockSoaRecordRepo = new Mock<ISoaRecordRepository>();
             mockSoaRecordRepo.Setup(x => x.InsertAsync(It.IsAny<SOA_RECORD>()))
                 .ReturnsAsync(new SOA_RECORD());
+            mockSoaRecordRepo.Setup(x => x.GetAll())
+                .Returns(new List<SOA_RECORD>().BuildMock());
             _mockRepoService.SetupGet(x => x.SoaRecordRepository).Returns(mockSoaRecordRepo.Object);
 
             var mockArAgingRepo = new Mock<IArAgingSummaryRepository>();
             mockArAgingRepo.Setup(x => x.InsertAsync(It.IsAny<AR_AGING_SUMMARY>()))
                 .ReturnsAsync(new AR_AGING_SUMMARY());
+            mockArAgingRepo.Setup(x => x.GetAll())
+                .Returns(new List<AR_AGING_SUMMARY>().BuildMock());
             _mockRepoService.SetupGet(x => x.ArAgingSummaryRepository).Returns(mockArAgingRepo.Object);
 
             var mockNetArApRepo = new Mock<INetArApMatchingRepository>();
             mockNetArApRepo.Setup(x => x.InsertAsync(It.IsAny<NET_AR_AP_MATCHING>()))
                 .ReturnsAsync(new NET_AR_AP_MATCHING());
+            mockNetArApRepo.Setup(x => x.GetAll())
+                .Returns(new List<NET_AR_AP_MATCHING>().BuildMock());
             _mockRepoService.SetupGet(x => x.NetArApMatchingRepository).Returns(mockNetArApRepo.Object);
         }
 

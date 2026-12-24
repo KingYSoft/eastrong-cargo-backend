@@ -755,7 +755,8 @@ namespace SjcEBooking.Tests.ArReport
             var app = CreateApplication();
             var bytes = await app.ExportNetArApMatching(new NetArApMatchingQueryInput
             {
-                nam_ar_account = "10000FOS"
+                search_keyword = "10000FOS",
+                ar_ap_type = "AR"
             });
 
             using var package = ReadExcelPackage(bytes);
@@ -774,7 +775,7 @@ namespace SjcEBooking.Tests.ArReport
             var app = CreateApplication();
             var bytes = await app.ExportNetArApMatching(new NetArApMatchingQueryInput
             {
-                nam_currency = "CNY"
+                currency = "CNY"
             });
 
             using var package = ReadExcelPackage(bytes);
