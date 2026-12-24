@@ -78,6 +78,12 @@ namespace SjcEBooking.DomainService.Share.Po
         [MaxLength(200)]
         public string sys_company { get; set; }
 
+        /// <summary>
+        /// 导入批次号，用于周期去重清理
+        /// </summary>
+        [MaxLength(50)]
+        public string import_batch_no { get; set; }
+
 
 
         [MaxLength(200)]

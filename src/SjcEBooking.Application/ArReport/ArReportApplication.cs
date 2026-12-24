@@ -78,7 +78,7 @@ namespace SjcEBooking.Application.ArReport
                 year = import_year.Value;
                 weekNum = import_week.Value;
                 weekStartDate = ISOWeek.ToDateTime(year, weekNum, DayOfWeek.Monday);
-                weekEndDate = weekStartDate.AddDays(6);
+                weekEndDate = weekStartDate.AddDays(7);
             }
             else
             {
@@ -86,7 +86,7 @@ namespace SjcEBooking.Application.ArReport
                 weekNum = ISOWeek.GetWeekOfYear(now);
                 year = ISOWeek.GetYear(now);
                 weekStartDate = ISOWeek.ToDateTime(year, weekNum, DayOfWeek.Monday);
-                weekEndDate = weekStartDate.AddDays(6);
+                weekEndDate = weekStartDate.AddDays(7);
             }
 
             // 生成导入批次号
@@ -1327,48 +1327,45 @@ namespace SjcEBooking.Application.ArReport
                 .GetAllReadonly()
                 .Where(x => x.import_year == output.import_year &&
                             x.import_week == output.import_week &&
-                            x.is_active == 1)
+                            x.is_active == 1 &&
+                            x.org_header == orgHeaderPk)
                 .ToListAsync();
 
             if (existingLogs.Count > 0)
             {
-                // 清理目标表中的旧数据（按周期时间范围筛选）
-                var (oldWeekStart, oldWeekEnd) = GetWeekDateRange(
-                    output.import_year.Value, output.import_week.Value);
+                // 提取旧批次号列表，用于精确清理目标表数据（不再依赖 CreationTime 时间范围）
+                var oldBatchNos = existingLogs.Select(x => x.import_batch_no).Where(x => x != null).ToList();
 
-                // 清理 AR_PROFILE（批量设为 inactive，直接执行SQL不经过ChangeTracker）
+                // 清理 AR_PROFILE（批量设为 inactive，按 import_batch_no 精确筛选）
                 await _repositoryService.ArProfileRepository.GetAll()
                     .Where(x => x.org_header == orgHeaderPk &&
-                                x.CreationTime >= oldWeekStart &&
-                                x.CreationTime < oldWeekEnd)
+                                oldBatchNos.Contains(x.import_batch_no))
                     .ExecuteUpdateAsync(s => s.SetProperty(x => x.is_active, 0));
 
-                // 清理 SOA_RECORD（批量设为 archived）
+                // 清理 SOA_RECORD（批量设为 archived，按 import_batch_no 精确筛选）
                 await _repositoryService.SoaRecordRepository.GetAll()
                     .Where(x => x.org_header == orgHeaderPk &&
-                                x.CreationTime >= oldWeekStart &&
-                                x.CreationTime < oldWeekEnd)
+                                oldBatchNos.Contains(x.import_batch_no))
                     .ExecuteUpdateAsync(s => s.SetProperty(x => x.soa_status, "archived"));
 
-                // 清理 AR_AGING_SUMMARY（批量删除）
+                // 清理 AR_AGING_SUMMARY（批量删除，按 import_batch_no 精确筛选）
                 await _repositoryService.ArAgingSummaryRepository.GetAll()
                     .Where(x => x.org_detail == orgHeaderPk &&
-                                x.CreationTime >= oldWeekStart &&
-                                x.CreationTime < oldWeekEnd)
+                                oldBatchNos.Contains(x.import_batch_no))
                     .ExecuteDeleteAsync();
 
-                // 清理 NET_AR_AP_MATCHING（批量删除）
+                // 清理 NET_AR_AP_MATCHING（批量删除，按 import_batch_no 精确筛选）
                 await _repositoryService.NetArApMatchingRepository.GetAll()
                     .Where(x => x.sys_company == orgHeaderPk &&
-                                x.CreationTime >= oldWeekStart &&
-                                x.CreationTime < oldWeekEnd)
+                                oldBatchNos.Contains(x.import_batch_no))
                     .ExecuteDeleteAsync();
 
-                // 标记旧 LOG 为 inactive
+                // 标记旧 LOG 为 inactive（按组织筛选，避免误标记其他组织的记录）
                 await _repositoryService.ArImportLogRepository.GetAll()
                     .Where(x => x.import_year == output.import_year &&
                                 x.import_week == output.import_week &&
-                                x.is_active == 1)
+                                x.is_active == 1 &&
+                                x.org_header == orgHeaderPk)
                     .ExecuteUpdateAsync(s => s.SetProperty(x => x.is_active, 0));
             }
 
@@ -1412,6 +1409,7 @@ namespace SjcEBooking.Application.ArReport
                 operator_name = operatorName,
                 import_status = "imported",
                 is_active = 1,
+                org_header = orgHeaderPk,
                 create_user = operatorName,
             };
             await _repositoryService.ArImportLogRepository.InsertAsync(importLog);
@@ -1472,6 +1470,7 @@ namespace SjcEBooking.Application.ArReport
                 {
                     pk = Guid.NewGuid().ToString(),
                     org_header = orgHeaderPk,
+                    import_batch_no = output.import_batch_no,
                     org_detail = GetColValue(row, orgCol),
                     arp_unloco = GetColValue(row, unlocoCol),
                     arp_account_group = GetColValue(row, acctGrpCol),
@@ -1547,9 +1546,9 @@ namespace SjcEBooking.Application.ArReport
                 if (string.IsNullOrEmpty(soaCutoffDate))
                     soaCutoffDate = GetColValue(row, dueDateCol);
 
-                // 累计 INV. AMT 作为 overdue_amount（负值合计的绝对值）
+                // 累计 INV. AMT 作为 overdue_amount（只累加负值的绝对值，正值表示新增费用不算逾期）
                 var invAmt = ParseDecimal(GetColValue(row, invAmtCol));
-                if (invAmt.HasValue)
+                if (invAmt.HasValue && invAmt.Value < 0)
                     soaOverdueAmount = (soaOverdueAmount ?? 0) + Math.Abs(invAmt.Value);
 
                 // 取最后一行的 BALANCE 或 TOTAL 作为 total_balance
@@ -1565,6 +1564,7 @@ namespace SjcEBooking.Application.ArReport
             {
                 pk = Guid.NewGuid().ToString(),
                 org_header = orgHeaderPk,
+                import_batch_no = output.import_batch_no,
                 org_detail = summary?.account_code,
                 soa_account = summary?.account_code,
                 soa_currency = summary?.currency,
@@ -1607,7 +1607,7 @@ namespace SjcEBooking.Application.ArReport
             // 从 Filter 配置Sheet中提取 aging_method 和 period
             var filterSheet = result.sheets.FirstOrDefault(s =>
                 s.sheet_name.Equals("Filter", StringComparison.OrdinalIgnoreCase));
-            var agingMethod = ExtractFilterValue(filterSheet, "Aging Method");
+            var agingMethod = ExtractFilterValue(filterSheet, "Aging");
             var period = ExtractFilterValue(filterSheet, "Period");
 
             // 构建列名查找字典，一次性完成所有列定位
@@ -1675,6 +1675,7 @@ namespace SjcEBooking.Application.ArReport
                     pk = Guid.NewGuid().ToString(),
                     tth_pk = orgHeaderPk,
                     org_detail = orgHeaderPk,
+                    import_batch_no = output.import_batch_no,
                     aas_account_code = accountValue,
                     aas_invoice_currency = GetColValue(row, currencyCol),
                     aas_local_currency = summary?.local_currency,
@@ -1765,6 +1766,7 @@ namespace SjcEBooking.Application.ArReport
                 entities.Add(new NET_AR_AP_MATCHING
                 {
                     pk = Guid.NewGuid().ToString(),
+                    import_batch_no = output.import_batch_no,
                     nam_ar_account = isAR ? accountValue : null,
                     nam_ap_account = isAP ? accountValue : null,
                     nam_currency = GetColValue(row, currencyCol) ?? summary?.local_currency,
@@ -1963,32 +1965,53 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// 从 Filter 配置Sheet中提取指定字段值
+        /// 从 Filter 配置Sheet中提取指定字段值。
+        /// Filter sheet 格式：字段名在 col_1，后续行中 col_2='Default' 对应 col_3 为默认值。
+        /// 若找不到 Default 行，则 fallback 到同行下一个非空值。
         /// </summary>
         private static string ExtractFilterValue(ArReportSheetOutput filterSheet, string fieldName)
         {
             if (filterSheet == null || filterSheet.preview_data == null)
                 return null;
 
-            foreach (var row in filterSheet.preview_data)
+            var rows = filterSheet.preview_data.ToList();
+            for (int rowIdx = 0; rowIdx < rows.Count; rowIdx++)
             {
-                foreach (var val in row.Values)
+                var row = rows[rowIdx];
+                // 在 col_1 中查找字段名
+                if (row.TryGetValue("col_1", out var col1Val) &&
+                    col1Val?.ToString()?.IndexOf(fieldName, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    var text = val?.ToString() ?? "";
-                    if (text.IndexOf(fieldName, StringComparison.OrdinalIgnoreCase) >= 0)
+                    // 从当前行开始向下查找 Default 行
+                    for (int scanIdx = rowIdx; scanIdx < rows.Count; scanIdx++)
                     {
-                        // 找到字段名后，取同行中下一个非空非字段名的值
-                        var values = row.Values.ToList();
-                        var idx = values.IndexOf(val);
-                        for (int i = idx + 1; i < values.Count; i++)
+                        var scanRow = rows[scanIdx];
+                        // 遇到下一个字段定义（col_1 有值且不是当前字段）则停止
+                        if (scanIdx > rowIdx &&
+                            scanRow.TryGetValue("col_1", out var nextCol1) &&
+                            !string.IsNullOrWhiteSpace(nextCol1?.ToString()) &&
+                            !nextCol1.ToString().Equals(fieldName, StringComparison.OrdinalIgnoreCase))
+                            break;
+
+                        if (scanRow.TryGetValue("col_2", out var col2Val) &&
+                            string.Equals(col2Val?.ToString(), "Default", StringComparison.OrdinalIgnoreCase))
                         {
-                            var nextVal = values[i]?.ToString() ?? "";
-                            if (!string.IsNullOrWhiteSpace(nextVal) &&
-                                !nextVal.Equals(fieldName, StringComparison.OrdinalIgnoreCase))
-                            {
-                                return nextVal;
-                            }
+                            if (scanRow.TryGetValue("col_3", out var col3Val) &&
+                                !string.IsNullOrWhiteSpace(col3Val?.ToString()))
+                                return col3Val.ToString().Trim();
                         }
+                    }
+
+                    // Fallback：取同行中下一个非空非字段名的值
+                    var values = row.Values.ToList();
+                    foreach (var val in values)
+                    {
+                        var text = val?.ToString() ?? "";
+                        if (!string.IsNullOrWhiteSpace(text) &&
+                            !text.Equals(fieldName, StringComparison.OrdinalIgnoreCase) &&
+                            !text.Equals("Type", StringComparison.OrdinalIgnoreCase) &&
+                            !text.Equals("Type ", StringComparison.OrdinalIgnoreCase))
+                            return text.Trim();
                     }
                 }
             }
@@ -2364,16 +2387,8 @@ namespace SjcEBooking.Application.ArReport
                         summary.account_code = text;
                     }
 
-                    // 提取币种代码（CNY/USD/EUR等常见3字母币种）
-                    if (string.IsNullOrEmpty(summary.currency) &&
-                        (text.Equals("CNY", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("USD", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("EUR", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("GBP", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("HKD", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("JPY", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("SGD", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("AUD", StringComparison.OrdinalIgnoreCase)))
+                    // 提取币种代码（复用CNY-1KnownCurrencyCodes 列表，保持与全局一致）
+                    if (string.IsNullOrEmpty(summary.currency) && IsKnownCurrencyCode(text))
                     {
                         summary.currency = text;
                     }

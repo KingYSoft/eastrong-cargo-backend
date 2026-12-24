@@ -21,6 +21,12 @@ namespace SjcEBooking.DomainService.Share.Po
         [MaxLength(200)]
         public string org_detail { get; set; }
 
+        /// <summary>
+        /// 导入批次号，用于周期去重清理
+        /// </summary>
+        [MaxLength(50)]
+        public string import_batch_no { get; set; }
+
         [MaxLength(200)]
         public string aas_account_code { get; set; }
 
@@ -33,10 +39,10 @@ namespace SjcEBooking.DomainService.Share.Po
         [Precision(18, 5)]
         public decimal? aas_exchange_rate { get; set; }
 
-        [MaxLength(30)]
+        [MaxLength(50)]
         public string aas_aging_method { get; set; }
 
-        [MaxLength(20)]
+        [MaxLength(50)]
         public string aas_period { get; set; }
 
         [Precision(18, 5)]
