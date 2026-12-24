@@ -988,18 +988,6 @@ namespace SjcEBooking.Application.ArReport
                 query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
             }
 
-            if (!string.IsNullOrWhiteSpace(input.aas_aging_method))
-                query = query.Where(x => x.aas_aging_method == input.aas_aging_method);
-
-            if (!string.IsNullOrWhiteSpace(input.aas_period))
-                query = query.Where(x => x.aas_period == input.aas_period);
-
-            // 按年份/周筛选（通过 CreationTime 范围）
-            if (input.import_year.HasValue && input.import_week.HasValue)
-            {
-                var (weekStart, weekEnd) = GetWeekDateRange(input.import_year.Value, input.import_week.Value);
-                query = query.Where(x => x.CreationTime >= weekStart && x.CreationTime < weekEnd);
-            }
 
             var rows = await query
                 .OrderByDescending(x => x.Id)
@@ -1326,6 +1314,61 @@ namespace SjcEBooking.Application.ArReport
 
             if (existingLogs.Count > 0)
             {
+                // 清理目标表中的旧数据（按周期时间范围筛选）
+                var (oldWeekStart, oldWeekEnd) = GetWeekDateRange(
+                    output.import_year.Value, output.import_week.Value);
+
+                // 清理 AR_PROFILE
+                var oldProfiles = await _repositoryService.ArProfileRepository
+                    .GetAllReadonly()
+                    .Where(x => x.org_header == orgHeaderPk &&
+                                x.CreationTime >= oldWeekStart &&
+                                x.CreationTime < oldWeekEnd)
+                    .ToListAsync();
+                foreach (var old in oldProfiles)
+                {
+                    old.is_active = 0;
+                    await _repositoryService.ArProfileRepository.UpdateAsync(old);
+                }
+
+                // 清理 SOA_RECORD
+                var oldSoaRecords = await _repositoryService.SoaRecordRepository
+                    .GetAllReadonly()
+                    .Where(x => x.org_header == orgHeaderPk &&
+                                x.CreationTime >= oldWeekStart &&
+                                x.CreationTime < oldWeekEnd)
+                    .ToListAsync();
+                foreach (var old in oldSoaRecords)
+                {
+                    old.soa_status = "archived";
+                    await _repositoryService.SoaRecordRepository.UpdateAsync(old);
+                }
+
+                // 清理 AR_AGING_SUMMARY
+                var oldAgingSummaries = await _repositoryService.ArAgingSummaryRepository
+                    .GetAllReadonly()
+                    .Where(x => x.org_detail == orgHeaderPk &&
+                                x.CreationTime >= oldWeekStart &&
+                                x.CreationTime < oldWeekEnd)
+                    .ToListAsync();
+                foreach (var old in oldAgingSummaries)
+                {
+                    await _repositoryService.ArAgingSummaryRepository.DeleteAsync(old);
+                }
+
+                // 清理 NET_AR_AP_MATCHING
+                var oldNetArAp = await _repositoryService.NetArApMatchingRepository
+                    .GetAllReadonly()
+                    .Where(x => x.sys_company == orgHeaderPk &&
+                                x.CreationTime >= oldWeekStart &&
+                                x.CreationTime < oldWeekEnd)
+                    .ToListAsync();
+                foreach (var old in oldNetArAp)
+                {
+                    await _repositoryService.NetArApMatchingRepository.DeleteAsync(old);
+                }
+
+                // 标记旧 LOG 为 inactive
                 foreach (var oldLog in existingLogs)
                 {
                     oldLog.is_active = 0;
@@ -1418,6 +1461,7 @@ namespace SjcEBooking.Application.ArReport
             var whsInwardsCol = FindCol(dataSheet, "WHS Inwards");
             var whsOutCol = FindCol(dataSheet, "WHS Out");
             var whsCalcMethodCol = FindCol(dataSheet, "WHS Calc. Method");
+            var agreedPaymentMethodCol = FindCol(dataSheet, "Agreed Payment Method");
 
             foreach (var row in dataSheet.full_data)
             {
@@ -1445,11 +1489,12 @@ namespace SjcEBooking.Application.ArReport
                     ar_settlement_group = GetColValue(row, settlementGroupCol),
                     arp_std_terms = GetColValue(row, stdTermsCol) ?? summary?.std_terms,
                     arp_dsb_as_std_under = GetColValue(row, dsbAsStdUnderCol),
-                    arp_dsb_terms = GetColValue(row, dsbTermCol),
+                    arp_dsb_terms = GetColValue(row, dsbTermCol) ?? summary?.dsb_terms,
                     arp_statement_pack = GetColValue(row, statementPackCol),
                     arp_whs_inwards = GetColValue(row, whsInwardsCol),
                     arp_whs_out = GetColValue(row, whsOutCol),
                     arp_whs_calc_method = GetColValue(row, whsCalcMethodCol),
+                    arp_agreed_payment_method = GetColValue(row, agreedPaymentMethodCol),
                     is_active = 1,
                     create_user = operatorName,
                 };
@@ -1522,13 +1567,15 @@ namespace SjcEBooking.Application.ArReport
                 soa_date = soaDate,
                 soa_cutoff_date = soaCutoffDate,
                 soa_std_terms = summary?.std_terms,
+                soa_dsb_terms = summary?.dsb_terms,
                 soa_total_balance = ParseDecimal(summary?.total_balance) ?? soaTotalBalanceFromData,
                 soa_overdue_amount = ParseDecimal(summary?.overdue_amount) ?? soaOverdueAmount,
+                soa_page_count = 0,
                 soa_bank_swift = summary?.bank_swift,
                 soa_bank_account = summary?.bank_account,
                 soa_bank_name = summary?.bank_name,
                 soa_bank_pay_ref = summary?.pay_ref,
-                soa_mail_payment_address = summary?.bank_name,
+                soa_mail_payment_address = null,
                 soa_status = "imported",
                 sys_company = orgHeaderPk,
                 create_user = operatorName,
@@ -1553,6 +1600,12 @@ namespace SjcEBooking.Application.ArReport
 
             var summary = result.summary;
 
+            // 从 Filter 配置Sheet中提取 aging_method 和 period
+            var filterSheet = result.sheets.FirstOrDefault(s =>
+                s.sheet_name.Equals("Filter", StringComparison.OrdinalIgnoreCase));
+            var agingMethod = ExtractFilterValue(filterSheet, "Aging Method");
+            var period = ExtractFilterValue(filterSheet, "Period");
+
             // 定位各列
             var accountCol = FindCol(dataSheet, "Account");
             var dateCol = FindCol(dataSheet, "Date");
@@ -1568,10 +1621,8 @@ namespace SjcEBooking.Application.ArReport
 
             foreach (var row in dataSheet.full_data)
             {
-                // 过滤分组标题行和配置行
-                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
-                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                // 过滤汇总行和配置行
+                if (IsTotalRow(row))
                     continue;
                 if (IsNonDataRow(row))
                     continue;
@@ -1622,6 +1673,8 @@ namespace SjcEBooking.Application.ArReport
                     aas_invoice_currency = GetColValue(row, currencyCol),
                     aas_local_currency = summary?.local_currency,
                     aas_exchange_rate = exchangeRate,
+                    aas_aging_method = agingMethod,
+                    aas_period = period,
                     aas_invoice_amount = invoiceAmount,
                     aas_current_inv = currentInv,
                     aas_1_period_inv = period1Inv,
@@ -1677,9 +1730,7 @@ namespace SjcEBooking.Application.ArReport
 
             foreach (var row in dataSheet.full_data)
             {
-                var allValues = string.Join(" ", row.Values.Select(v => v?.ToString() ?? ""));
-                if (allValues.IndexOf("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    allValues.IndexOf("TOTAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                if (IsTotalRow(row))
                     continue;
                 if (IsNonDataRow(row))
                     continue;
@@ -1732,12 +1783,50 @@ namespace SjcEBooking.Application.ArReport
                     nam_transport_mode = GetColValue(row, transportModeCol),
                     nam_flight_vessel_voyage = GetColValue(row, flightVesselCol),
                     nam_match_status = "imported",
+                    nam_match_date = DateTime.UtcNow.ToString("yyyy-MM-dd"),
                     sys_company = orgHeaderPk,
                     create_user = operatorName,
                 };
 
                 await _repositoryService.NetArApMatchingRepository.InsertAsync(entity);
             }
+        }
+
+        /// <summary>
+        /// 已知币种代码列表，用于从数据中识别币种字段
+        /// </summary>
+        private static readonly HashSet<string> KnownCurrencyCodes =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "CNY", "USD", "EUR", "GBP", "HKD", "JPY", "SGD", "AUD", "CAD", "NZD"
+            };
+
+        /// <summary>
+        /// 判断文本是否为已知币种代码
+        /// </summary>
+        private static bool IsKnownCurrencyCode(string text)
+        {
+            return !string.IsNullOrEmpty(text) && KnownCurrencyCodes.Contains(text);
+        }
+
+        /// <summary>
+        /// 从 Sheet 的 preview_data 中提取币种代码
+        /// </summary>
+        private static string ExtractCurrencyFromPreview(ArReportSheetOutput dataSheet)
+        {
+            if (dataSheet?.preview_data == null)
+                return null;
+
+            foreach (var row in dataSheet.preview_data)
+            {
+                foreach (var val in row.Values)
+                {
+                    var text = val?.ToString() ?? "";
+                    if (IsKnownCurrencyCode(text))
+                        return text;
+                }
+            }
+            return null;
         }
 
         /// <summary>
@@ -1754,10 +1843,23 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
-        /// 在 column_headers 中查找包含指定关键词的列
+        /// 在 column_headers 中查找包含指定关键词的列，优先精确匹配
         /// </summary>
         private static KeyValuePair<int, string> FindCol(ArReportSheetOutput sheet, string keyword)
         {
+            // 优先精确匹配
+            var exact = sheet.column_headers.FirstOrDefault(
+                h => h.Value.Equals(keyword, StringComparison.OrdinalIgnoreCase));
+            if (exact.Key > 0)
+                return exact;
+
+            // 其次前缀匹配
+            var prefix = sheet.column_headers.FirstOrDefault(
+                h => h.Value.StartsWith(keyword, StringComparison.OrdinalIgnoreCase));
+            if (prefix.Key > 0)
+                return prefix;
+
+            // 最后包含匹配
             return sheet.column_headers.FirstOrDefault(
                 h => h.Value.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0);
         }
@@ -1786,6 +1888,21 @@ namespace SjcEBooking.Application.ArReport
         }
 
         /// <summary>
+        /// 判断是否为 TOTAL 汇总行（某个单元格值精确等于 GRAND TOTAL 或 TOTAL）
+        /// </summary>
+        private static bool IsTotalRow(Dictionary<string, object> row)
+        {
+            foreach (var val in row.Values)
+            {
+                var text = val?.ToString()?.Trim() ?? "";
+                if (text.Equals("GRAND TOTAL", StringComparison.OrdinalIgnoreCase) ||
+                    text.Equals("TOTAL", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// 判断是否为非数据行（AUTOHEIGHTMODE、配置行等）
         /// </summary>
         private static bool IsNonDataRow(Dictionary<string, object> row)
@@ -1794,6 +1911,39 @@ namespace SjcEBooking.Application.ArReport
             return allValues.IndexOf("AUTOHEIGHTMODE", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    allValues.IndexOf("PageStyle", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    allValues.IndexOf("DataContext", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        /// <summary>
+        /// 从 Filter 配置Sheet中提取指定字段值
+        /// </summary>
+        private static string ExtractFilterValue(ArReportSheetOutput filterSheet, string fieldName)
+        {
+            if (filterSheet == null || filterSheet.preview_data == null)
+                return null;
+
+            foreach (var row in filterSheet.preview_data)
+            {
+                foreach (var val in row.Values)
+                {
+                    var text = val?.ToString() ?? "";
+                    if (text.IndexOf(fieldName, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        // 找到字段名后，取同行中下一个非空非字段名的值
+                        var values = row.Values.ToList();
+                        var idx = values.IndexOf(val);
+                        for (int i = idx + 1; i < values.Count; i++)
+                        {
+                            var nextVal = values[i]?.ToString() ?? "";
+                            if (!string.IsNullOrWhiteSpace(nextVal) &&
+                                !nextVal.Equals(fieldName, StringComparison.OrdinalIgnoreCase))
+                            {
+                                return nextVal;
+                            }
+                        }
+                    }
+                }
+            }
+            return null;
         }
 
 
@@ -1922,7 +2072,7 @@ namespace SjcEBooking.Application.ArReport
                 is_config_sheet = ConfigSheetNames.Contains(worksheet.Name)
             };
 
-            var maxCols = Math.Min(worksheet.Dimension?.End.Column ?? 0, 70);
+            var maxCols = worksheet.Dimension?.End.Column ?? 0;
             var totalRows = worksheet.Dimension?.End.Row ?? 0;
 
             // 预览前30行数据
@@ -2004,14 +2154,14 @@ namespace SjcEBooking.Application.ArReport
         };
 
         /// <summary>
-        /// 在前30行中找到包含最多已知列名关键词的行作为表头行
+        /// 在前50行中找到包含最多已知列名关键词的行作为表头行
         /// </summary>
         private int FindHeaderRow(ExcelWorksheet worksheet, int maxCols, int totalRows)
         {
             int bestRow = 1;
             int bestScore = 0;
 
-            int searchRows = Math.Min(30, totalRows);
+            int searchRows = Math.Min(50, totalRows);
             for (int row = 1; row <= searchRows; row++)
             {
                 int score = 0;
@@ -2022,9 +2172,20 @@ namespace SjcEBooking.Application.ArReport
 
                     foreach (var keyword in KnownHeaderKeywords)
                     {
+                        // 优先精确匹配，其次前缀匹配，最后包含匹配
+                        if (cellText.Equals(keyword, StringComparison.OrdinalIgnoreCase))
+                        {
+                            score += 3;
+                            break;
+                        }
+                        if (cellText.StartsWith(keyword, StringComparison.OrdinalIgnoreCase))
+                        {
+                            score += 2;
+                            break;
+                        }
                         if (cellText.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
                         {
-                            score++;
+                            score += 1;
                             break;
                         }
                     }
@@ -2080,9 +2241,9 @@ namespace SjcEBooking.Application.ArReport
                 {
                     var text = val?.ToString() ?? "";
                     if (string.IsNullOrEmpty(summary.account_code) &&
-                        text.Length >= 5 && text.Length <= 15 &&
+                        text.Length >= 5 && text.Length <= 20 &&
                         text.All(c => char.IsUpper(c) || char.IsDigit(c)) &&
-                        text.IndexOf("EASINT", StringComparison.OrdinalIgnoreCase) >= 0)
+                        text.Any(char.IsDigit))
                     {
                         summary.account_code = text;
                     }
@@ -2091,30 +2252,46 @@ namespace SjcEBooking.Application.ArReport
 
             if (dataSheet.column_headers.Count > 0 && dataSheet.full_data.Count > 0)
             {
-                var firstDataRow = dataSheet.full_data.FirstOrDefault();
-
                 // 通过 column_headers 映射找到列号，再用 col_{N} 作为 key 查找
                 var currencyCol = dataSheet.column_headers.FirstOrDefault(
                     h => h.Value.IndexOf("Cur", StringComparison.OrdinalIgnoreCase) >= 0 ||
                          h.Value.IndexOf("Currency", StringComparison.OrdinalIgnoreCase) >= 0);
-                if (currencyCol.Key > 0 && firstDataRow != null)
+                if (currencyCol.Key > 0)
                 {
                     var currencyKey = $"col_{currencyCol.Key}";
-                    if (firstDataRow.ContainsKey(currencyKey))
+                    // 遍历所有数据行，直到找到非空值
+                    foreach (var row in dataSheet.full_data)
                     {
-                        summary.currency = firstDataRow[currencyKey]?.ToString();
+                        if (row.ContainsKey(currencyKey))
+                        {
+                            var currencyVal = row[currencyKey]?.ToString();
+                            if (!string.IsNullOrWhiteSpace(currencyVal))
+                            {
+                                summary.currency = currencyVal;
+                                break;
+                            }
+                        }
                     }
                 }
 
                 var termsCol = dataSheet.column_headers.FirstOrDefault(
                     h => h.Value.IndexOf("Std. Terms", StringComparison.OrdinalIgnoreCase) >= 0 ||
                          h.Value.IndexOf("Terms", StringComparison.OrdinalIgnoreCase) >= 0);
-                if (termsCol.Key > 0 && firstDataRow != null)
+                if (termsCol.Key > 0)
                 {
                     var termsKey = $"col_{termsCol.Key}";
-                    if (firstDataRow.ContainsKey(termsKey))
+                    // 遍历所有数据行，直到找到非空值
+                    foreach (var row in dataSheet.full_data)
                     {
-                        summary.std_terms = firstDataRow[termsKey]?.ToString();
+                        if (row.ContainsKey(termsKey))
+                        {
+                            var termsVal = row[termsKey]?.ToString();
+                            if (!string.IsNullOrWhiteSpace(termsVal))
+                            {
+                                summary.std_terms = termsVal;
+                                break;
+                            }
+                        }
                     }
                 }
             }
@@ -2133,9 +2310,9 @@ namespace SjcEBooking.Application.ArReport
                 {
                     var text = val?.ToString() ?? "";
                     if (string.IsNullOrEmpty(summary.account_code) &&
-                        text.Length >= 5 && text.Length <= 15 &&
+                        text.Length >= 5 && text.Length <= 20 &&
                         text.All(c => char.IsUpper(c) || char.IsDigit(c)) &&
-                        text.IndexOf("EASINT", StringComparison.OrdinalIgnoreCase) >= 0)
+                        text.Any(char.IsDigit))
                     {
                         summary.account_code = text;
                     }
@@ -2357,19 +2534,9 @@ namespace SjcEBooking.Application.ArReport
                 }
             }
 
-            foreach (var row in dataSheet.preview_data)
+            if (string.IsNullOrEmpty(summary.local_currency))
             {
-                foreach (var val in row.Values)
-                {
-                    var text = val?.ToString() ?? "";
-                    if (string.IsNullOrEmpty(summary.local_currency) &&
-                        (text.Equals("CNY", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("USD", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("EUR", StringComparison.OrdinalIgnoreCase)))
-                    {
-                        summary.local_currency = text;
-                    }
-                }
+                summary.local_currency = ExtractCurrencyFromPreview(dataSheet);
             }
 
             // 通过 column_headers 找到 "Account" 列号，再用 col_{N} 作为 key
@@ -2405,19 +2572,9 @@ namespace SjcEBooking.Application.ArReport
                 !s.is_config_sheet);
             if (dataSheet == null) return;
 
-            foreach (var row in dataSheet.preview_data)
+            if (string.IsNullOrEmpty(summary.local_currency))
             {
-                foreach (var val in row.Values)
-                {
-                    var text = val?.ToString() ?? "";
-                    if (string.IsNullOrEmpty(summary.local_currency) &&
-                        (text.Equals("CNY", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("USD", StringComparison.OrdinalIgnoreCase) ||
-                         text.Equals("EUR", StringComparison.OrdinalIgnoreCase)))
-                    {
-                        summary.local_currency = text;
-                    }
-                }
+                summary.local_currency = ExtractCurrencyFromPreview(dataSheet);
             }
 
             // 通过 column_headers 找到列号，再用 col_{N} 作为 key
