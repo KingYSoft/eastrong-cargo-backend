@@ -515,7 +515,22 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("aas_account_name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("aas_aging_bucket")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("aas_aging_days")
+                        .HasColumnType("int");
+
                     b.Property<string>("aas_aging_method")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("aas_branch")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -527,15 +542,33 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
 
+                    b.Property<DateTime?>("aas_due_date")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal?>("aas_exchange_rate")
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("aas_house_ref")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<decimal?>("aas_invoice_amount")
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
 
                     b.Property<string>("aas_invoice_currency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("aas_invoice_date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("aas_invoice_no")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("aas_job_number")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 

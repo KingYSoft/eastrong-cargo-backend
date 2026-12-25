@@ -93,6 +93,56 @@ namespace SjcEBooking.DomainService.Share.Po
         [Precision(18, 5)]
         public decimal? aas_overdue_local { get; set; }
 
+        /// <summary>
+        /// 账户名称（代理名称）
+        /// </summary>
+        [MaxLength(200)]
+        public string aas_account_name { get; set; }
+
+        /// <summary>
+        /// 发票号/交易号
+        /// </summary>
+        [MaxLength(200)]
+        public string aas_invoice_no { get; set; }
+
+        /// <summary>
+        /// Job Number（工作号）
+        /// </summary>
+        [MaxLength(200)]
+        public string aas_job_number { get; set; }
+
+        /// <summary>
+        /// House Ref（提单号）
+        /// </summary>
+        [MaxLength(200)]
+        public string aas_house_ref { get; set; }
+
+        /// <summary>
+        /// 发票日期
+        /// </summary>
+        public DateTime? aas_invoice_date { get; set; }
+
+        /// <summary>
+        /// 到期日
+        /// </summary>
+        public DateTime? aas_due_date { get; set; }
+
+        /// <summary>
+        /// 账龄天数（当前日期 - 发票日期）
+        /// </summary>
+        public int? aas_aging_days { get; set; }
+
+        /// <summary>
+        /// 账龄区间：current / period1 / period2 / period3
+        /// </summary>
+        [MaxLength(50)]
+        public string aas_aging_bucket { get; set; }
+
+        /// <summary>
+        /// 分支机构代码（如 SHA）
+        /// </summary>
+        [MaxLength(50)]
+        public string aas_branch { get; set; }
 
         [MaxLength(200)]
         public string create_user { get; set; }

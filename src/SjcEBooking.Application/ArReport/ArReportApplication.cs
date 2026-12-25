@@ -525,6 +525,15 @@ namespace SjcEBooking.Application.ArReport
                     aas_local_equivalent = x.aas_local_equivalent,
                     aas_overdue_inv = x.aas_overdue_inv,
                     aas_overdue_local = x.aas_overdue_local,
+                    aas_account_name = x.aas_account_name,
+                    aas_invoice_no = x.aas_invoice_no,
+                    aas_job_number = x.aas_job_number,
+                    aas_house_ref = x.aas_house_ref,
+                    aas_invoice_date = x.aas_invoice_date,
+                    aas_due_date = x.aas_due_date,
+                    aas_aging_days = x.aas_aging_days,
+                    aas_aging_bucket = x.aas_aging_bucket,
+                    aas_branch = x.aas_branch,
                     create_user = x.create_user,
                     CreationTime = x.CreationTime,
                 })
@@ -1041,6 +1050,15 @@ namespace SjcEBooking.Application.ArReport
                     aas_local_equivalent = x.aas_local_equivalent,
                     aas_overdue_inv = x.aas_overdue_inv,
                     aas_overdue_local = x.aas_overdue_local,
+                    aas_account_name = x.aas_account_name,
+                    aas_invoice_no = x.aas_invoice_no,
+                    aas_job_number = x.aas_job_number,
+                    aas_house_ref = x.aas_house_ref,
+                    aas_invoice_date = x.aas_invoice_date,
+                    aas_due_date = x.aas_due_date,
+                    aas_aging_days = x.aas_aging_days,
+                    aas_aging_bucket = x.aas_aging_bucket,
+                    aas_branch = x.aas_branch,
                     create_user = x.create_user,
                     CreationTime = x.CreationTime,
                 })
@@ -1050,7 +1068,11 @@ namespace SjcEBooking.Application.ArReport
             var worksheet = package.Workbook.Worksheets.Add("AR Aging Summary");
             var headers = new[]
             {
-                "Account Code", "Invoice Currency", "Local Currency",
+                "Account Code", "Account Name", "Invoice No",
+                "Job Number", "House Ref",
+                "Invoice Date", "Due Date", "Aging Days", "Aging Bucket",
+                "Branch",
+                "Invoice Currency", "Local Currency",
                 "Exchange Rate", "Aging Method", "Period",
                 "Invoice Amount",
                 "Current Inv", "1 Period Inv", "2 Period Inv", "3 Period Inv", "3+ Period Inv", "Not Due Inv",
@@ -1066,40 +1088,51 @@ namespace SjcEBooking.Application.ArReport
                 var r = rows[i];
                 var row = i + 2;
                 worksheet.Cells[row, 1].Value = r.aas_account_code;
-                worksheet.Cells[row, 2].Value = r.aas_invoice_currency;
-                worksheet.Cells[row, 3].Value = r.aas_local_currency;
-                worksheet.Cells[row, 4].Value = r.aas_exchange_rate;
-                worksheet.Cells[row, 5].Value = r.aas_aging_method;
-                worksheet.Cells[row, 6].Value = r.aas_period;
-                worksheet.Cells[row, 7].Value = r.aas_invoice_amount;
-                worksheet.Cells[row, 8].Value = r.aas_current_inv;
-                worksheet.Cells[row, 9].Value = r.aas_1_period_inv;
-                worksheet.Cells[row, 10].Value = r.aas_2_period_inv;
-                worksheet.Cells[row, 11].Value = r.aas_3_period_inv;
-                worksheet.Cells[row, 12].Value = r.aas_3plus_period_inv;
-                worksheet.Cells[row, 13].Value = r.aas_not_due_inv;
-                worksheet.Cells[row, 14].Value = r.aas_current_local;
-                worksheet.Cells[row, 15].Value = r.aas_1_period_local;
-                worksheet.Cells[row, 16].Value = r.aas_2_period_local;
-                worksheet.Cells[row, 17].Value = r.aas_3_period_local;
-                worksheet.Cells[row, 18].Value = r.aas_3plus_period_local;
-                worksheet.Cells[row, 19].Value = r.aas_not_due_local;
-                worksheet.Cells[row, 20].Value = r.aas_local_equivalent;
-                worksheet.Cells[row, 21].Value = r.aas_overdue_inv;
-                worksheet.Cells[row, 22].Value = r.aas_overdue_local;
-                worksheet.Cells[row, 23].Value = r.org_detail;
-                worksheet.Cells[row, 24].Value = r.create_user;
-                worksheet.Cells[row, 25].Value = r.CreationTime;
+                worksheet.Cells[row, 2].Value = r.aas_account_name;
+                worksheet.Cells[row, 3].Value = r.aas_invoice_no;
+                worksheet.Cells[row, 4].Value = r.aas_job_number;
+                worksheet.Cells[row, 5].Value = r.aas_house_ref;
+                worksheet.Cells[row, 6].Value = r.aas_invoice_date;
+                worksheet.Cells[row, 7].Value = r.aas_due_date;
+                worksheet.Cells[row, 8].Value = r.aas_aging_days;
+                worksheet.Cells[row, 9].Value = r.aas_aging_bucket;
+                worksheet.Cells[row, 10].Value = r.aas_branch;
+                worksheet.Cells[row, 11].Value = r.aas_invoice_currency;
+                worksheet.Cells[row, 12].Value = r.aas_local_currency;
+                worksheet.Cells[row, 13].Value = r.aas_exchange_rate;
+                worksheet.Cells[row, 14].Value = r.aas_aging_method;
+                worksheet.Cells[row, 15].Value = r.aas_period;
+                worksheet.Cells[row, 16].Value = r.aas_invoice_amount;
+                worksheet.Cells[row, 17].Value = r.aas_current_inv;
+                worksheet.Cells[row, 18].Value = r.aas_1_period_inv;
+                worksheet.Cells[row, 19].Value = r.aas_2_period_inv;
+                worksheet.Cells[row, 20].Value = r.aas_3_period_inv;
+                worksheet.Cells[row, 21].Value = r.aas_3plus_period_inv;
+                worksheet.Cells[row, 22].Value = r.aas_not_due_inv;
+                worksheet.Cells[row, 23].Value = r.aas_current_local;
+                worksheet.Cells[row, 24].Value = r.aas_1_period_local;
+                worksheet.Cells[row, 25].Value = r.aas_2_period_local;
+                worksheet.Cells[row, 26].Value = r.aas_3_period_local;
+                worksheet.Cells[row, 27].Value = r.aas_3plus_period_local;
+                worksheet.Cells[row, 28].Value = r.aas_not_due_local;
+                worksheet.Cells[row, 29].Value = r.aas_local_equivalent;
+                worksheet.Cells[row, 30].Value = r.aas_overdue_inv;
+                worksheet.Cells[row, 31].Value = r.aas_overdue_local;
+                worksheet.Cells[row, 32].Value = r.org_detail;
+                worksheet.Cells[row, 33].Value = r.create_user;
+                worksheet.Cells[row, 34].Value = r.CreationTime;
             }
 
             if (rows.Count > 0)
             {
                 var lastRow = rows.Count + 1;
-                for (var col = 7; col <= 22; col++)
+                for (var col = 16; col <= 31; col++)
                 {
                     worksheet.Cells[2, col, lastRow, col].Style.Numberformat.Format = "#,##0.00";
                 }
-                worksheet.Cells[2, 25, lastRow, 25].Style.Numberformat.Format = "yyyy-mm-dd";
+                worksheet.Cells[2, 6, lastRow, 6].Style.Numberformat.Format = "yyyy-mm-dd";
+                worksheet.Cells[2, 7, lastRow, 7].Style.Numberformat.Format = "yyyy-mm-dd";
+                worksheet.Cells[2, 34, lastRow, 34].Style.Numberformat.Format = "yyyy-mm-dd";
             }
 
             worksheet.Cells[1, 1, Math.Max(rows.Count + 1, 1), headers.Length].AutoFilter = true;
@@ -1631,6 +1664,13 @@ namespace SjcEBooking.Application.ArReport
             var period3Col = LookupColumn(colMap, dataSheet, "3 Period");
             var period3plusCol = LookupColumn(colMap, dataSheet, "3+ Period");
             var equivalentCol = LookupColumn(colMap, dataSheet, "Equivalent");
+            var branchCol = LookupColumn(colMap, dataSheet, "Brn.");
+            var userIdCol = LookupColumn(colMap, dataSheet, "User ID");
+            var transactionNoCol = LookupColumn(colMap, dataSheet, "Transaction Number");
+            var jobInvoiceNoCol = LookupColumn(colMap, dataSheet, "Job Invoice Number");
+            var dueDateCol = LookupColumn(colMap, dataSheet, "Due Date");
+
+            var now = DateTime.UtcNow;
 
             var entities = new List<AR_AGING_SUMMARY>();
             foreach (var row in dataSheet.full_data)
@@ -1706,8 +1746,23 @@ namespace SjcEBooking.Application.ArReport
                     aas_3plus_period_local = period3plusLocal,
                     aas_not_due_local = notDueLocal,
                     aas_overdue_local = overdueLocal,
+                    aas_account_name = GetColValue(row, userIdCol),
+                    aas_invoice_no = GetColValue(row, transactionNoCol),
+                    aas_job_number = SplitJobHouse(GetColValue(row, jobInvoiceNoCol), out var houseRef),
+                    aas_house_ref = houseRef,
+                    aas_invoice_date = ParseDateTime(GetColValue(row, dateCol)),
+                    aas_due_date = ParseDateTime(GetColValue(row, dueDateCol)),
+                    aas_branch = GetColValue(row, branchCol),
                     create_user = operatorName,
                 });
+
+                // 计算账龄天数和区间
+                var lastEntity = entities[entities.Count - 1];
+                if (lastEntity.aas_invoice_date.HasValue)
+                {
+                    lastEntity.aas_aging_days = (int)(now - lastEntity.aas_invoice_date.Value).TotalDays;
+                    lastEntity.aas_aging_bucket = ComputeAgingBucket(lastEntity.aas_aging_days.Value);
+                }
             }
 
             if (entities.Count > 0)
@@ -1848,6 +1903,40 @@ namespace SjcEBooking.Application.ArReport
                 }
             }
             return null;
+        }
+
+        /// <summary>
+        /// 将 Job Invoice Number 拆分为 Job Number 和 House Ref。
+        /// 格式如 "S00286597/C" → job="S00286597", house="C"；"S00286212" → job="S00286212", house=null
+        /// </summary>
+        private static string SplitJobHouse(string jobInvoiceNo, out string houseRef)
+        {
+            houseRef = null;
+            if (string.IsNullOrWhiteSpace(jobInvoiceNo))
+                return null;
+
+            var slashIdx = jobInvoiceNo.IndexOf('/');
+            if (slashIdx > 0 && slashIdx < jobInvoiceNo.Length - 1)
+            {
+                houseRef = jobInvoiceNo.Substring(slashIdx + 1).Trim();
+                return jobInvoiceNo.Substring(0, slashIdx).Trim();
+            }
+            return jobInvoiceNo.Trim();
+        }
+
+        /// <summary>
+        /// 根据账龄天数计算账龄区间分桶。
+        /// 0-30 → current，31-60 → period1，61-90 → period2，90+ → period3
+        /// </summary>
+        private static string ComputeAgingBucket(int agingDays)
+        {
+            if (agingDays <= 30)
+                return "current";
+            if (agingDays <= 60)
+                return "period1";
+            if (agingDays <= 90)
+                return "period2";
+            return "period3";
         }
 
         /// <summary>
