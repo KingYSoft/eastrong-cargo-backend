@@ -12,8 +12,8 @@ using SjcEBooking.SqlServer.EntityFrameworkCore;
 namespace SjcEBooking.SqlServer.Migrations
 {
     [DbContext(typeof(SjcEBookingSqlServerDbContext))]
-    [Migration("20261224220752_Init272")]
-    partial class Init272
+    [Migration("20261224221843_UpdateAasColumnLength")]
+    partial class UpdateAasColumnLength
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

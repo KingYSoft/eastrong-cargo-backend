@@ -5,7 +5,7 @@
 namespace SjcEBooking.SqlServer.Migrations
 {
     /// <inheritdoc />
-    public partial class Init272 : Migration
+    public partial class UpdateAasColumnLength : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
