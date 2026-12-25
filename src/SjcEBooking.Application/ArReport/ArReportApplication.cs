@@ -618,6 +618,10 @@ namespace SjcEBooking.Application.ArReport
                     nam_master = x.nam_master,
                     nam_transport_mode = x.nam_transport_mode,
                     nam_flight_vessel_voyage = x.nam_flight_vessel_voyage,
+                    nam_etd = x.nam_etd,
+                    nam_invoice_date = x.nam_invoice_date,
+                    nam_type = x.nam_type,
+                    nam_transaction_no = x.nam_transaction_no,
                     nam_match_status = x.nam_match_status,
                     nam_match_date = x.nam_match_date,
                     sys_company = x.sys_company,
@@ -1185,6 +1189,10 @@ namespace SjcEBooking.Application.ArReport
                     nam_master = x.nam_master,
                     nam_transport_mode = x.nam_transport_mode,
                     nam_flight_vessel_voyage = x.nam_flight_vessel_voyage,
+                    nam_etd = x.nam_etd,
+                    nam_invoice_date = x.nam_invoice_date,
+                    nam_type = x.nam_type,
+                    nam_transaction_no = x.nam_transaction_no,
                     nam_match_status = x.nam_match_status,
                     nam_match_date = x.nam_match_date,
                     sys_company = x.sys_company,
@@ -1739,6 +1747,10 @@ namespace SjcEBooking.Application.ArReport
             var masterCol = LookupColumn(colMap, dataSheet, "Master");
             var transportModeCol = LookupColumn(colMap, dataSheet, "Transport Mode");
             var flightVesselCol = LookupColumn(colMap, dataSheet, "Flight/Vessel/Voyage");
+            var etdCol = LookupColumn(colMap, dataSheet, "ETD");
+            var invoiceDateCol = LookupColumn(colMap, dataSheet, "Invoice");
+            var typeCol = LookupColumn(colMap, dataSheet, "Type");
+            var transactionCol = LookupColumn(colMap, dataSheet, "Transaction");
 
             var entities = new List<NET_AR_AP_MATCHING>();
             foreach (var row in dataSheet.full_data)
@@ -1783,6 +1795,10 @@ namespace SjcEBooking.Application.ArReport
                     nam_master = GetColValue(row, masterCol),
                     nam_transport_mode = GetColValue(row, transportModeCol),
                     nam_flight_vessel_voyage = GetColValue(row, flightVesselCol),
+                    nam_etd = ParseDateTime(GetColValue(row, etdCol)),
+                    nam_invoice_date = ParseDateTime(GetColValue(row, invoiceDateCol)),
+                    nam_type = GetColValue(row, typeCol),
+                    nam_transaction_no = GetColValue(row, transactionCol),
                     nam_match_status = "imported",
                     nam_match_date = DateTime.UtcNow.ToString("yyyy-MM-dd"),
                     sys_company = orgHeaderPk,
@@ -1844,6 +1860,35 @@ namespace SjcEBooking.Application.ArReport
             var cleaned = value.Replace(",", "").Replace("$", "").Trim();
             if (decimal.TryParse(cleaned, out var result))
                 return result;
+            return null;
+        }
+
+        /// <summary>
+        /// 解析字符串为 DateTime?，支持多种常见格式，失败返回 null
+        /// </summary>
+        private static DateTime? ParseDateTime(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return null;
+            var cleaned = value.Trim();
+            string[] formats =
+            {
+                "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm",
+                "yyyy-MM-dd", "yyyy/MM/dd HH:mm:ss",
+                "yyyy/MM/dd HH:mm", "yyyy/MM/dd",
+                "MM/dd/yyyy HH:mm:ss", "MM/dd/yyyy HH:mm",
+                "MM/dd/yyyy", "dd-MM-yyyy HH:mm:ss",
+                "dd-MM-yyyy HH:mm", "dd-MM-yyyy"
+            };
+            foreach (var fmt in formats)
+            {
+                if (DateTime.TryParseExact(cleaned, fmt,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out var result))
+                    return result;
+            }
+            if (DateTime.TryParse(cleaned, out var generalResult))
+                return generalResult;
             return null;
         }
 

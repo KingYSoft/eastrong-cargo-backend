@@ -69,6 +69,28 @@ namespace SjcEBooking.DomainService.Share.Po
         [MaxLength(200)]
         public string nam_flight_vessel_voyage { get; set; }
 
+        /// <summary>
+        /// 预计开船/离港时间
+        /// </summary>
+        public DateTime? nam_etd { get; set; }
+
+        /// <summary>
+        /// 开票日期
+        /// </summary>
+        public DateTime? nam_invoice_date { get; set; }
+
+        /// <summary>
+        /// 运输/业务类型（如 INV）
+        /// </summary>
+        [MaxLength(50)]
+        public string nam_type { get; set; }
+
+        /// <summary>
+        /// 交易号/关联单据号
+        /// </summary>
+        [MaxLength(200)]
+        public string nam_transaction_no { get; set; }
+
         [MaxLength(20)]
         public string nam_match_status { get; set; }
 

@@ -10341,6 +10341,9 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<DateTime?>("nam_etd")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("nam_flight_vessel_voyage")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -10348,6 +10351,9 @@ namespace SjcEBooking.SqlServer.Migrations
                     b.Property<string>("nam_house")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("nam_invoice_date")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("nam_job_number")
                         .HasMaxLength(200)
@@ -10375,9 +10381,17 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
 
+                    b.Property<string>("nam_transaction_no")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("nam_transport_mode")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_type")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("pk")
                         .ValueGeneratedOnAdd()
