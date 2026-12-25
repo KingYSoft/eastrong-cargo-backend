@@ -716,7 +716,8 @@ namespace SjcEBooking.Tests.ArReport
             var app = CreateApplication();
             var result = await app.QueryNetArApMatching(new NetArApMatchingQueryInput
             {
-                nam_ar_account = "10000FOS",
+                search_keyword = "10000FOS",
+                ar_ap_type = "AR",
                 SkipCount = 0,
                 MaxResultCount = 100
             });
@@ -737,7 +738,8 @@ namespace SjcEBooking.Tests.ArReport
             var app = CreateApplication();
             var result = await app.QueryNetArApMatching(new NetArApMatchingQueryInput
             {
-                nam_ap_account = "10000FOS",
+                search_keyword = "10000FOS",
+                ar_ap_type = "AP",
                 SkipCount = 0,
                 MaxResultCount = 100
             });
@@ -758,7 +760,7 @@ namespace SjcEBooking.Tests.ArReport
             var app = CreateApplication();
             var result = await app.QueryNetArApMatching(new NetArApMatchingQueryInput
             {
-                nam_currency = "CNY",
+                currency = "CNY",
                 SkipCount = 0,
                 MaxResultCount = 100
             });
@@ -778,7 +780,7 @@ namespace SjcEBooking.Tests.ArReport
             var app = CreateApplication();
             var result = await app.QueryNetArApMatching(new NetArApMatchingQueryInput
             {
-                nam_job_number = "S00275901",
+                search_keyword = "S00275901",
                 SkipCount = 0,
                 MaxResultCount = 100
             });
@@ -787,24 +789,5 @@ namespace SjcEBooking.Tests.ArReport
             result.Items[0].nam_job_number.ShouldBe("S00275901");
         }
 
-        [Fact]
-        public async Task QueryNetArApMatching_Should_Filter_By_Match_Status()
-        {
-            var data = CreateNetArApTestData();
-            var mockRepo = new Mock<INetArApMatchingRepository>();
-            mockRepo.Setup(x => x.GetAllReadonly()).Returns(data.BuildMock());
-            _mockRepoService.SetupGet(x => x.NetArApMatchingRepository).Returns(mockRepo.Object);
-
-            var app = CreateApplication();
-            var result = await app.QueryNetArApMatching(new NetArApMatchingQueryInput
-            {
-                nam_match_status = "imported",
-                SkipCount = 0,
-                MaxResultCount = 100
-            });
-
-            result.TotalCount.ShouldBe(2);
-            result.Items.All(x => x.nam_match_status == "imported").ShouldBeTrue();
-        }
     }
 }

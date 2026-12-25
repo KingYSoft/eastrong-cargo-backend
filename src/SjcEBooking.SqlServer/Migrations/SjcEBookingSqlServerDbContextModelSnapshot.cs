@@ -17,7 +17,7 @@ namespace SjcEBooking.SqlServer.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.22")
+                .HasAnnotation("ProductVersion", "8.0.34")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -515,9 +515,24 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("aas_account_name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("aas_aging_bucket")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("aas_aging_days")
+                        .HasColumnType("int");
+
                     b.Property<string>("aas_aging_method")
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("aas_branch")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<decimal?>("aas_current_inv")
                         .HasPrecision(18, 5)
@@ -527,15 +542,33 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
 
+                    b.Property<DateTime?>("aas_due_date")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal?>("aas_exchange_rate")
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
+
+                    b.Property<string>("aas_house_ref")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<decimal?>("aas_invoice_amount")
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
 
                     b.Property<string>("aas_invoice_currency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("aas_invoice_date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("aas_invoice_no")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("aas_job_number")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -564,12 +597,16 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasColumnType("decimal(18,5)");
 
                     b.Property<string>("aas_period")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("create_user")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("import_batch_no")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("last_modify_user")
                         .HasMaxLength(200)
@@ -756,6 +793,10 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("org_header")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<int?>("outstanding_ar_rows")
                         .HasColumnType("int");
 
@@ -907,6 +948,10 @@ namespace SjcEBooking.SqlServer.Migrations
                     b.Property<string>("create_user")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("import_batch_no")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int>("is_active")
                         .ValueGeneratedOnAdd()
@@ -10285,6 +10330,10 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("import_batch_no")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("last_modify_user")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -10325,6 +10374,9 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<DateTime?>("nam_etd")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("nam_flight_vessel_voyage")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -10332,6 +10384,9 @@ namespace SjcEBooking.SqlServer.Migrations
                     b.Property<string>("nam_house")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("nam_invoice_date")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("nam_job_number")
                         .HasMaxLength(200)
@@ -10359,9 +10414,17 @@ namespace SjcEBooking.SqlServer.Migrations
                         .HasPrecision(18, 5)
                         .HasColumnType("decimal(18,5)");
 
+                    b.Property<string>("nam_transaction_no")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.Property<string>("nam_transport_mode")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("nam_type")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("pk")
                         .ValueGeneratedOnAdd()
@@ -13391,6 +13454,10 @@ namespace SjcEBooking.SqlServer.Migrations
                     b.Property<string>("create_user")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("import_batch_no")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("last_modify_user")
                         .HasMaxLength(200)
