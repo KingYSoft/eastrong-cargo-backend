@@ -144,6 +144,16 @@ namespace SjcEBooking.Application.ArReport.Dto
         public string dsb_terms { get; set; }
 
         /// <summary>
+        /// 总页数
+        /// </summary>
+        public int page_count { get; set; }
+
+        /// <summary>
+        /// 邮寄付款地址
+        /// </summary>
+        public string mail_payment_address { get; set; }
+
+        /// <summary>
         /// AR交易数
         /// </summary>
         public int ar_count { get; set; }

@@ -1615,12 +1615,12 @@ namespace SjcEBooking.Application.ArReport
                 soa_dsb_terms = summary?.dsb_terms,
                 soa_total_balance = ParseDecimal(summary?.total_balance) ?? soaTotalBalanceFromData,
                 soa_overdue_amount = ParseDecimal(summary?.overdue_amount) ?? soaOverdueAmount,
-                soa_page_count = 0,
+                soa_page_count = summary?.page_count ?? 0,
                 soa_bank_swift = summary?.bank_swift,
                 soa_bank_account = summary?.bank_account,
                 soa_bank_name = summary?.bank_name,
                 soa_bank_pay_ref = summary?.pay_ref,
-                soa_mail_payment_address = null,
+                soa_mail_payment_address = summary?.mail_payment_address,
                 soa_status = "imported",
                 sys_company = orgHeaderPk,
                 create_user = operatorName,
@@ -2696,7 +2696,109 @@ namespace SjcEBooking.Application.ArReport
                 }
             }
 
+            // 提取 STD TERMS / DSB TERMS / PAGE / Overdue 信息（页眉区域的标签+值格式）
+            foreach (var row in dataSheet.full_data)
+            {
+                foreach (var kvp in row)
+                {
+                    var text = kvp.Value?.ToString() ?? "";
+                    if (!kvp.Key.StartsWith("col_") || !int.TryParse(kvp.Key.Substring(4), out int labelColNum))
+                        continue;
+
+                    // STD TERMS：标签在某列，值在右侧列
+                    if (string.IsNullOrEmpty(summary.std_terms) &&
+                        text.IndexOf("STD TERMS", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        summary.std_terms = FindRightCellValue(row, labelColNum);
+                    }
+
+                    // DSB TERMS：同上
+                    if (string.IsNullOrEmpty(summary.dsb_terms) &&
+                        text.IndexOf("DSB TERMS", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        summary.dsb_terms = FindRightCellValue(row, labelColNum);
+                    }
+
+                    // PAGE："1 of 3" 格式，提取总页数
+                    if (summary.page_count == 0 &&
+                        text.IndexOf("PAGE", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        var pageVal = FindRightCellValue(row, labelColNum);
+                        if (!string.IsNullOrEmpty(pageVal))
+                        {
+                            var pageMatch = System.Text.RegularExpressions.Regex.Match(
+                                pageVal, @"(\d+)\s*of\s*(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                            if (pageMatch.Success)
+                                summary.page_count = int.Parse(pageMatch.Groups[2].Value);
+                        }
+                    }
+
+                    // Overdue at statement date：从文本中提取金额
+                    if (string.IsNullOrEmpty(summary.overdue_amount) &&
+                        text.IndexOf("Overdue at statement date", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        var overdueMatch = System.Text.RegularExpressions.Regex.Match(
+                            text, @"Overdue at statement date:\s*([\d,]+\.?\d*)",
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                        if (overdueMatch.Success)
+                            summary.overdue_amount = overdueMatch.Groups[1].Value;
+                    }
+                }
+            }
+
+            // 提取邮寄付款地址（Mail Payments To: 标签后续行的同列值）
+            for (int i = 0; i < dataSheet.full_data.Count; i++)
+            {
+                var rowAllText = string.Join(" ", dataSheet.full_data[i].Values.Select(v => v?.ToString() ?? ""));
+                if (rowAllText.IndexOf("Mail Payments To", StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
+                foreach (var kvp in dataSheet.full_data[i])
+                {
+                    var text = kvp.Value?.ToString() ?? "";
+                    if (text.IndexOf("Mail Payments To", StringComparison.OrdinalIgnoreCase) < 0)
+                        continue;
+                    if (!kvp.Key.StartsWith("col_") || !int.TryParse(kvp.Key.Substring(4), out int addrColNum))
+                        continue;
+
+                    var addrKey = $"col_{addrColNum}";
+                    for (int j = i + 1; j < Math.Min(i + 10, dataSheet.full_data.Count); j++)
+                    {
+                        if (dataSheet.full_data[j].ContainsKey(addrKey))
+                        {
+                            var addrVal = dataSheet.full_data[j][addrKey]?.ToString();
+                            if (!string.IsNullOrWhiteSpace(addrVal))
+                            {
+                                summary.mail_payment_address = addrVal;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+                if (!string.IsNullOrEmpty(summary.mail_payment_address))
+                    break;
+            }
+
             summary.transaction_count = dataSheet.non_empty_row_count;
+        }
+
+        /// <summary>
+        /// 在同一行中，从指定列号右侧查找第一个非空单元格值
+        /// </summary>
+        private string FindRightCellValue(Dictionary<string, object> row, int fromColNum)
+        {
+            for (int c = fromColNum + 1; c <= fromColNum + 20; c++)
+            {
+                var key = $"col_{c}";
+                if (row.ContainsKey(key))
+                {
+                    var val = row[key]?.ToString();
+                    if (!string.IsNullOrWhiteSpace(val))
+                        return val;
+                }
+            }
+            return null;
         }
 
         private void ExtractOutstandingArSummary(ArReportSummaryOutput summary, List<ArReportSheetOutput> sheets)
