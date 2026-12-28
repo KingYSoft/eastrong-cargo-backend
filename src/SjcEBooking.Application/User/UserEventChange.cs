@@ -21,7 +21,7 @@ using System.Threading.Tasks;
 namespace SjcEBooking.Application.User
 {
     public class UserEventChange :
-           IEventHandler<EntityChangedEventData<SYS_USER>>,
+           IEventHandler<EntityChangedEventData<EBOOKING_SYS_USER>>,
            ITransientDependency
     {
         private readonly ICacheManager _cacheManager;
@@ -29,7 +29,7 @@ namespace SjcEBooking.Application.User
         {
             _cacheManager = cacheManager;
         }
-        public void HandleEvent(EntityChangedEventData<SYS_USER> eventData)
+        public void HandleEvent(EntityChangedEventData<EBOOKING_SYS_USER> eventData)
         {
             _cacheManager.GetUserQueryAllCache().Clear();
         }

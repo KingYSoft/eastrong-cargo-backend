@@ -3342,6 +3342,190 @@ namespace SjcEBooking.SqlServer.EntityFrameworkCore
         t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
       });
 
+      builder.Entity<AR_SETTLEMENT_GROUP>(t =>
+      {
+        var t_table_name = nameof(AR_SETTLEMENT_GROUP).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("AR结算组定义");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_ar_settlement_group_pk");
+        t.HasIndex(a => new { a.asg_code, a.is_active, a.Id })
+                  .HasDatabaseName("IX_ar_settlement_group_code_active_id");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+        t.Property(a => a.is_active).HasDefaultValue(1);
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
+      builder.Entity<AR_DEBTOR_GROUP>(t =>
+      {
+        var t_table_name = nameof(AR_DEBTOR_GROUP).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("AR债务人组定义");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_ar_debtor_group_pk");
+        t.HasIndex(a => new { a.adg_code, a.is_active, a.Id })
+                  .HasDatabaseName("IX_ar_debtor_group_code_active_id");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+        t.Property(a => a.is_active).HasDefaultValue(1);
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
+      builder.Entity<AR_PROFILE>(t =>
+      {
+        var t_table_name = nameof(AR_PROFILE).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("AR账户扩展配置");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_ar_profile_pk");
+        t.HasIndex(a => new { a.org_detail })
+                  .HasDatabaseName("IX_ar_profile_org_detail");
+        t.HasIndex(a => new { a.org_header, a.is_active, a.Id })
+                  .HasDatabaseName("IX_ar_profile_org_header_active_id");
+        t.HasIndex(a => new { a.ar_settlement_group })
+                  .HasDatabaseName("IX_ar_profile_settlement_group");
+        t.HasIndex(a => new { a.ar_debtor_group })
+                  .HasDatabaseName("IX_ar_profile_debtor_group");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+        t.Property(a => a.is_active).HasDefaultValue(1);
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
+      builder.Entity<AR_AGING_SUMMARY>(t =>
+      {
+        var t_table_name = nameof(AR_AGING_SUMMARY).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("AR账龄汇总");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_ar_aging_summary_pk");
+        t.HasIndex(a => new { a.tth_pk })
+                  .HasDatabaseName("IX_ar_aging_summary_tth_pk");
+        t.HasIndex(a => new { a.org_detail, a.aas_period, a.aas_aging_method })
+                  .HasDatabaseName("IX_ar_aging_summary_org_period_method");
+        t.HasIndex(a => new { a.aas_account_code, a.aas_invoice_currency, a.aas_period })
+                  .HasDatabaseName("IX_ar_aging_summary_account_currency_period");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
+      builder.Entity<SOA_RECORD>(t =>
+      {
+        var t_table_name = nameof(SOA_RECORD).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("对账单生成记录");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_soa_record_pk");
+        t.HasIndex(a => new { a.org_detail, a.soa_currency })
+                  .HasDatabaseName("IX_soa_record_org_detail_currency");
+        t.HasIndex(a => new { a.soa_account, a.soa_date })
+                  .HasDatabaseName("IX_soa_record_account_date");
+        t.HasIndex(a => new { a.soa_status })
+                  .HasDatabaseName("IX_soa_record_status");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+        t.Property(a => a.soa_page_count).HasDefaultValue(0);
+        t.Property(a => a.soa_status).HasDefaultValue("PENDING");
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
+      builder.Entity<NET_AR_AP_MATCHING>(t =>
+      {
+        var t_table_name = nameof(NET_AR_AP_MATCHING).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("AR/AP净额抵扣匹配记录");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_net_ar_ap_matching_pk");
+        t.HasIndex(a => new { a.ar_tth_pk })
+                  .HasDatabaseName("IX_net_ar_ap_matching_ar_tth");
+        t.HasIndex(a => new { a.ap_tth_pk })
+                  .HasDatabaseName("IX_net_ar_ap_matching_ap_tth");
+        t.HasIndex(a => new { a.nam_ar_account, a.nam_ap_account, a.nam_currency })
+                  .HasDatabaseName("IX_net_ar_ap_matching_accounts_currency");
+        t.HasIndex(a => new { a.nam_match_status })
+                  .HasDatabaseName("IX_net_ar_ap_matching_status");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+        t.Property(a => a.nam_match_status).HasDefaultValue("UNMATCHED");
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
+      builder.Entity<AR_IMPORT_LOG>(t =>
+      {
+        var t_table_name = nameof(AR_IMPORT_LOG).ToLower();
+
+        t.HasKey(a => a.Id).HasName($"{t_table_name}_pk");
+        t.ToTable(t_table_name, a =>
+        {
+          a.HasComment("AR报表上传历史记录");
+        });
+        t.HasIndex(a => new { a.pk })
+                  .HasDatabaseName("IX_ar_import_log_pk");
+        t.HasIndex(a => new { a.import_batch_no })
+                  .HasDatabaseName("IX_ar_import_log_batch_no");
+        t.HasIndex(a => new { a.import_year, a.import_week, a.is_active, a.Id })
+                  .HasDatabaseName("IX_ar_import_log_year_week_active_id");
+
+        t.Property(a => a.pk).HasDefaultValueSql("NEWID()");
+        t.Property(a => a.import_status).HasDefaultValue("SUCCESS");
+        t.Property(a => a.is_active).HasDefaultValue(1);
+
+        t.Property(a => a.CreationTime).HasDefaultValueSql("getutcdate()").HasComment("Creation Time");
+        t.Property(a => a.CreatorUserId).HasDefaultValue(null).HasComment("Creator User");
+        t.Property(a => a.LastModificationTime).HasDefaultValue(null).HasComment("Last Modification Time");
+        t.Property(a => a.LastModifierUserId).HasDefaultValue(null).HasComment("LastModifier User");
+      });
+
     }
   }
 }

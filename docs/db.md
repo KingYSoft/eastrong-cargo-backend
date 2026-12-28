@@ -5,17 +5,17 @@
 use master;
 GO
 
-CREATE DATABASE SjcEBookingDb
+CREATE DATABASE EastrongDb
 ON PRIMARY (
-NAME='SjcEBookingDb.MDF',
-FILENAME='D:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\DATA\\SjcEBookingDb.MDF',
+NAME='EastrongDb.MDF',
+FILENAME='D:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\DATA\\EastrongDb.MDF',
 SIZE=16MB,
 FILEGROWTH=8MB,
 MAXSIZE=UNLIMITED
 )
 LOG ON (
-NAME='SjcEBookingDb_log.LDF',
-FILENAME='D:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\DATA\\SjcEBookingDb_log.LDF',
+NAME='EastrongDb_log.LDF',
+FILENAME='D:\\Program Files\\Microsoft SQL Server\\MSSQL16.MSSQLSERVER\\MSSQL\\DATA\\EastrongDb_log.LDF',
 SIZE=16MB,
 FILEGROWTH=8MB,
 MAXSIZE=UNLIMITED
@@ -28,10 +28,10 @@ FROM sys.databases t;
 use master;
 go
 
-ALTER DATABASE SjcEBookingDb SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+ALTER DATABASE EastrongDb SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
 GO
 
-DROP DATABASE SjcEBookingDb;
+DROP DATABASE EastrongDb;
 GO
 
 ```
