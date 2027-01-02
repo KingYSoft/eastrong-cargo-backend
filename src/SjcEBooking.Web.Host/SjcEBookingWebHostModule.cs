@@ -51,7 +51,7 @@ namespace SjcEBooking.Web.Host
             // set licence
             Facade.Configuration.FacadeCoreConfigurationExtensions.Facade(Configuration.Modules).Configure(options =>
             {
-                options.Licence = "fc_vC4Fod/3q1pRA8AJuAKONYC5n0ctI15tOOk6KMMSIet5dr8JWvIZH5hmLhVw1AEg";
+                options.Licence = _appConfiguration["FacadeConfiguration:Licence"];
             });
 
             Configuration.BackgroundJobs.MaxWaitingJobToProcessPerPeriod = 5;
